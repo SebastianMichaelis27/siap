@@ -41,8 +41,34 @@
  $nomor_penawaran = $dataPenawaran['nomor_penawaran'] ?? null;
  $total_keseluruhan = $dataPenawaran['total'];
  $terbilang = terbilang($dataPenawaran['total'] * 1) ?? null;
- $detail = isset($dataPenawaran['detail']) && $dataPenawaran['detail'] !== "" ? json_decode($dataPenawaran['detail'], true) : array();
- $dataPenawaran['detail'] = $detail;
+ 
+ $execute = $koneksi->prepare("select * from penawaran_proyek_detail where penawaran_proyek_id = ?");
+ $execute->bind_param("i", $id);
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataPenawaranProyekDetail = $result->fetch_all(MYSQLI_ASSOC);
+
+ $kelompok = array();
+ for($i=0; $i<count($dataPenawaranProyekDetail); $i++)
+  { $index = array_search($dataPenawaranProyekDetail[$i]['no_kelompok'], array_column($kelompok, 'no_kelompok'));
+    if(strval($index) == "")
+     { array_push($kelompok, array(
+        "no_kelompok" => $dataPenawaranProyekDetail[$i]['no_kelompok'],
+        "nama_kelompok" => $dataPenawaranProyekDetail[$i]['nama_kelompok'],
+        "detail" => array(),
+       ));
+       $index = count($kelompok) - 1;
+     }
+    array_push($kelompok[$index]['detail'], array(
+     "id" => $dataPenawaranProyekDetail[$i]['id'],
+     "penawaran_proyek_id" => $dataPenawaranProyekDetail[$i]['penawaran_proyek_id'],
+     "uraian" => $dataPenawaranProyekDetail[$i]['uraian'],
+     "jumlah" => $dataPenawaranProyekDetail[$i]['jumlah'],
+     "satuan" => $dataPenawaranProyekDetail[$i]['satuan'],
+     "harga" => $dataPenawaranProyekDetail[$i]['harga'],
+     "total" => $dataPenawaranProyekDetail[$i]['total'],
+    ));
+  }
 
  $catatan_penawaran_id = $dataPenawaran['catatan_penawaran_id'] ?? "";
  $execute = $koneksi->prepare("select * from catatan_penawaran where id = ?");
@@ -53,20 +79,24 @@
  $dataPenawaran['catatan'] = isset($dataCatatan['catatan']) && $dataCatatan['catatan'] !== "" ? json_decode($dataCatatan['catatan'], true) : array();
 
  $list = "";
- $no = 0;
- $colspan = 4;
-
  $total = 0;
  $diskon = 0;
- foreach($dataPenawaran['detail'] as $key => $data)
-  { $no++;
-    $list .= "<tr>
-               <td style='border:1px solid black; padding:5px; text-align:right;'>".($no)."</td>
-               <td style='border:1px solid black; padding:5px;'></td>
-               <td style='border:1px solid black; padding:5px; text-align:center;'></td>
-               <td style='border:1px solid black; padding:5px; text-align:right;'></td>
-               <td style='border:1px solid black; padding:5px; text-align:right;'></td>
-              </tr>";
+ for($i=0; $i<count($kelompok); $i++)
+  { if(isset($kelompok[$i]['nama_kelompok']) && $kelompok[$i]['nama_kelompok'] !== "")
+     { $list .= "<tr>
+                  <th colspan='6' style='border:1px solid black; padding:5px;'>".angkaKeRomawi($kelompok[$i]['no_kelompok']).". ".$kelompok[$i]['nama_kelompok']."</th>
+                 </tr>";
+     }
+    for($j=0; $j<count($kelompok[$i]['detail']); $j++)
+     { $list .= "<tr>
+                  <td style='border:1px solid black; padding:5px; text-align:right;'>".($j + 1)."</td>
+                  <td style='border:1px solid black; padding:5px;'>".$kelompok[$i]['detail'][$j]['uraian']."</td>
+                  <td style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($kelompok[$i]['detail'][$j]['jumlah'])."</td>
+                  <td style='border:1px solid black; padding:5px;'>".$kelompok[$i]['detail'][$j]['satuan']."</td>
+                  <td style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($kelompok[$i]['detail'][$j]['harga'])."</td>
+                  <td style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($kelompok[$i]['detail'][$j]['total'])."</td>
+                 </tr>";
+     }
   }
 
  $customer = "";
@@ -158,16 +188,17 @@
             <thead>
              <tr>
               <th style='border:1px solid black; padding:5px; width:50px;'>No.</th>
-              <th style='border:1px solid black; padding:5px; text-align:left;'>Item</th>
+              <th style='border:1px solid black; padding:5px; text-align:left;'>Uraian Pekerjaan</th>
               <th style='border:1px solid black; padding:5px; width:50px;'>Qty</th>
-              <th style='border:1px solid black; padding:5px; width:90px;'>Price</th>
-              <th style='border:1px solid black; padding:5px; width:110px;'>Amount</th>
+              <th style='border:1px solid black; padding:5px; width:90px;'>Satuan</th>
+              <th style='border:1px solid black; padding:5px; width:110px;'>Harga</th>
+              <th style='border:1px solid black; padding:5px; width:110px;'>Total</th>
              </tr>
             </thead>
             <tbody>
              ".$list."
              <tr>
-              <th style='border:1px solid black; padding:5px; text-align:center;' colspan='".$colspan."'>Total</th>
+              <th style='border:1px solid black; padding:5px; text-align:center;' colspan='5'>Total</th>
               <th style='border:1px solid black; padding:5px; text-align:right;'>".formatAngka($total)."</th>
              </tr>
              <tr>

@@ -557,6 +557,35 @@
     imagedestroy($dst_image);
   }
 
+ function angkaKeRomawi($angka)
+  { if(!is_int($angka) || $angka < 1)
+     { return;
+     }
+    $romawi = [
+     ['nilai' => 1000, 'simbol' => 'M'],
+     ['nilai' => 900,  'simbol' => 'CM'],
+     ['nilai' => 500,  'simbol' => 'D'],
+     ['nilai' => 400,  'simbol' => 'CD'],
+     ['nilai' => 100,  'simbol' => 'C'],
+     ['nilai' => 90,   'simbol' => 'XC'],
+     ['nilai' => 50,   'simbol' => 'L'],
+     ['nilai' => 40,   'simbol' => 'XL'],
+     ['nilai' => 10,   'simbol' => 'X'],
+     ['nilai' => 9,    'simbol' => 'IX'],
+     ['nilai' => 5,    'simbol' => 'V'],
+     ['nilai' => 4,    'simbol' => 'IV'],
+     ['nilai' => 1,    'simbol' => 'I']
+    ];
+    $hasil = '';
+    foreach($romawi as $item)
+     { while($angka >= $item['nilai'])
+        { $hasil .= $item['simbol'];
+          $angka -= $item['nilai'];
+        }
+     }
+    return $hasil;
+  }
+
  function splitText($teks, $max_length, $result = [])
   { $teks = trim($teks ?? '');
     $result[] = substr($teks, 0, $max_length);
