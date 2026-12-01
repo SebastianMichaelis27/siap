@@ -81,15 +81,33 @@
        </div>
        <div class='row' style='margin-top:5px;'>
         <div class='col-md-4' style='padding-top:7px;'>
+         <label>Kabupaten/Kota *</label>
+        </div>
+        <div class='col-md-8'>
+         <input type='text' class='form-control fieldku' autocomplete='new-password' id='kabupaten_kota'>
+         <div class='error' id='error-kabupaten_kota'></div>
+        </div>
+       </div>
+       <div class='row' style='margin-top:5px;'>
+        <div class='col-md-4' style='padding-top:7px;'>
+         <label>Provinsi *</label>
+        </div>
+        <div class='col-md-8'>
+         <input type='text' class='form-control fieldku' autocomplete='new-password' id='provinsi'>
+         <div class='error' id='error-provinsi'></div>
+        </div>
+       </div>
+      </div>
+      <div class='col-md-6'>
+       <div class='row'>
+        <div class='col-md-4' style='padding-top:7px;'>
          <label>No Telp</label>
         </div>
         <div class='col-md-8'>
          <div id="list-no_telp" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
         </div>
        </div>
-      </div>
-      <div class='col-md-6'>
-       <div class='row'>
+       <div class='row' style='margin-top:5px;'>
         <div class='col-md-4' style='padding-top:7px;'>
          <label>No Wa</label>
         </div>
@@ -215,6 +233,8 @@
   {field : 'jenis_customer_id', label : 'Jenis Customer'},
   {field : 'nama', label : 'Nama Customer'},
   {field : 'alamat', label : 'Alamat'},
+  {field : 'kabupaten_kota', label : 'Kabupaten/Kota'},
+  {field : 'provinsi', label : 'Provinsi'},
   {field : 'credit_limit', label : 'Credit Limit'},
  ];
  var maxRecord = 10;

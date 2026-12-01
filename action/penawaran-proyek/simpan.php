@@ -29,7 +29,7 @@
     if(isset($data['tanggal']) && $data['tanggal'] !== "")
      { $tahun = date('Y', strtotime($data['tanggal']));
      }
-    $data['kode'] = "02";
+    $data['kode'] = "01";
     $data['tahun'] = $tahun;
     $data['created_at'] = $now;
     $data['created_by'] = $username;

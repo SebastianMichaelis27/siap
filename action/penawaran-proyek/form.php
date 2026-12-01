@@ -349,15 +349,33 @@
           </div>
           <div class='row' style='margin-top:5px;'>
            <div class='col-md-4' style='padding-top:7px;'>
+            <label>Kabupaten/Kota *</label>
+           </div>
+           <div class='col-md-8'>
+            <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='kabupaten_kota_customer'>
+            <div class='error' id='error-kabupaten_kota_customer'></div>
+           </div>
+          </div>
+          <div class='row' style='margin-top:5px;'>
+           <div class='col-md-4' style='padding-top:7px;'>
+            <label>Provinsi *</label>
+           </div>
+           <div class='col-md-8'>
+            <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='provinsi_customer'>
+            <div class='error' id='error-provinsi_customer'></div>
+           </div>
+          </div>
+         </div>
+         <div class='col-md-6'>
+          <div class='row'>
+           <div class='col-md-4' style='padding-top:7px;'>
             <label>No Telp</label>
            </div>
            <div class='col-md-8'>
             <div id="list-no_telp_customer" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
            </div>
           </div>
-         </div>
-         <div class='col-md-6'>
-          <div class='row'>
+          <div class='row' style='margin-top:5px;'>
            <div class='col-md-4' style='padding-top:7px;'>
             <label>No Wa</label>
            </div>
@@ -546,6 +564,24 @@
         </div>
         <div class='row' style='margin-top:5px;'>
          <div class='col-md-4' style='padding-top:7px;'>
+          <label>Kabupaten/Kota *</label>
+         </div>
+         <div class='col-md-8'>
+          <input type='text' class='form-control fieldku3' autocomplete='new-password' id='customer-kabupaten_kota'>
+          <div class='error' id='error-customer-kabupaten_kota'></div>
+         </div>
+        </div>
+        <div class='row' style='margin-top:5px;'>
+         <div class='col-md-4' style='padding-top:7px;'>
+          <label>Provinsi *</label>
+         </div>
+         <div class='col-md-8'>
+          <input type='text' class='form-control fieldku3' autocomplete='new-password' id='customer-provinsi'>
+          <div class='error' id='error-customer-provinsi'></div>
+         </div>
+        </div>
+        <div class='row' style='margin-top:5px;'>
+         <div class='col-md-4' style='padding-top:7px;'>
           <label>No Telp</label>
          </div>
          <div class='col-md-8'>
@@ -691,6 +727,8 @@
   {field : 'customer_id', label : 'Customer'},
   {field : 'nama_customer', label : 'Nama Customer'},
   {field : 'alamat_customer', label : 'Alamat Customer'},
+  {field : 'kabupaten_kota_customer', label : 'Kabupaten/Kota'},
+  {field : 'provinsi_customer', label : 'Provinsi'},
  ];
  var maxRecord = 10;
  var is_edit = 0;
@@ -1442,6 +1480,8 @@
   {field : 'jenis_customer_id', label : 'Jenis Customer'},
   {field : 'nama', label : 'Nama Customer'},
   {field : 'alamat', label : 'Alamat'},
+  {field : 'kabupaten_kota', label : 'Kabupaten Kota'},
+  {field : 'provinsi', label : 'Provinsi'},
  ];
 
  clearNoTelp();

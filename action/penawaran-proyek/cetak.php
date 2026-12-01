@@ -91,11 +91,12 @@
      { $list .= "<tr>
                   <td style='border:1px solid black; padding:5px; text-align:right;'>".($j + 1)."</td>
                   <td style='border:1px solid black; padding:5px;'>".$kelompok[$i]['detail'][$j]['uraian']."</td>
-                  <td style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($kelompok[$i]['detail'][$j]['jumlah'])."</td>
+                  <td style='border:1px solid black; padding:5px; text-align:right;'>".formatAngka($kelompok[$i]['detail'][$j]['jumlah'])."</td>
                   <td style='border:1px solid black; padding:5px;'>".$kelompok[$i]['detail'][$j]['satuan']."</td>
                   <td style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($kelompok[$i]['detail'][$j]['harga'])."</td>
                   <td style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($kelompok[$i]['detail'][$j]['total'])."</td>
                  </tr>";
+       $total += $kelompok[$i]['detail'][$j]['total'] * 1;
      }
   }
 
@@ -158,48 +159,48 @@
  $list_catatan = "";
  for($i=0; $i<count($dataPenawaran['catatan']); $i++)
   { $list_catatan .= "<tr>
-                       <td style='padding-right:5px; font-size:11px;'>-</td>
-                       <td style='font-size:11px;'>".$dataPenawaran['catatan'][$i]."</td>
+                       <td style='padding-right:5px; font-size:14px;'>-</td>
+                       <td style='font-size:14px;'>".$dataPenawaran['catatan'][$i]."</td>
                       </tr>";
   }
  if($list_catatan !== "")
-  { $list_catatan = "<b style='font-size:11px;'>Catatan :</b><br><table border='0' cellpadding='0' cellspacing='0'>".$list_catatan."</table>";
+  { $list_catatan = "<b style='font-size:14px;'>Catatan :</b><br><table border='0' cellpadding='0' cellspacing='0'>".$list_catatan."</table>";
   }
 
  $html = "<div style='font-size:14px; padding:0px 2cm;'>
            <table style='width:100%; margin:0px; padding:0px;' cellpadding='0px' cellspacing='0px'>
             <tr>
-             <td style='width:30px; font-size:12px;'>No</td>
-             <td style='text-align:center; width:10px; font-size:12px;'>:</td>
-             <td style='width:350px; font-size:12px;'></td>
-             <td style='text-align:right; font-size:12px;'>Medan, ".sebutkan_tanggal($tanggal)."</td>
+             <td style='width:30px; font-size:14px;'>No</td>
+             <td style='text-align:center; width:10px; font-size:14px;'>:</td>
+             <td style='width:350px; font-size:14px;'>".$nomor_penawaran."</td>
+             <td style='text-align:right; font-size:14px;'>Medan, ".sebutkan_tanggal($tanggal)."</td>
             </tr>
             <tr>
-             <td style='font-size:12px;'>Hal</td>
-             <td style='font-size:12px; text-align:center;'>:</td>
-             <td style='font-size:12px;' colspan='2'>Surat Penawaran</td>
+             <td style='font-size:14px;'>Hal</td>
+             <td style='font-size:14px; text-align:center;'>:</td>
+             <td style='font-size:14px;' colspan='2'>Surat Penawaran</td>
             </tr>
            </table><br><br>
            Kepada Yth,<br><b>".$customer."</b><br>di<br><div style='padding-left:40px;'>Tempat</div>
            <div style='text-align:justify; margin-top:15px;'>
             ".$kata_pengantar."
            </div>
-           <table style='border-collapse:collapse; margin-top:10px; margin-bottom:10px; width:100%; font-size:11px;'>
+           <table style='border-collapse:collapse; margin-top:10px; margin-bottom:10px; width:100%; font-size:14px;'>
             <thead>
              <tr>
-              <th style='border:1px solid black; padding:5px; width:50px;'>No.</th>
-              <th style='border:1px solid black; padding:5px; text-align:left;'>Uraian Pekerjaan</th>
-              <th style='border:1px solid black; padding:5px; width:50px;'>Qty</th>
-              <th style='border:1px solid black; padding:5px; width:90px;'>Satuan</th>
-              <th style='border:1px solid black; padding:5px; width:110px;'>Harga</th>
-              <th style='border:1px solid black; padding:5px; width:110px;'>Total</th>
+              <th style='border:1px solid black; padding:5px; width:50px;'>NO.</th>
+              <th style='border:1px solid black; padding:5px; text-align:left;'>URAIAN PEKERJAAN</th>
+              <th style='border:1px solid black; padding:5px; width:50px;'>QTY</th>
+              <th style='border:1px solid black; padding:5px; width:90px;'>SATUAN</th>
+              <th style='border:1px solid black; padding:5px; width:110px;'>HARGA</th>
+              <th style='border:1px solid black; padding:5px; width:110px;'>TOTAL</th>
              </tr>
             </thead>
             <tbody>
              ".$list."
              <tr>
-              <th style='border:1px solid black; padding:5px; text-align:center;' colspan='5'>Total</th>
-              <th style='border:1px solid black; padding:5px; text-align:right;'>".formatAngka($total)."</th>
+              <th style='border:1px solid black; padding:5px; text-align:center;' colspan='5'>TOTAL</th>
+              <th style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($total)."</th>
              </tr>
              <tr>
             </tbody>
@@ -208,12 +209,12 @@
            <table style='width:100%; margin-top:20px;'>
             <tr>
              <td>".$list_catatan."</td>
-             <td style='width:280px; font-size:12px; text-align:center;'>
-              <div style='text-align:center; font-size:12px;'>Hormat Kami,</div>
-              <div style='text-align:center; font-size:12px; font-weight:bold;'>".$nama_perusahaan."</div>
+             <td style='width:280px; font-size:14px; text-align:center;'>
+              <div style='text-align:center; font-size:14px;'>Hormat Kami,</div>
+              <div style='text-align:center; font-size:14px; font-weight:bold;'>".$nama_perusahaan."</div>
               <div style='height:80px;'>".$tanda_tangan."</div>
-              <div style='text-align:center; font-size:12px; font-weight:bold;'>".($dataTandaTangan['nama'] ?? "")."</div>
-              <div style='text-align:center; font-size:12px; font-weight:bold; border-top:1px solid black;'>".($dataTandaTangan['jabatan'] ?? "")."</div>
+              <div style='text-align:center; font-size:14px; font-weight:bold;'>".($dataTandaTangan['nama'] ?? "")."</div>
+              <div style='text-align:center; font-size:14px; font-weight:bold; border-top:1px solid black;'>".($dataTandaTangan['jabatan'] ?? "")."</div>
              </td>
             </tr>
            </table>
