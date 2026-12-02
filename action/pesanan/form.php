@@ -298,15 +298,33 @@
           </div>
           <div class='row' style='margin-top:5px;'>
            <div class='col-md-4' style='padding-top:7px;'>
+            <label>Kabupaten/Kota *</label>
+           </div>
+           <div class='col-md-8'>
+            <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='kabupaten_kota_customer'>
+            <div class='error' id='error-kabupaten_kota_customer'></div>
+           </div>
+          </div>
+          <div class='row' style='margin-top:5px;'>
+           <div class='col-md-4' style='padding-top:7px;'>
+            <label>Provinsi *</label>
+           </div>
+           <div class='col-md-8'>
+            <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='provinsi_customer'>
+            <div class='error' id='error-provinsi_customer'></div>
+           </div>
+          </div>
+         </div>
+         <div class='col-md-6'>
+          <div class='row'>
+           <div class='col-md-4' style='padding-top:7px;'>
             <label>No Telp</label>
            </div>
            <div class='col-md-8'>
             <div id="list-no_telp_customer" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
            </div>
           </div>
-         </div>
-         <div class='col-md-6'>
-          <div class='row'>
+          <div class='row' style='margin-top:5px;'>
            <div class='col-md-4' style='padding-top:7px;'>
             <label>No Wa</label>
            </div>
@@ -320,15 +338,6 @@
            </div>
            <div class='col-md-8'>
             <div id="list-email_customer" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
-           </div>
-          </div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Credit Limit *</label>
-           </div>
-           <div class='col-md-8'>
-            <input type='text' class='form-control fieldku fieldku2' onkeypress='return hanyaAngka(this);' onkeyup='fnomor(this);' onchange='fnomor(this);' onfocus='this.select();' onfocusout='fnomor2(this);' style='text-align:right;' id='credit_limit_customer'>
-            <div class='error' id='error-credit_limit_customer'></div>
            </div>
           </div>
          </div>
@@ -476,6 +485,24 @@
         </div>
         <div class='row' style='margin-top:5px;'>
          <div class='col-md-4' style='padding-top:7px;'>
+          <label>Kabupaten/Kota *</label>
+         </div>
+         <div class='col-md-8'>
+          <input type='text' class='form-control fieldku3' autocomplete='new-password' id='customer-kabupaten_kota'>
+          <div class='error' id='error-customer-kabupaten_kota'></div>
+         </div>
+        </div>
+        <div class='row' style='margin-top:5px;'>
+         <div class='col-md-4' style='padding-top:7px;'>
+          <label>Provinsi *</label>
+         </div>
+         <div class='col-md-8'>
+          <input type='text' class='form-control fieldku3' autocomplete='new-password' id='customer-provinsi'>
+          <div class='error' id='error-customer-provinsi'></div>
+         </div>
+        </div>
+        <div class='row' style='margin-top:5px;'>
+         <div class='col-md-4' style='padding-top:7px;'>
           <label>No Telp</label>
          </div>
          <div class='col-md-8'>
@@ -496,15 +523,6 @@
          </div>
          <div class='col-md-8'>
           <div id="list-email" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
-         </div>
-        </div>
-        <div class='row' style='margin-top:5px;'>
-         <div class='col-md-4' style='padding-top:7px;'>
-          <label>Credit Limit *</label>
-         </div>
-         <div class='col-md-8'>
-          <input type='text' class='form-control fieldku3' onkeypress='return hanyaAngka(this);' onkeyup='fnomor(this);' onchange='fnomor(this);' onfocus='this.select();' onfocusout='fnomor2(this);' style='text-align:right;' id='customer-credit_limit'>
-          <div class='error' id='error-customer-credit_limit'></div>
          </div>
         </div>
        </div>
@@ -660,6 +678,8 @@
   {field : 'customer_id', label : 'Customer'},
   {field : 'nama_customer', label : 'Nama Customer'},
   {field : 'alamat_customer', label : 'Alamat Customer'},
+  {field : 'kabupaten_kota_customer', label : 'Kabupaten Kota Customer'},
+  {field : 'provinsi_customer', label : 'Provinsi Customer'},
  ];
  var maxRecord = 10;
  var is_edit = 0;
@@ -745,7 +765,7 @@
           else if(a[loop].id == 'sub_total' || a[loop].id == 'persen_diskon' || a[loop].id == 'diskon' || a[loop].id == 'dpp' || a[loop].id == 'persen_ppn' || a[loop].id == 'ppn' || a[loop].id == 'total')
            { data[a[loop].id] = normal(a[loop].value) * 1;
            }
-          else if(a[loop].id == 'batas_waktu' || a[loop].id == 'credit_limit_customer' || a[loop].id == 'sub_total' || a[loop].id == 'persen_diskon' || a[loop].id == 'diskon' || a[loop].id == 'dpp' || a[loop].id == 'persen_ppn' || a[loop].id == 'ppn' || a[loop].id == 'total')
+          else if(a[loop].id == 'batas_waktu' || a[loop].id == 'sub_total' || a[loop].id == 'persen_diskon' || a[loop].id == 'diskon' || a[loop].id == 'dpp' || a[loop].id == 'persen_ppn' || a[loop].id == 'ppn' || a[loop].id == 'total')
            { data[a[loop].id] = normal(a[loop].value);
            }
           else
@@ -1404,7 +1424,8 @@
   {field : 'jenis_customer_id', label : 'Jenis Customer'},
   {field : 'nama', label : 'Nama Customer'},
   {field : 'alamat', label : 'Alamat'},
-  {field : 'credit_limit', label : 'Credit Limit'},
+  {field : 'kabupaten_kota', label : 'Kabupaten Kota'},
+  {field : 'provinsi', label : 'Provinsi'},
  ];
 
  clearNoTelp();
@@ -1485,9 +1506,6 @@
            }
           else if(a[loop].id.toString().replaceAll('customer-', '') == 'email')
            { data[a[loop].id.toString().replaceAll('customer-', '')] = email;
-           }
-          else if(a[loop].id.toString().replaceAll('customer-', '') == 'credit_limit')
-           { data[a[loop].id.toString().replaceAll('customer-', '')] = normal(a[loop].value);
            }
           else
            { data[a[loop].id.toString().replaceAll('customer-', '')] = a[loop].value;
