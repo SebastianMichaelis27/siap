@@ -11,7 +11,7 @@
  Target Server Version : 100428 (10.4.28-MariaDB)
  File Encoding         : 65001
 
- Date: 01/12/2026 18:20:57
+ Date: 04/12/2026 00:08:06
 */
 
 SET NAMES utf8mb4;
@@ -335,7 +335,7 @@ CREATE TABLE `customer` (
   `lokasi` varchar(255) DEFAULT NULL,
   `jumlah_transaksi` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of customer
@@ -343,7 +343,8 @@ CREATE TABLE `customer` (
 BEGIN;
 INSERT INTO `customer` (`id`, `jenis_customer_id`, `nama`, `alamat`, `kabupaten_kota`, `provinsi`, `no_telp`, `no_wa`, `email`, `credit_limit`, `lokasi`, `jumlah_transaksi`) VALUES (1, 1, 'Bapak Sumanto', 'Jl. Sidodadi No. 17', NULL, NULL, '[{\"no_telp\":\"08127127123\"}]', '[{\"no_wa\":\"08127127123\"}]', NULL, 7.00, NULL, 1);
 INSERT INTO `customer` (`id`, `jenis_customer_id`, `nama`, `alamat`, `kabupaten_kota`, `provinsi`, `no_telp`, `no_wa`, `email`, `credit_limit`, `lokasi`, `jumlah_transaksi`) VALUES (2, 1, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp\":\"0812881712321\"}]', '[{\"no_wa\":\"0812881712321\"}]', '[{\"email\":\"sbastian@gmail.com\"}]', 0.00, NULL, NULL);
-INSERT INTO `customer` (`id`, `jenis_customer_id`, `nama`, `alamat`, `kabupaten_kota`, `provinsi`, `no_telp`, `no_wa`, `email`, `credit_limit`, `lokasi`, `jumlah_transaksi`) VALUES (3, 5, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp\":\"1\"}]', '[{\"no_wa\":\"2\"}]', '[{\"email\":\"3\"}]', NULL, NULL, NULL);
+INSERT INTO `customer` (`id`, `jenis_customer_id`, `nama`, `alamat`, `kabupaten_kota`, `provinsi`, `no_telp`, `no_wa`, `email`, `credit_limit`, `lokasi`, `jumlah_transaksi`) VALUES (3, 5, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp\":\"1\"}]', '[{\"no_wa\":\"2\"}]', '[{\"email\":\"3\"}]', NULL, NULL, 1);
+INSERT INTO `customer` (`id`, `jenis_customer_id`, `nama`, `alamat`, `kabupaten_kota`, `provinsi`, `no_telp`, `no_wa`, `email`, `credit_limit`, `lokasi`, `jumlah_transaksi`) VALUES (8, 4, 's', 's', 's', 's', NULL, NULL, NULL, NULL, NULL, NULL);
 COMMIT;
 
 -- ----------------------------
@@ -724,6 +725,7 @@ CREATE TABLE `log_penawaran` (
 -- Records of log_penawaran
 -- ----------------------------
 BEGIN;
+INSERT INTO `log_penawaran` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `batas_waktu`, `karyawan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `credit_limit_customer`, `detail`, `jumlah`, `jumlah_pesanan`, `sub_total`, `persen_diskon`, `diskon`, `dpp`, `persen_ppn`, `ppn`, `total`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 1, '02', 1, 2026, '2026-12-02', 2, 1, 1, 8, 1, 3, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp_customer\":\"1\"}]', '[{\"no_wa_customer\":\"2\"}]', '[{\"email_customer\":\"3\"}]', NULL, '[{\"id\":1,\"penawaran_id\":1,\"barang_id\":4,\"jasa_id\":null,\"nama_produk\":\"001 - AC DAIKIN STC15YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 0,5 PK (5.000 BTU/H)\",\"satuan\":\"Unit\",\"harga\":3840000,\"jenis_ppn\":\"Belum PPN\",\"harga_sebelum_ppn\":3840000,\"jumlah\":1,\"jumlah_pesanan\":null,\"sub_total\":3801600,\"sub_total_sebelum_ppn\":3801600,\"diskon_item\":38400,\"diskon_item_detail\":[{\"jenis\":\"%\",\"jumlah\":1}],\"diskon_faktur\":0,\"dpp\":3801600,\"persen_ppn\":0,\"nominal_ppn\":0,\"total\":3801600,\"approved_at\":null,\"approved_by\":null,\"approved_type\":null,\"rejected_at\":null,\"rejected_by\":null,\"retur\":null}]', 1.00, NULL, 3801600.00, NULL, NULL, 3801600.00, NULL, 0.00, 3801600.00, NULL, NULL, NULL, NULL, NULL, '2026-12-02 09:14:48', 'sebastian', NULL, NULL, NULL, NULL, 1);
 COMMIT;
 
 -- ----------------------------
@@ -828,6 +830,7 @@ CREATE TABLE `log_penjualan` (
 -- Records of log_penjualan
 -- ----------------------------
 BEGIN;
+INSERT INTO `log_penjualan` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `pesanan_id`, `karyawan_id`, `batas_waktu_pembayaran`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `credit_limit_customer`, `detail`, `sub_total`, `persen_diskon`, `diskon`, `dpp`, `persen_ppn`, `ppn`, `total`, `bank_id`, `termin`, `dibayar`, `pembayaran`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 1, 'INV', 1, 2026, '2026-12-02', NULL, 1, NULL, 1, 3, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp_customer\":\"1\"}]', '[{\"no_wa_customer\":\"2\"}]', '[{\"email_customer\":\"3\"}]', NULL, '[{\"id\":5,\"penjualan_id\":4,\"pesanan_detail_id\":null,\"barang_id\":4,\"jasa_id\":null,\"nama_produk\":\"001 - AC DAIKIN STC15YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 0,5 PK (5.000 BTU/H)\",\"satuan\":\"Unit\",\"harga\":3840000,\"jenis_ppn\":\"Non PPN\",\"harga_sebelum_ppn\":3840000,\"jumlah\":1,\"sub_total\":3840000,\"sub_total_sebelum_ppn\":3840000,\"diskon_item\":0,\"diskon_item_detail\":[],\"diskon_faktur\":0,\"dpp\":0,\"persen_ppn\":0,\"nominal_ppn\":0,\"total\":3840000,\"approved_at\":\"2026-12-02 09:25:59\",\"approved_by\":\"sebastian\",\"approved_type\":\"auto\",\"rejected_at\":null,\"rejected_by\":null,\"jumlah_ditandai\":0,\"jumlah_dikirim\":null,\"ditandai\":[],\"jumlah_retur\":null}]', 3840000.00, NULL, NULL, 0.00, NULL, 0.00, 3840000.00, 1, '[]', 3840000.00, NULL, '2026-12-02 09:25:59', 'sebastian', 'auto', NULL, NULL, '2026-12-02 09:25:59', 'sebastian', NULL, NULL, NULL, NULL, 1);
 COMMIT;
 
 -- ----------------------------
@@ -854,6 +857,7 @@ CREATE TABLE `log_penjualan_pembayaran` (
 -- Records of log_penjualan_pembayaran
 -- ----------------------------
 BEGIN;
+INSERT INTO `log_penjualan_pembayaran` (`id`, `penjualan_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 4, '2026-12-02', 3840000.00, 2, NULL, '2026-12-02 09:25:59', 'sebastian', NULL, NULL, NULL, NULL, 1);
 COMMIT;
 
 -- ----------------------------
@@ -907,6 +911,8 @@ CREATE TABLE `log_pesanan` (
 -- Records of log_pesanan
 -- ----------------------------
 BEGIN;
+INSERT INTO `log_pesanan` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `batas_waktu`, `karyawan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `credit_limit_customer`, `detail`, `jumlah`, `jumlah_penjualan`, `sub_total`, `persen_diskon`, `diskon`, `dpp`, `persen_ppn`, `ppn`, `total`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 1, '01', 3, 2026, '2026-12-02', NULL, 7, 1, 3, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp_customer\":\"1\"}]', '[{\"no_wa_customer\":\"2\"}]', '[{\"email_customer\":\"3\"}]', NULL, '[{\"id\":3,\"pesanan_id\":3,\"penawaran_detail_id\":null,\"barang_id\":4,\"jasa_id\":null,\"nama_produk\":\"001 - AC DAIKIN STC15YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 0,5 PK (5.000 BTU/H)\",\"satuan\":\"Unit\",\"harga\":3840000,\"jenis_ppn\":\"Belum PPN\",\"harga_sebelum_ppn\":3840000,\"jumlah\":1,\"jumlah_penjualan\":null,\"sub_total\":3840000,\"sub_total_sebelum_ppn\":3840000,\"diskon_item\":0,\"diskon_item_detail\":[],\"diskon_faktur\":0,\"dpp\":3840000,\"persen_ppn\":0,\"nominal_ppn\":0,\"total\":3840000,\"approved_at\":\"2026-12-02 09:20:32\",\"approved_by\":\"sebastian\",\"approved_type\":\"auto\",\"rejected_at\":null,\"rejected_by\":null,\"retur\":null}]', 1.00, NULL, 3840000.00, NULL, NULL, 3840000.00, NULL, 0.00, 3840000.00, '2026-12-02 09:20:32', 'sebastian', 'auto', NULL, NULL, '2026-12-02 09:20:32', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_pesanan` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `batas_waktu`, `karyawan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `credit_limit_customer`, `detail`, `jumlah`, `jumlah_penjualan`, `sub_total`, `persen_diskon`, `diskon`, `dpp`, `persen_ppn`, `ppn`, `total`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 1, '01', 3, 2026, '2026-12-02', NULL, 7, 1, 3, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp_customer\":\"1\"}]', '[{\"no_wa_customer\":\"2\"}]', '[{\"email_customer\":\"3\"}]', NULL, '[{\"id\":3,\"pesanan_id\":3,\"penawaran_detail_id\":null,\"barang_id\":4,\"jasa_id\":null,\"nama_produk\":\"001 - AC DAIKIN STC15YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 0,5 PK (5.000 BTU/H)\",\"satuan\":\"Unit\",\"harga\":3840000,\"jenis_ppn\":\"Belum PPN\",\"harga_sebelum_ppn\":3840000,\"jumlah\":1,\"jumlah_penjualan\":null,\"sub_total\":3840000,\"sub_total_sebelum_ppn\":3840000,\"diskon_item\":0,\"diskon_item_detail\":[],\"diskon_faktur\":0,\"dpp\":3840000,\"persen_ppn\":0,\"nominal_ppn\":0,\"total\":3840000,\"approved_at\":\"2026-12-02 09:20:32\",\"approved_by\":\"sebastian\",\"approved_type\":\"auto\",\"rejected_at\":null,\"rejected_by\":null,\"retur\":null}]', 1.00, NULL, 3840000.00, NULL, NULL, 3840000.00, NULL, 0.00, 3840000.00, '2026-12-02 09:20:32', 'sebastian', 'auto', NULL, NULL, '2026-12-02 09:20:32', 'sebastian', NULL, NULL, '2026-12-02 09:20:43', 'sebastian', 2);
 COMMIT;
 
 -- ----------------------------
@@ -921,9 +927,6 @@ CREATE TABLE `log_proyek` (
   `tahun` int(11) DEFAULT NULL,
   `tanggal` date DEFAULT NULL,
   `nomor_po` varchar(255) DEFAULT NULL,
-  `kata_pengantar_id` bigint(20) DEFAULT NULL,
-  `catatan_penawaran_id` bigint(20) DEFAULT NULL,
-  `tanda_tangan_id` bigint(20) DEFAULT NULL,
   `customer_id` bigint(20) DEFAULT NULL,
   `nama_customer` varchar(255) DEFAULT NULL,
   `alamat_customer` varchar(255) DEFAULT NULL,
@@ -934,7 +937,8 @@ CREATE TABLE `log_proyek` (
   `email_customer` varchar(255) DEFAULT NULL,
   `detail` text DEFAULT NULL,
   `total` decimal(20,2) DEFAULT NULL,
-  `bank_id` bigint(20) DEFAULT NULL,
+  `dibayar` decimal(20,2) DEFAULT NULL,
+  `jumlah_invoice` int(11) DEFAULT NULL,
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) DEFAULT NULL,
   `updated_at` datetime DEFAULT NULL,
@@ -948,15 +952,84 @@ CREATE TABLE `log_proyek` (
 -- Records of log_proyek
 -- ----------------------------
 BEGIN;
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 1, '02', 1, 2026, '2026-12-01', '8', 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', NULL, NULL, '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":1,\"proyek_id\":1,\"no_kelompok\":1,\"nama_kelompok\":\"zczxc\",\"uraian\":\"sdfsfd\",\"jumlah\":2,\"satuan\":\"sdf\",\"harga\":20000,\"total\":40000}]', 40000.00, NULL, '2026-12-01 15:30:58', 'sebastian', NULL, NULL, NULL, NULL, 1);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 1, '02', 1, 2026, '2026-12-01', '8', 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', NULL, NULL, '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":1,\"proyek_id\":1,\"no_kelompok\":1,\"nama_kelompok\":\"zczxc\",\"uraian\":\"sdfsfd\",\"jumlah\":2,\"satuan\":\"sdf\",\"harga\":20000,\"total\":40000}]', 40000.00, NULL, '2026-12-01 15:30:58', 'sebastian', NULL, NULL, '2026-12-01 15:31:06', 'sebastian', 2);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', '7', 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', NULL, NULL, '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":2,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, '2026-12-01 15:40:00', 'sebastian', NULL, NULL, NULL, NULL, 1);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', '7', 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":3,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:23:42', 'sebastian', NULL, NULL, 2);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', 'PO 01', 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":4,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:44:09', 'sebastian', NULL, NULL, 3);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":5,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:55:26', 'sebastian', NULL, NULL, 4);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 112, 2026, '2026-12-01', NULL, 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":6,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:59:15', 'sebastian', NULL, NULL, 5);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":7,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:59:22', 'sebastian', NULL, NULL, 6);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":8,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, 1, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 18:05:28', 'sebastian', NULL, NULL, 7);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 1, '02', 1, 2026, '2026-12-01', '8', 2, 'Sebastian', 'Jl. Namorambe', NULL, NULL, '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":1,\"proyek_id\":1,\"no_kelompok\":1,\"nama_kelompok\":\"zczxc\",\"uraian\":\"sdfsfd\",\"jumlah\":2,\"satuan\":\"sdf\",\"harga\":20000,\"total\":40000}]', 40000.00, NULL, NULL, '2026-12-01 15:30:58', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 1, '02', 1, 2026, '2026-12-01', '8', 2, 'Sebastian', 'Jl. Namorambe', NULL, NULL, '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":1,\"proyek_id\":1,\"no_kelompok\":1,\"nama_kelompok\":\"zczxc\",\"uraian\":\"sdfsfd\",\"jumlah\":2,\"satuan\":\"sdf\",\"harga\":20000,\"total\":40000}]', 40000.00, NULL, NULL, '2026-12-01 15:30:58', 'sebastian', NULL, NULL, '2026-12-01 15:31:06', 'sebastian', 2);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', '7', 2, 'Sebastian', 'Jl. Namorambe', NULL, NULL, '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":2,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', '7', 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":3,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:23:42', 'sebastian', NULL, NULL, 2);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', 'PO 01', 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":4,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:44:09', 'sebastian', NULL, NULL, 3);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":5,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:55:26', 'sebastian', NULL, NULL, 4);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 112, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":6,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:59:15', 'sebastian', NULL, NULL, 5);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":7,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 17:59:22', 'sebastian', NULL, NULL, 6);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":8,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 18:05:28', 'sebastian', NULL, NULL, 7);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 1, '02', 2, 2026, '2026-12-03', '1', 3, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp_customer\":\"1\"}]', '[{\"no_wa_customer\":\"2\"}]', '[{\"email_customer\":\"3\"}]', '[{\"id\":9,\"proyek_id\":3,\"no_kelompok\":1,\"nama_kelompok\":\"asd\",\"uraian\":\"asdads\",\"jumlah\":1,\"satuan\":\"asd\",\"harga\":1,\"total\":1}]', 1.00, NULL, NULL, '2026-12-03 13:49:56', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 1, '02', 2, 2026, '2026-12-03', '1', 3, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp_customer\":\"1\"}]', '[{\"no_wa_customer\":\"2\"}]', '[{\"email_customer\":\"3\"}]', '[{\"id\":9,\"proyek_id\":3,\"no_kelompok\":1,\"nama_kelompok\":\"asd\",\"uraian\":\"asdads\",\"jumlah\":1,\"satuan\":\"asd\",\"harga\":1,\"total\":1}]', 1.00, NULL, NULL, '2026-12-03 13:49:56', 'sebastian', NULL, NULL, '2026-12-03 13:50:14', 'sebastian', 2);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":10,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":2,\"satuan\":\"sds\",\"harga\":10000,\"total\":20000}]', 20000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-03 13:59:05', 'sebastian', NULL, NULL, 8);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":11,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"AC\",\"jumlah\":2,\"satuan\":\"Unit\",\"harga\":10000,\"total\":20000}]', 20000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-03 13:59:49', 'sebastian', NULL, NULL, 9);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":12,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"AC\",\"jumlah\":2,\"satuan\":\"Unit\",\"harga\":3000000,\"total\":6000000},{\"id\":13,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"Instal\",\"jumlah\":2,\"satuan\":\"Unit\",\"harga\":200000,\"total\":400000}]', 6400000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-03 14:00:13', 'sebastian', NULL, NULL, 10);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 1, '02', 2, 2026, '2026-12-03', '323', 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":14,\"proyek_id\":4,\"no_kelompok\":1,\"nama_kelompok\":\"sdfv\",\"uraian\":\"sdvdsf\",\"jumlah\":1,\"satuan\":\"ads\",\"harga\":1222,\"total\":1222}]', 1222.00, NULL, NULL, '2026-12-03 14:06:40', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 1, '02', 2, 2026, '2026-12-03', '323', 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":15,\"proyek_id\":4,\"no_kelompok\":1,\"nama_kelompok\":\"sdfv\",\"uraian\":\"sdvdsf\",\"jumlah\":1,\"satuan\":\"ads\",\"harga\":1222,\"total\":1222}]', 1222.00, NULL, NULL, '2026-12-03 14:06:40', 'sebastian', '2026-12-03 18:16:32', 'sebastian', NULL, NULL, 2);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 1, '02', 2, 2026, '2026-12-03', '323', 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":16,\"proyek_id\":4,\"no_kelompok\":1,\"nama_kelompok\":\"Chiller\",\"uraian\":\"AC Chiller 20 PK\",\"jumlah\":1,\"satuan\":\"Unit\",\"harga\":30000000,\"total\":30000000}]', 30000000.00, NULL, NULL, '2026-12-03 14:06:40', 'sebastian', '2026-12-03 18:16:57', 'sebastian', NULL, NULL, 3);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 1, '02', 2, 2026, '2026-12-03', '323', 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":17,\"proyek_id\":4,\"no_kelompok\":1,\"nama_kelompok\":\"Chiller\",\"uraian\":\"AC Chiller 20 PK\",\"jumlah\":1,\"satuan\":\"Unit\",\"harga\":30000000,\"total\":30000000},{\"id\":18,\"proyek_id\":4,\"no_kelompok\":2,\"nama_kelompok\":\"asd\",\"uraian\":\"asdad\",\"jumlah\":1,\"satuan\":\"asd\",\"harga\":1212,\"total\":1212}]', 30001212.00, NULL, NULL, '2026-12-03 14:06:40', 'sebastian', '2026-12-03 18:43:39', 'sebastian', NULL, NULL, 4);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 1, '02', 2, 2026, '2026-12-03', '323', 2, 'Sebastian', 'Jl. Namorambe', 'dMedan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":19,\"proyek_id\":4,\"no_kelompok\":1,\"nama_kelompok\":\"Chiller\",\"uraian\":\"AC Chiller 20 PK\",\"jumlah\":1,\"satuan\":\"Unit\",\"harga\":30000000,\"total\":30000000},{\"id\":20,\"proyek_id\":4,\"no_kelompok\":2,\"nama_kelompok\":\"asd\",\"uraian\":\"asdad\",\"jumlah\":1,\"satuan\":\"asd\",\"harga\":1212,\"total\":1212}]', 30001212.00, NULL, NULL, '2026-12-03 14:06:40', 'sebastian', '2026-12-03 23:28:48', 'sebastian', NULL, NULL, 5);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 1, '02', 2, 2026, '2026-12-03', '323', 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":21,\"proyek_id\":4,\"no_kelompok\":1,\"nama_kelompok\":\"Chiller\",\"uraian\":\"AC Chiller 20 PK\",\"jumlah\":1,\"satuan\":\"Unit\",\"harga\":30000000,\"total\":30000000},{\"id\":22,\"proyek_id\":4,\"no_kelompok\":2,\"nama_kelompok\":\"asd\",\"uraian\":\"asdad\",\"jumlah\":1,\"satuan\":\"asd\",\"harga\":1212,\"total\":1212}]', 30001212.00, NULL, NULL, '2026-12-03 14:06:40', 'sebastian', '2026-12-03 23:28:53', 'sebastian', NULL, NULL, 6);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 1, '02', 2, 2026, '2026-12-03', '323', 2, 'Sebastian', 'Jl. Namorambe', 'Medand', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":23,\"proyek_id\":4,\"no_kelompok\":1,\"nama_kelompok\":\"Chiller\",\"uraian\":\"AC Chiller 20 PK\",\"jumlah\":1,\"satuan\":\"Unit\",\"harga\":30000000,\"total\":30000000},{\"id\":24,\"proyek_id\":4,\"no_kelompok\":2,\"nama_kelompok\":\"asd\",\"uraian\":\"asdad\",\"jumlah\":1,\"satuan\":\"asd\",\"harga\":1212,\"total\":1212}]', 30001212.00, NULL, NULL, '2026-12-03 14:06:40', 'sebastian', '2026-12-03 23:28:58', 'sebastian', NULL, NULL, 7);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 1, '02', 2, 2026, '2026-12-03', '323', 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":25,\"proyek_id\":4,\"no_kelompok\":1,\"nama_kelompok\":\"Chiller\",\"uraian\":\"AC Chiller 20 PK\",\"jumlah\":1,\"satuan\":\"Unit\",\"harga\":30000000,\"total\":30000000},{\"id\":26,\"proyek_id\":4,\"no_kelompok\":2,\"nama_kelompok\":\"asd\",\"uraian\":\"asdad\",\"jumlah\":1,\"satuan\":\"asd\",\"harga\":1212,\"total\":1212}]', 30001212.00, NULL, NULL, '2026-12-03 14:06:40', 'sebastian', '2026-12-03 23:29:02', 'sebastian', NULL, NULL, 8);
+COMMIT;
+
+-- ----------------------------
+-- Table structure for log_proyek_invoice
+-- ----------------------------
+DROP TABLE IF EXISTS `log_proyek_invoice`;
+CREATE TABLE `log_proyek_invoice` (
+  `id` bigint(20) DEFAULT NULL,
+  `proyek_id` bigint(20) DEFAULT NULL,
+  `nomor` int(11) DEFAULT NULL,
+  `tanggal` date DEFAULT NULL,
+  `batas_waktu` date DEFAULT NULL,
+  `kata_pengantar_id` bigint(20) DEFAULT NULL,
+  `catatan_penawaran_id` bigint(20) DEFAULT NULL,
+  `tanda_tangan_id` bigint(20) DEFAULT NULL,
+  `keterangan` varchar(255) DEFAULT NULL,
+  `tagihan` decimal(20,2) DEFAULT NULL,
+  `dibayar` decimal(20,2) DEFAULT NULL,
+  `bank_id` bigint(20) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `created_by` varchar(255) DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `updated_by` varchar(255) DEFAULT NULL,
+  `deleted_at` datetime DEFAULT NULL,
+  `deleted_by` varchar(255) DEFAULT NULL,
+  `no_urut` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ----------------------------
+-- Records of log_proyek_invoice
+-- ----------------------------
+BEGIN;
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 4, 1, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:32:58', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 4, 2, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:33:00', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 4, 3, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:34:32', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 4, 4, '2026-12-24', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:35:24', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 4, 4, '2026-12-25', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:35:24', 'sebastian', '2026-12-03 23:41:00', 'sebastian', NULL, NULL, 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 4, 1, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:32:58', 'sebastian', NULL, NULL, '2026-12-03 23:50:56', 'sebastian', 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 4, 2, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:33:00', 'sebastian', NULL, NULL, '2026-12-03 23:50:58', 'sebastian', 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 4, 3, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:34:32', 'sebastian', NULL, NULL, '2026-12-03 23:51:00', 'sebastian', 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 4, 4, '2026-12-25', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:35:24', 'sebastian', '2026-12-03 23:41:00', 'sebastian', '2026-12-03 23:51:01', 'sebastian', 3);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (5, 4, 1, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:53:47', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (5, 4, 1, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:53:47', 'sebastian', NULL, NULL, '2026-12-03 23:54:14', 'sebastian', 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (6, 4, 1, '2026-12-01', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:55:50', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (6, 4, 1, '2026-12-02', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:55:50', 'sebastian', '2026-12-03 23:55:59', 'sebastian', NULL, NULL, 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (6, 4, 1, '2026-12-02', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:55:50', 'sebastian', '2026-12-03 23:55:59', 'sebastian', '2026-12-03 23:56:01', 'sebastian', 3);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (7, 4, 1, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:57:39', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (7, 4, 1, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-03 23:57:39', 'sebastian', NULL, NULL, '2026-12-04 00:03:40', 'sebastian', 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (8, 4, 1, '2026-12-01', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-04 00:03:51', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (8, 4, 1, '2026-12-02', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-04 00:03:51', 'sebastian', '2026-12-04 00:03:58', 'sebastian', NULL, NULL, 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (9, 4, 2, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-04 00:04:01', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (9, 4, 2, '2026-12-03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-04 00:04:01', 'sebastian', NULL, NULL, '2026-12-04 00:04:06', 'sebastian', 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (8, 4, 1, '2026-12-02', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-04 00:03:51', 'sebastian', '2026-12-04 00:03:58', 'sebastian', '2026-12-04 00:04:09', 'sebastian', 3);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (10, 4, 1, '2026-12-04', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-04 00:07:15', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (10, 4, 1, '2026-12-14', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-04 00:07:15', 'sebastian', '2026-12-04 00:07:18', 'sebastian', NULL, NULL, 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (10, 4, 1, '2026-12-14', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-04 00:07:15', 'sebastian', '2026-12-04 00:07:18', 'sebastian', '2026-12-04 00:07:20', 'sebastian', 3);
 COMMIT;
 
 -- ----------------------------
@@ -1450,13 +1523,17 @@ INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek'
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'get-email.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'get-karyawan.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'get-no-telp.php');
+INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'hapus-invoice.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'hapus.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'simpan-customer.php');
+INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'simpan-invoice.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'simpan.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-barang.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-customer.php');
+INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-invoice.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-jasa.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil.php');
+INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'ubah-invoice.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'ubah.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'rak', 'form.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'rak', 'hapus.php');
@@ -1632,12 +1709,13 @@ CREATE TABLE `penawaran` (
   `updated_at` datetime DEFAULT NULL,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of penawaran
 -- ----------------------------
 BEGIN;
+INSERT INTO `penawaran` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `batas_waktu`, `karyawan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `credit_limit_customer`, `detail`, `jumlah`, `jumlah_pesanan`, `sub_total`, `persen_diskon`, `diskon`, `dpp`, `persen_ppn`, `ppn`, `total`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (1, 1, '02', 1, 2026, '2026-12-02', 2, 1, 1, 8.00, 1, 3, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp_customer\":\"1\"}]', '[{\"no_wa_customer\":\"2\"}]', '[{\"email_customer\":\"3\"}]', NULL, '[{\"id\":1,\"penawaran_id\":1,\"barang_id\":4,\"jasa_id\":null,\"nama_produk\":\"001 - AC DAIKIN STC15YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 0,5 PK (5.000 BTU/H)\",\"satuan\":\"Unit\",\"harga\":3840000,\"jenis_ppn\":\"Belum PPN\",\"harga_sebelum_ppn\":3840000,\"jumlah\":1,\"jumlah_pesanan\":null,\"sub_total\":3801600,\"sub_total_sebelum_ppn\":3801600,\"diskon_item\":38400,\"diskon_item_detail\":[{\"jenis\":\"%\",\"jumlah\":1}],\"diskon_faktur\":0,\"dpp\":3801600,\"persen_ppn\":0,\"nominal_ppn\":0,\"total\":3801600,\"approved_at\":null,\"approved_by\":null,\"approved_type\":null,\"rejected_at\":null,\"rejected_by\":null,\"retur\":null}]', 1.00, NULL, 3801600.00, NULL, NULL, 3801600.00, NULL, 0.00, 3801600.00, NULL, NULL, NULL, NULL, NULL, '2026-12-02 09:14:48', 'sebastian', NULL, NULL);
 COMMIT;
 
 -- ----------------------------
@@ -1672,12 +1750,13 @@ CREATE TABLE `penawaran_detail` (
   `rejected_by` varchar(255) DEFAULT NULL,
   `retur` decimal(20,2) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of penawaran_detail
 -- ----------------------------
 BEGIN;
+INSERT INTO `penawaran_detail` (`id`, `penawaran_id`, `barang_id`, `jasa_id`, `nama_produk`, `satuan`, `harga`, `jenis_ppn`, `harga_sebelum_ppn`, `jumlah`, `jumlah_pesanan`, `sub_total`, `sub_total_sebelum_ppn`, `diskon_item`, `diskon_item_detail`, `diskon_faktur`, `dpp`, `persen_ppn`, `nominal_ppn`, `total`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `retur`) VALUES (1, 1, 4, NULL, '001 - AC DAIKIN STC15YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 0,5 PK (5.000 BTU/H)', 'Unit', 3840000.00, 'Belum PPN', 3840000.00, 1.00, NULL, 3801600.00, 3801600.00, 38400.00, '[{\"jenis\":\"%\",\"jumlah\":1}]', 0.00, 3801600.00, 0.00, 0.00, 3801600.00, NULL, NULL, NULL, NULL, NULL, NULL);
 COMMIT;
 
 -- ----------------------------
@@ -1838,13 +1917,14 @@ CREATE TABLE `penjualan` (
   `updated_at` datetime DEFAULT NULL,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of penjualan
 -- ----------------------------
 BEGIN;
 INSERT INTO `penjualan` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `pesanan_id`, `karyawan_id`, `batas_waktu_pembayaran`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `credit_limit_customer`, `detail`, `sub_total`, `persen_diskon`, `diskon`, `dpp`, `persen_ppn`, `ppn`, `total`, `bank_id`, `termin`, `dibayar`, `pembayaran`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (3, 1, 'INV', 1, 2026, '2026-11-24', NULL, 1, NULL, 1, 1, 'Bapak Sumanto', 'Jl. Sidodadi No. 17', NULL, NULL, '[{\"no_telp_customer\":\"08127127123\"}]', '[{\"no_wa_customer\":\"08127127123\"}]', NULL, 7.00, '[{\"id\":4,\"penjualan_id\":3,\"pesanan_detail_id\":null,\"barang_id\":6,\"jasa_id\":null,\"nama_produk\":\"001 - AC DAIKIN STC25YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 1 PK (9.000 BTU/H)\",\"satuan\":\"Unit\",\"harga\":4570000,\"jenis_ppn\":\"Non PPN\",\"harga_sebelum_ppn\":4570000,\"jumlah\":1,\"sub_total\":4570000,\"sub_total_sebelum_ppn\":4570000,\"diskon_item\":0,\"diskon_item_detail\":[],\"diskon_faktur\":0,\"dpp\":0,\"persen_ppn\":0,\"nominal_ppn\":0,\"total\":4570000,\"approved_at\":\"2026-11-24 02:29:25\",\"approved_by\":\"sebastian\",\"approved_type\":\"auto\",\"rejected_at\":null,\"rejected_by\":null,\"jumlah_ditandai\":1,\"jumlah_dikirim\":1,\"ditandai\":[{\"id\":1,\"penjualan_detail_id\":4,\"barang_masuk_detail_id\":2,\"jumlah\":1,\"dikirim\":1}],\"jumlah_retur\":null}]', 4570000.00, NULL, NULL, 0.00, NULL, 0.00, 4570000.00, 1, '[{\"id\":4,\"penjualan_id\":3,\"tanggal\":\"2026-12-01\",\"nominal\":1000000,\"dibayar\":1000000},{\"id\":5,\"penjualan_id\":3,\"tanggal\":\"2026-12-09\",\"nominal\":1000000,\"dibayar\":0},{\"id\":6,\"penjualan_id\":3,\"tanggal\":\"2026-12-16\",\"nominal\":1570000,\"dibayar\":0},{\"id\":7,\"penjualan_id\":3,\"tanggal\":\"2026-11-24\",\"nominal\":1000000,\"dibayar\":null}]', 1000000.00, '[{\"id\":3,\"penjualan_id\":3,\"tanggal\":\"2026-11-24\",\"nominal\":1000000,\"metode_pembayaran_id\":2,\"keterangan\":null,\"created_at\":\"2026-11-24 02:26:42\",\"created_by\":\"sebastian\",\"updated_at\":null,\"updated_by\":null}]', '2026-11-24 02:29:25', 'sebastian', 'auto', NULL, NULL, '2026-11-24 02:26:22', 'sebastian', '2026-11-24 02:29:25', 'sebastian');
+INSERT INTO `penjualan` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `pesanan_id`, `karyawan_id`, `batas_waktu_pembayaran`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `credit_limit_customer`, `detail`, `sub_total`, `persen_diskon`, `diskon`, `dpp`, `persen_ppn`, `ppn`, `total`, `bank_id`, `termin`, `dibayar`, `pembayaran`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (4, 1, 'INV', 1, 2026, '2026-12-02', NULL, 1, NULL, 1, 3, 'PT', 'SAD', 'MEDAN', 'SUMUT', '[{\"no_telp_customer\":\"1\"}]', '[{\"no_wa_customer\":\"2\"}]', '[{\"email_customer\":\"3\"}]', NULL, '[{\"id\":5,\"penjualan_id\":4,\"pesanan_detail_id\":null,\"barang_id\":4,\"jasa_id\":null,\"nama_produk\":\"001 - AC DAIKIN STC15YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 0,5 PK (5.000 BTU/H)\",\"satuan\":\"Unit\",\"harga\":3840000,\"jenis_ppn\":\"Non PPN\",\"harga_sebelum_ppn\":3840000,\"jumlah\":1,\"sub_total\":3840000,\"sub_total_sebelum_ppn\":3840000,\"diskon_item\":0,\"diskon_item_detail\":[],\"diskon_faktur\":0,\"dpp\":0,\"persen_ppn\":0,\"nominal_ppn\":0,\"total\":3840000,\"approved_at\":\"2026-12-02 09:25:59\",\"approved_by\":\"sebastian\",\"approved_type\":\"auto\",\"rejected_at\":null,\"rejected_by\":null,\"jumlah_ditandai\":0,\"jumlah_dikirim\":null,\"ditandai\":[],\"jumlah_retur\":null}]', 3840000.00, NULL, NULL, 0.00, NULL, 0.00, 3840000.00, 1, '[]', 3840000.00, NULL, '2026-12-02 09:25:59', 'sebastian', 'auto', NULL, NULL, '2026-12-02 09:25:59', 'sebastian', NULL, NULL);
 COMMIT;
 
 -- ----------------------------
@@ -1882,13 +1962,14 @@ CREATE TABLE `penjualan_detail` (
   `ditandai` text DEFAULT NULL,
   `jumlah_retur` decimal(20,2) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of penjualan_detail
 -- ----------------------------
 BEGIN;
 INSERT INTO `penjualan_detail` (`id`, `penjualan_id`, `pesanan_detail_id`, `barang_id`, `jasa_id`, `nama_produk`, `satuan`, `harga`, `jenis_ppn`, `harga_sebelum_ppn`, `jumlah`, `sub_total`, `sub_total_sebelum_ppn`, `diskon_item`, `diskon_item_detail`, `diskon_faktur`, `dpp`, `persen_ppn`, `nominal_ppn`, `total`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `jumlah_ditandai`, `jumlah_dikirim`, `ditandai`, `jumlah_retur`) VALUES (4, 3, NULL, 6, NULL, '001 - AC DAIKIN STC25YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 1 PK (9.000 BTU/H)', 'Unit', 4570000.00, 'Non PPN', 4570000.00, 1.00, 4570000.00, 4570000.00, 0.00, '[]', 0.00, 0.00, 0.00, 0.00, 4570000.00, '2026-11-24 02:29:25', 'sebastian', 'auto', NULL, NULL, 1.00, 1.00, '[{\"id\":1,\"penjualan_detail_id\":4,\"barang_masuk_detail_id\":2,\"jumlah\":1,\"dikirim\":1}]', NULL);
+INSERT INTO `penjualan_detail` (`id`, `penjualan_id`, `pesanan_detail_id`, `barang_id`, `jasa_id`, `nama_produk`, `satuan`, `harga`, `jenis_ppn`, `harga_sebelum_ppn`, `jumlah`, `sub_total`, `sub_total_sebelum_ppn`, `diskon_item`, `diskon_item_detail`, `diskon_faktur`, `dpp`, `persen_ppn`, `nominal_ppn`, `total`, `approved_at`, `approved_by`, `approved_type`, `rejected_at`, `rejected_by`, `jumlah_ditandai`, `jumlah_dikirim`, `ditandai`, `jumlah_retur`) VALUES (5, 4, NULL, 4, NULL, '001 - AC DAIKIN STC15YV SPLIT WALL MOUNTED SUPER MINI SPLIT (SMS) 0,5 PK (5.000 BTU/H)', 'Unit', 3840000.00, 'Non PPN', 3840000.00, 1.00, 3840000.00, 3840000.00, 0.00, '[]', 0.00, 0.00, 0.00, 0.00, 3840000.00, '2026-12-02 09:25:59', 'sebastian', 'auto', NULL, NULL, 0.00, NULL, '[]', NULL);
 COMMIT;
 
 -- ----------------------------
@@ -1927,13 +2008,14 @@ CREATE TABLE `penjualan_pembayaran` (
   `updated_at` datetime DEFAULT NULL,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of penjualan_pembayaran
 -- ----------------------------
 BEGIN;
 INSERT INTO `penjualan_pembayaran` (`id`, `penjualan_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (3, 3, '2026-11-24', 1000000.00, 2, NULL, '2026-11-24 02:26:42', 'sebastian', NULL, NULL);
+INSERT INTO `penjualan_pembayaran` (`id`, `penjualan_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (4, 4, '2026-12-02', 3840000.00, 2, NULL, '2026-12-02 09:25:59', 'sebastian', NULL, NULL);
 COMMIT;
 
 -- ----------------------------
@@ -2018,7 +2100,7 @@ CREATE TABLE `pesanan` (
   `updated_at` datetime DEFAULT NULL,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of pesanan
@@ -2061,7 +2143,7 @@ CREATE TABLE `pesanan_detail` (
   `rejected_by` varchar(255) DEFAULT NULL,
   `retur` decimal(20,2) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of pesanan_detail
@@ -2083,9 +2165,6 @@ CREATE TABLE `proyek` (
   `tahun` int(11) DEFAULT NULL,
   `tanggal` date DEFAULT NULL,
   `nomor_po` varchar(255) DEFAULT NULL,
-  `kata_pengantar_id` bigint(20) DEFAULT NULL,
-  `catatan_penawaran_id` bigint(20) DEFAULT NULL,
-  `tanda_tangan_id` bigint(20) DEFAULT NULL,
   `customer_id` bigint(20) DEFAULT NULL,
   `nama_customer` varchar(255) DEFAULT NULL,
   `alamat_customer` varchar(255) DEFAULT NULL,
@@ -2096,19 +2175,21 @@ CREATE TABLE `proyek` (
   `email_customer` varchar(255) DEFAULT NULL,
   `detail` text DEFAULT NULL,
   `total` decimal(20,2) DEFAULT NULL,
-  `bank_id` bigint(20) DEFAULT NULL,
+  `dibayar` decimal(20,2) DEFAULT NULL,
+  `jumlah_invoice` int(11) DEFAULT NULL,
   `created_at` datetime DEFAULT NULL,
   `created_by` varchar(255) DEFAULT NULL,
   `updated_at` datetime DEFAULT NULL,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of proyek
 -- ----------------------------
 BEGIN;
-INSERT INTO `proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, NULL, 1, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":8,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"asdasd\",\"jumlah\":1,\"satuan\":\"sds\",\"harga\":10000,\"total\":10000}]', 10000.00, 1, '2026-12-01 15:40:00', 'sebastian', '2026-12-01 18:05:28', 'sebastian');
+INSERT INTO `proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (2, 1, '02', 1, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":12,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"AC\",\"jumlah\":2,\"satuan\":\"Unit\",\"harga\":3000000,\"total\":6000000},{\"id\":13,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":\"AS\",\"uraian\":\"Instal\",\"jumlah\":2,\"satuan\":\"Unit\",\"harga\":200000,\"total\":400000}]', 6400000.00, NULL, NULL, '2026-12-01 15:40:00', 'sebastian', '2026-12-03 14:00:13', 'sebastian');
+INSERT INTO `proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (4, 1, '02', 2, 2026, '2026-12-03', '323', 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":25,\"proyek_id\":4,\"no_kelompok\":1,\"nama_kelompok\":\"Chiller\",\"uraian\":\"AC Chiller 20 PK\",\"jumlah\":1,\"satuan\":\"Unit\",\"harga\":30000000,\"total\":30000000},{\"id\":26,\"proyek_id\":4,\"no_kelompok\":2,\"nama_kelompok\":\"asd\",\"uraian\":\"asdad\",\"jumlah\":1,\"satuan\":\"asd\",\"harga\":1212,\"total\":1212}]', 30001212.00, NULL, 0, '2026-12-03 14:06:40', 'sebastian', '2026-12-03 23:29:02', 'sebastian');
 COMMIT;
 
 -- ----------------------------
@@ -2126,13 +2207,46 @@ CREATE TABLE `proyek_detail` (
   `harga` decimal(20,2) DEFAULT NULL,
   `total` decimal(20,2) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of proyek_detail
 -- ----------------------------
 BEGIN;
-INSERT INTO `proyek_detail` (`id`, `proyek_id`, `no_kelompok`, `nama_kelompok`, `uraian`, `jumlah`, `satuan`, `harga`, `total`) VALUES (8, 2, 1, 'AS', 'asdasd', 1.00, 'sds', 10000.00, 10000.00);
+INSERT INTO `proyek_detail` (`id`, `proyek_id`, `no_kelompok`, `nama_kelompok`, `uraian`, `jumlah`, `satuan`, `harga`, `total`) VALUES (12, 2, 1, 'AS', 'AC', 2.00, 'Unit', 3000000.00, 6000000.00);
+INSERT INTO `proyek_detail` (`id`, `proyek_id`, `no_kelompok`, `nama_kelompok`, `uraian`, `jumlah`, `satuan`, `harga`, `total`) VALUES (13, 2, 1, 'AS', 'Instal', 2.00, 'Unit', 200000.00, 400000.00);
+INSERT INTO `proyek_detail` (`id`, `proyek_id`, `no_kelompok`, `nama_kelompok`, `uraian`, `jumlah`, `satuan`, `harga`, `total`) VALUES (25, 4, 1, 'Chiller', 'AC Chiller 20 PK', 1.00, 'Unit', 30000000.00, 30000000.00);
+INSERT INTO `proyek_detail` (`id`, `proyek_id`, `no_kelompok`, `nama_kelompok`, `uraian`, `jumlah`, `satuan`, `harga`, `total`) VALUES (26, 4, 2, 'asd', 'asdad', 1.00, 'asd', 1212.00, 1212.00);
+COMMIT;
+
+-- ----------------------------
+-- Table structure for proyek_invoice
+-- ----------------------------
+DROP TABLE IF EXISTS `proyek_invoice`;
+CREATE TABLE `proyek_invoice` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `proyek_id` bigint(20) DEFAULT NULL,
+  `nomor` int(11) DEFAULT NULL,
+  `tanggal` date DEFAULT NULL,
+  `batas_waktu` date DEFAULT NULL,
+  `kata_pengantar_id` bigint(20) DEFAULT NULL,
+  `catatan_penawaran_id` bigint(20) DEFAULT NULL,
+  `tanda_tangan_id` bigint(20) DEFAULT NULL,
+  `keterangan` varchar(255) DEFAULT NULL,
+  `tagihan` decimal(20,2) DEFAULT NULL,
+  `dibayar` decimal(20,2) DEFAULT NULL,
+  `bank_id` bigint(20) DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `created_by` varchar(255) DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `updated_by` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ----------------------------
+-- Records of proyek_invoice
+-- ----------------------------
+BEGIN;
 COMMIT;
 
 -- ----------------------------
@@ -2274,7 +2388,7 @@ BEGIN;
 INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('001', NULL, 2, 1, 'Dedi Wijaya', 'Admin', 1, NULL);
 INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('admin', 'D020BBE760B03D57B3DAFFD56DA97A88', 3, NULL, NULL, NULL, NULL, '2026-05-09 09:42:03');
 INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('emi', 'B8D85278BA64E65A5A42EC6EF3AEF773', 3, NULL, NULL, NULL, NULL, '2026-11-21 19:23:06');
-INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('sebastian', '4EF85E04C537B51F6CE117869B64EE64', 1, NULL, 'Sebastian', NULL, 6, '2026-12-01 15:26:59');
+INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('sebastian', '4EF85E04C537B51F6CE117869B64EE64', 1, NULL, 'Sebastian', NULL, 6, '2026-12-03 20:09:11');
 INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('tasya', '3830DFE131B2B227176795DD6DF39C6916F25D384E066476575F030368625A87', 3, NULL, NULL, NULL, NULL, NULL);
 COMMIT;
 
