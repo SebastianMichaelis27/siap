@@ -1,0 +1,119 @@
+<?php
+
+ include("../bjksadkhrej121lkjkjk.php");
+
+ $Nama_Tabel = preg_replace('/[^a-zA-Z0-9_]/', '', $_POST['Nama_Tabel'] ?? '');
+
+ $where = " where proyek_id = ?";
+ $params = array($_POST['proyek_id'] ?? null);
+ $types = "i";
+
+ $nhalaman = 1;
+ $halaman = 1;
+ if(isset($_POST['halaman']) && $_POST['halaman'] !== "")
+  { $halaman = $_POST['halaman'];
+  }
+
+ $nListView = 0;
+ $execute = $koneksi->prepare("select count(*) as jlh from ".$Nama_Tabel.$where);
+ if(count($params) > 0)
+  { $execute->bind_param($types, ...$params);
+  }
+ $execute->execute();
+ $result = $execute->get_result();
+ while($row = $result->fetch_assoc())
+  { $nListView = $row['jlh'];
+  }
+ 
+ if($nListView > $_POST['maxRecord'])
+  { $bagi = $nListView / $_POST['maxRecord'];
+    $mod = $nListView % $_POST['maxRecord'];
+    if($mod == 0)
+     { $nhalaman = intval($bagi);
+     }
+    else
+     { $nhalaman = intval($bagi) + 1;
+     }
+  }
+
+ if($halaman > $nhalaman)
+  { $halaman = $nhalaman;
+  }
+ if($halaman < 1)
+  { $halaman = 1;
+  }
+
+ $option_halaman = "<option></option>";
+ for($i=1; $i<=$nhalaman; $i++)
+  { if($i == $halaman)
+     { $option_halaman .= "<option value='".$i."' selected>".$i."</option>";
+     }
+    else
+     { $option_halaman .= "<option value='".$i."'>".$i."</option>";
+     }
+  }
+
+ echo "<input type='hidden' id='txthalamaninvoice' value='".$halaman."'>
+       <input type='hidden' id='txtnhalamaninvoice' value='".$nhalaman."'>
+       <select style='display:none;' id='temp-preview-halaman-invoice'>".$option_halaman."</select>";
+
+ echo "<table class='table table-bordered' style='margin-top:5px; margin-bottom:5px;'>
+        <tr>
+         <th style='padding:2px 4px 2px 4px; width:90px; min-width:90px; max-width:90px;'>Tanggal</th>
+         <th style='padding:2px 4px 2px 4px; text-align:center; width:100px; max-width:100px; min-width:100px;'>Act</th>
+        </tr>";
+
+ $descTable = array();
+ $query = "desc ".$Nama_Tabel;
+ $execute = mysqli_query($koneksi, $query);
+ while($row = mysqli_fetch_array($execute))
+  { array_push($descTable, array(
+     "Field" => $row['Field'],
+     "Type" => $row['Type'],
+    ));
+  }
+
+ $dataRows = array();
+ $limit = $halaman * $_POST['maxRecord'];
+ $start = $limit - $_POST['maxRecord'];
+ $execute = $koneksi->prepare("select ".$Nama_Tabel.".* from ".$Nama_Tabel.$where." order by ".$Nama_Tabel.".tanggal desc, ".$Nama_Tabel.".id desc limit ".intval($_POST['maxRecord'])." offset ".$start);
+ if(count($params) > 0)
+  { $execute->bind_param($types, ...$params);
+  }
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataRows = $result->fetch_all(MYSQLI_ASSOC);
+
+
+ $DataEdit = "";
+ for($i=0; $i<count($dataRows); $i++)
+  { foreach($dataRows[$i] as $key => &$value)
+     { if(strval($value) !== "")
+        { if($key == "tanggal")
+           { $value = date('d-m-Y', strtotime($value));
+           }
+          else if(is_numeric($value))
+           { $value = formatAngka($value);
+           }
+        }
+       $DataEdit .= '<textarea class="textarea_invoice_edit-'.$key.'">'.$value.'</textarea>';
+     }
+    unset($value);
+
+    echo "<tr>
+           <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['tanggal']."</td>
+           <td style='padding:2px 4px 2px 4px; text-align:center;'>
+            <button type='button' class='btn btn-default edit-invoice' title='Edit' onclick='editInvoice(this);'><i class='fa fa-edit'></i></button>
+            <button type='button' class='btn btn-default hapus-invoice' title='Hapus' onclick='konfirmasiHapusInvoice(this);'><i class='fa fa-trash'></i></button>
+           </td>
+          </tr>";
+
+  }
+
+ echo " </table>
+        <div>Jumlah Halaman : ".formatAngka($nhalaman)."</div>
+        <div>Menampilkan ".count($dataRows)." dari ".$nListView." record</div>";
+
+ echo "<div style='display:none;'>".$DataEdit."</div>";
+
+?>

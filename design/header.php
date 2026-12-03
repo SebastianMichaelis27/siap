@@ -160,6 +160,14 @@
   .error
    { color : red;
    }
+  .modal-content
+   { border-radius : 5px;
+     border : 0px;
+   }
+  .modal-header
+   { border-top-left-radius : 5px;
+     border-top-right-radius : 5px;
+   }
  </style>
 </head>
 <body class='hold-transition skin-blue sidebar-mini' style='overflow-y:auto;'>

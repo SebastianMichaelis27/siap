@@ -236,6 +236,10 @@
   { max-width : 1200px;
     width : 100%;
   }
+ #popUpInvoice .modal-header
+  { background-color : #b80000;
+    color : white;
+  }
 </style>
 <a id='link-cetak' target='#blank'></a>
 <section class='content'>
@@ -304,48 +308,15 @@
              <div class='error' id='error-tanggal'></div>
             </div>
            </div>
-           <div class='row' style='margin-top:5px;'>
+          </div>
+          <div class='col-md-6'>
+           <div class='row'>
             <div class='col-md-4' style='padding-top:7px;'>
              <label>Nomor PO</label>
             </div>
             <div class='col-md-8'>
              <input type='text' class='form-control fieldku' autocomplete='new-password' id='nomor_po'>
              <div class='error' id='error-nomor_po'></div>
-            </div>
-           </div>
-          </div>
-          <div class='col-md-6'>
-           <div class='row'>
-            <div class='col-md-4' style='padding-top:7px;'>
-             <label>Kata Pengantar *</label>
-            </div>
-            <div class='col-md-8'>
-             <select class='form-control fieldku' style='width:100%;' id='kata_pengantar_id'>
-              <?= $list_kata_pengantar ?>
-             </select>
-             <div class='error' id='error-kata_pengantar_id'></div>
-            </div>
-           </div>
-           <div class='row' style='margin-top:5px;'>
-            <div class='col-md-4' style='padding-top:7px;'>
-             <label>Catatan</label>
-            </div>
-            <div class='col-md-8'>
-             <select class='form-control fieldku' style='width:100%;' id='catatan_penawaran_id'>
-              <?= $list_catatan_penawaran ?>
-             </select>
-             <div class='error' id='error-catatan_penawaran_id'></div>
-            </div>
-           </div>
-           <div class='row' style='margin-top:5px;'>
-            <div class='col-md-4' style='padding-top:7px;'>
-             <label>Tanda Tangan *</label>
-            </div>
-            <div class='col-md-8'>
-             <select class='form-control fieldku' style='width:100%;' id='tanda_tangan_id'>
-              <?= $list_tanda_tangan ?>
-             </select>
-             <div class='error' id='error-tanda_tangan_id'></div>
             </div>
            </div>
           </div>
@@ -470,21 +441,11 @@
        </div>
       </div>
       <div class='row' style='margin-top:5px;'>
-       <div class='col-md-2 col-md-offset-7' style='padding-top:7px;'>
+       <div class='col-md-1 col-md-offset-9' style='padding-top:7px;'>
         <label>Total</label>
        </div>
-       <div class='col-md-3'>
+       <div class='col-md-2'>
         <input type='text' class='form-control fieldku' autocomplete='new-password' style='text-align:right;' readonly id='total'>
-       </div>
-      </div>
-      <div class='row' style='margin-top:5px;'>
-       <div class='col-md-2 col-md-offset-7' style='padding-top:7px;'>
-        <label>Bank Pembayaran</label>
-       </div>
-       <div class='col-md-3'>
-        <select class='form-control fieldku' id='bank_id'>
-         <?= $list_bank ?>
-        </select>
        </div>
       </div>
      </div>
@@ -492,7 +453,61 @@
    </div>
    <div class='modal-footer'>
     <button type='button' class='btn btn-default' onclick='tutupPopUpForm();' id='btn-batal'><i class='fa fa-close'></i> Batal</button>
-    <button type='button' onclick='validasi()' class='btn btn-primary' style='float:right;' id='btnsimpan'><i class='fa fa-save'></i> Simpan</button>
+    <button type='button' onclick='validasi()' class='btn btn-primary' style='float:right;' id='btn-simpan'><i class='fa fa-save'></i> Simpan</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class='modal' id='popUpInvoice'>
+ <div class='modal-dialog'>
+  <div class='modal-content'>
+   <div class='modal-header'>
+    <button type='button' class='close'>&times</button>
+    <h4 class='modal-title'>Invoice</h4>
+   </div>
+   <div class='modal-body'>
+
+    <input type='hidden' id='edit_invoice-id'>
+    <div id='div-input-invoice'>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-2' style='padding-top:7px;'>
+       <label>Tanggal *</label>
+      </div>
+      <div class='col-md-4'>
+       <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+        <input type='text' class='form-control field-invoice tanggal' autocomplete='new-password' style='background-color:white;' readonly id='invoice-tanggal'>
+        <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('invoice-tanggal').value = '';"><i class='fa fa-close'></i></button>
+       </div>
+       <div class='error' id='error-invoice-tanggal'></div>
+      </div>
+     </div>
+    </div>
+
+    <div id='div-tampil-invoice'>
+     <div class='row'>
+      <div class='col-md-12'>
+       <input type='button' class='btn btn-default' value='&laquo' style='float:left; height:35px;' onclick='previousPageInvoice()'>
+       <div style='display:inline-block; max-width:80px; float:left;'>
+        <select class='form-control' style='text-align:center;' onchange='goToPage(this.value);' id='preview-halaman-invoice'>
+         <option value='1' selected>1</option>
+        </select>
+       </div>
+       <input type='button' class='btn btn-default' value='&raquo' style='float:left; height:35px;' onclick='nextPageInvoice()'>
+       <button type='button' class='btn btn-default' style='float:left; height:35px;' onclick='refreshInvoice();'><i class='fa fa-refresh'></i></button>
+       <button type='button' class='btn btn-default' style='float:left; height:35px;' onclick='tambahInvoice();'><i class='fa fa-plus'></i></button>
+      </div>
+     </div>
+     <div id='tabelkuinvoice' class='responsiveku'><input type='hidden' id='txthalamaninvoice' value='1'></div>
+    </div>
+    <div id='div-hapus-invoice'>
+     <h4>Yakin ingin menghapus data?</h4>
+    </div>
+
+   </div>
+   <div class='modal-footer'>
+    <button type='button' class='btn btn-default' id='btn-batal-invoice'></button>
+    <button type='button' class='btn btn-primary' style='float:right;' id='btn-simpan-invoice'></button>
    </div>
   </div>
  </div>
@@ -508,6 +523,14 @@
    <div class='modal-body'>
     <div class='row'>
      <div class='col-md-4' style='padding-top:7px;'>
+      <label>Nomor Proyek</label>
+     </div>
+     <div class='col-md-8'>
+      <input type='text' class='form-control field-cari' autocomplete='new-password' id='cari-nomor_proyek'>
+     </div>
+    </div>
+    <div class='row' style='margin-top:5px;'>
+     <div class='col-md-4' style='padding-top:7px;'>
       <label>Tanggal</label>
      </div>
      <div class='col-md-8'>
@@ -522,7 +545,7 @@
       <label>Nama Customer</label>
      </div>
      <div class='col-md-8'>
-      <input type='text' class='form-control field-cari nama_customer' autocomplete='new-password' id='cari-nama_customer'>
+      <input type='text' class='form-control field-cari' autocomplete='new-password' id='cari-nama_customer'>
      </div>
     </div>
    </div>
@@ -765,8 +788,6 @@
  </div>
 </div>
 
-<div id='div-result' style='display:none'></div>
-
 <script>
 
  var Nama_Tabel = 'proyek';
@@ -774,8 +795,6 @@
  var FieldRequired = [
   {field : 'cabang_id', label : 'Cabang'},
   {field : 'tanggal', label : 'Tanggal'},
-  {field : 'kata_pengantar_id', label : 'Kata Pengantar'},
-  {field : 'tanda_tangan_id', label : 'Tanda Tangan'},
   {field : 'customer_id', label : 'Customer'},
   {field : 'nama_customer', label : 'Nama Customer'},
   {field : 'alamat_customer', label : 'Alamat Customer'},
@@ -1002,7 +1021,8 @@
   }
 
  function responseSimpan()
-  { $('#div-result').html(event.srcElement.response);
+  { document.getElementsByClassName('loader')[0].style['display'] = 'none';
+    document.getElementsByClassName('loader-block')[0].style['display'] = 'none';
     if(event.srcElement.response !== "1")
      { alert(event.srcElement.response);
      }
@@ -1012,8 +1032,6 @@
        tutupPopUpForm();
        tutupPopUpHapus();
      }
-    document.getElementsByClassName('loader')[0].style['display'] = 'none';
-    document.getElementsByClassName('loader-block')[0].style['display'] = 'none';
   }
 
  function tampilListView()
@@ -1100,7 +1118,7 @@
     clearKelompokItem();
     document.getElementById('nomor_proyek').innerHTML = '';
     document.getElementById('div-nomor').innerHTML = '';
-    document.getElementById('btnsimpan').style['display'] = 'block';
+    document.getElementById('btn-simpan').style['display'] = 'block';
   }
 
  function cari()
@@ -1202,17 +1220,10 @@
     `;
 
     document.getElementById('nomor_proyek').innerHTML = " : " + document.getElementsByClassName('textarea_edit-nomor_proyek')[position].value;
-    document.body.scrollTop = 0; // For Safari
-    document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
     document.getElementById('btn-batal').innerHTML = "<i class='fa fa-close'></i> Batal";
     showModal('popUpForm');
+    document.querySelector('#popUpForm').scrollTop = 0;
     is_edit = 0;
-  }
-
- function view(label)
-  { edit(label);
-    document.getElementById('btn-batal').innerHTML = "<i class='fa fa-close'></i> Tutup";
-    document.getElementById('btnsimpan').style['display'] = 'none';
   }
 
  function konfirmasiHapus(label)
@@ -1691,7 +1702,6 @@
  function responseSimpanCustomer()
   { document.getElementsByClassName('loader')[0].style['display'] = 'none';
     document.getElementsByClassName('loader-block')[0].style['display'] = 'none';
-    $('#div-result').html(event.srcElement.response);
     try
      { var data = JSON.parse(event.srcElement.response);
        if(data.status == "1")
@@ -2091,6 +2101,231 @@
   }
 
  //Kelompok Item--------------------------------------------------------------------------------------------------------
+
+ //Invoice--------------------------------------------------------------------------------------------------------------
+
+ var FieldInvoiceTidakBolehRangkap = [];
+ var FieldInvoiceRequired = [
+  {field : 'tanggal', label : 'Tanggal'},
+ ];
+
+ function setInvoice(element)
+  { var list = document.getElementsByClassName(element.className);
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.getElementById('edit-id').value = document.getElementsByClassName('textarea_edit-id')[position].value;
+    document.querySelector('#popUpInvoice .modal-title').innerHTML = document.getElementsByClassName('textarea_edit-nomor_proyek')[position].value + ' - ' + document.getElementsByClassName('textarea_edit-nama_customer')[position].value;
+    tampilListViewInvoice();
+  }
+
+ function tambahInvoice()
+  { document.getElementById('div-input-invoice').style['display'] = 'block';
+    document.getElementById('div-tampil-invoice').style['display'] = 'none';
+    document.getElementById('div-hapus-invoice').style['display'] = 'none';
+    document.querySelector('#btn-simpan-invoice').style['display'] = 'inline-block';
+    document.querySelector('#btn-simpan-invoice').innerHTML = "<i class='fa fa-save'></i> Simpan";
+    document.querySelector('#btn-simpan-invoice').setAttribute('onclick', 'validasiInvoice();');
+    document.querySelector('#btn-batal-invoice').innerHTML = "<i class='fa fa-close'></i> Batal";
+    document.querySelector('#btn-batal-invoice').setAttribute('onclick', 'tampilInvoice();');
+    document.querySelector('#popUpInvoice .modal-header .close').setAttribute('onclick', 'tampilInvoice();');
+    showModal('popUpInvoice');
+  }
+
+ function tampilInvoice()
+  { document.getElementById('div-input-invoice').style['display'] = 'none';
+    document.getElementById('div-tampil-invoice').style['display'] = 'block';
+    document.getElementById('div-hapus-invoice').style['display'] = 'none';
+    document.querySelector('#btn-simpan-invoice').style['display'] = 'none';
+    document.querySelector('#btn-simpan-invoice').innerHTML = "";
+    document.querySelector('#btn-simpan-invoice').removeAttribute('onclick');
+    document.querySelector('#btn-batal-invoice').innerHTML = "<i class='fa fa-close'></i> Tutup";
+    document.querySelector('#btn-batal-invoice').setAttribute('onclick', 'tutupPopUpInvoice();');
+    document.querySelector('#popUpInvoice .modal-header .close').setAttribute('onclick', 'tutupPopUpInvoice();');
+    showModal('popUpInvoice');
+  }
+
+ function tampilListViewInvoice()
+  { var formdata = new FormData();
+    formdata.append('username', '<?= $_POST['username'] ?>');
+    formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+    formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+    formdata.append('token', '<?= $_POST['token'] ?>');
+    formdata.append('Nama_Tabel', 'proyek_invoice');
+    formdata.append('maxRecord', maxRecord);
+    formdata.append('halaman', document.getElementById('txthalamaninvoice').value);
+    formdata.append('proyek_id', document.getElementById('edit-id').value);
+    var ajax = new XMLHttpRequest();
+    ajax.addEventListener('load', responseTampilListViewInvoice, false);
+    ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/tampil-invoice.php');
+    ajax.send(formdata);
+  }
+
+ function responseTampilListViewInvoice()
+  { $('#tabelkuinvoice').html(event.srcElement.response);
+    document.getElementById('preview-halaman-invoice').innerHTML = document.getElementById('temp-preview-halaman-invoice').innerHTML;
+    tampilInvoice();
+    $('#preview-halaman-invoice').select2({ placeholder : 'Pilih', allowClear : false });
+  }
+
+ function tutupPopUpInvoice()
+  { hideModal('popUpInvoice');
+  }
+
+ function clearFieldInvoice()
+  { document.getElementById('edit_invoice-id').value = '';
+    var a = document.getElementsByClassName('field-invoice');
+    for(var loop=0; loop<a.length; loop++)
+     { a[loop].value = '';
+       try
+        { $('#' + a[loop].id).trigger('change');
+        }
+       catch(er) { }
+     }
+    var a = document.getElementsByClassName('error');
+    for(var loop=0; loop<a.length; loop++)
+     { a[loop].innerHTML = '';
+     }
+  }
+
+ function validasiInvoice()
+  { var error = 0;
+    var data = {};
+    data['proyek_id'] = document.getElementById('edit-id').value;
+    var a = document.getElementsByClassName('field-invoice');
+    for(var loop=0; loop<a.length; loop++)
+     { if(a[loop].value !== '')
+        { if(a[loop].id == 'invoice-tanggal')
+           { data[a[loop].id.toString().replaceAll('invoice-', '')] = normalisasi_tanggal(a[loop].value);
+           }
+          else
+           { data[a[loop].id.toString().replaceAll('invoice-', '')] = a[loop].value;
+           }
+        }
+       else
+        { data[a[loop].id.toString().replaceAll('invoice-', '')] = null;
+        }
+     }
+    for(var loop=0; loop<FieldInvoiceRequired.length; loop++)
+     { if(document.getElementById('invoice-' + FieldInvoiceRequired[loop].field).value == '')
+        { error++;
+          document.getElementById('error-' + 'invoice-' + FieldInvoiceRequired[loop].field).innerHTML = '<b>' + FieldInvoiceRequired[loop].label + '</b> wajib diisi';
+        }
+       else
+        { document.getElementById('error-' + 'invoice-' + FieldInvoiceRequired[loop].field).innerHTML = '';
+        }
+     }
+    if(error < 1)
+     { var DataTidakBolehRangkap = [];
+       for(var loop=0; loop<FieldInvoiceTidakBolehRangkap.length; loop++)
+        { var valueToPush = {};
+          valueToPush.field = FieldInvoiceTidakBolehRangkap[loop].field;
+          if(document.getElementById(FieldInvoiceTidakBolehRangkap[loop].field).value !== "")
+           { valueToPush.value = document.getElementById('invoice-' + FieldInvoiceTidakBolehRangkap[loop].field).value;
+           }
+          else
+           { valueToPush.value = null;
+           }
+          DataTidakBolehRangkap.push(valueToPush);
+        }
+       simpanInvoice(data, DataTidakBolehRangkap);
+     }
+  }
+
+ function simpanInvoice(data, DataTidakBolehRangkap)
+  { document.getElementsByClassName('loader')[0].style['display'] = 'block';
+    document.getElementsByClassName('loader-block')[0].style['display'] = 'block';
+    if(document.getElementById('edit_invoice-id').value == '')
+     { var formdata = new FormData();
+       formdata.append('username', '<?= $_POST['username'] ?>');
+       formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+       formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+       formdata.append('token', '<?= $_POST['token'] ?>');
+       formdata.append('Nama_Tabel', 'proyek_invoice');
+       formdata.append('DataTidakBolehRangkap', JSON.stringify(DataTidakBolehRangkap));
+       formdata.append('data', JSON.stringify(data));
+       var ajax = new XMLHttpRequest();
+       ajax.addEventListener('load', responseSimpanInvoice, false);
+       ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/simpan-invoice.php');
+       ajax.send(formdata);
+     }
+    else
+     { var formdata = new FormData();
+       formdata.append('username', '<?= $_POST['username'] ?>');
+       formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+       formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+       formdata.append('token', '<?= $_POST['token'] ?>');
+       formdata.append('Nama_Tabel', 'proyek_invoice');
+       formdata.append('DataTidakBolehRangkap', JSON.stringify(DataTidakBolehRangkap));
+       formdata.append('data', JSON.stringify(data));
+       formdata.append('id', document.getElementById('edit_invoice-id').value);
+       var ajax = new XMLHttpRequest();
+       ajax.addEventListener('load', responseSimpanInvoice, false);
+       ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/ubah-invoice.php');
+       ajax.send(formdata);
+     }
+  }
+
+ function responseSimpanInvoice()
+  { document.getElementsByClassName('loader')[0].style['display'] = 'none';
+    document.getElementsByClassName('loader-block')[0].style['display'] = 'none';
+    if(event.srcElement.response !== "1")
+     { alert(event.srcElement.response);
+     }
+    else
+     { clearFieldInvoice();
+       tampilListViewInvoice();
+       tampilListView();
+     }
+  }
+
+ function editInvoice(element)
+  { var list = document.getElementsByClassName(element.className);
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.getElementById('edit_invoice-id').value = document.getElementsByClassName('textarea_invoice_edit-id')[position].value;
+    var a = document.getElementsByClassName('field-invoice');
+    for(var loop=0; loop<a.length; loop++)
+     { document.getElementById(a[loop].id).value = document.getElementsByClassName('textarea_invoice_edit-' + a[loop].id.toString().replaceAll('invoice-', ''))[position].value;
+       try
+        { $('#' + a[loop].id).trigger('change');
+        }
+       catch(er) { }
+     }
+    tambahInvoice();
+  }
+
+ function konfirmasiHapusInvoice(element)
+  { var list = document.getElementsByClassName(element.className);
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.getElementById('edit_invoice-id').value = document.getElementsByClassName('textarea_invoice_edit-id')[position].value;
+    document.getElementById('div-input-invoice').style['display'] = 'none';
+    document.getElementById('div-tampil-invoice').style['display'] = 'none';
+    document.getElementById('div-hapus-invoice').style['display'] = 'block';
+    document.querySelector('#btn-simpan-invoice').style['display'] = 'inline-block';
+    document.querySelector('#btn-simpan-invoice').innerHTML = "<i class='fa fa-trash'></i> Hapus";
+    document.querySelector('#btn-simpan-invoice').setAttribute('onclick', 'hapusInvoice();');
+    document.querySelector('#btn-batal-invoice').innerHTML = "<i class='fa fa-close'></i> Batal";
+    document.querySelector('#btn-batal-invoice').setAttribute('onclick', 'tampilInvoice();');
+    document.querySelector('#popUpInvoice .modal-header .close').setAttribute('onclick', 'tampilInvoice();');
+    showModal('popUpInvoice');
+  }
+
+ function hapusInvoice()
+  { var formdata = new FormData();
+    formdata.append('username', '<?= $_POST['username'] ?>');
+    formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+    formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+    formdata.append('token', '<?= $_POST['token'] ?>');
+    formdata.append('Nama_Tabel', 'proyek_invoice');
+    formdata.append('id', document.getElementById('edit_invoice-id').value);
+    var ajax = new XMLHttpRequest();
+    ajax.addEventListener('load', responseSimpanInvoice, false);
+    ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/hapus-invoice.php');
+    ajax.send(formdata);
+  }
+
+ //Invoice--------------------------------------------------------------------------------------------------------------
 
  function cetak(element)
   { var list = document.getElementsByClassName('cetak');

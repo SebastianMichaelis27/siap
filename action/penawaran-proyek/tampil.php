@@ -99,7 +99,7 @@
  $DataEdit = "";
  $limit = $halaman * $_POST['maxRecord'];
  $start = $limit - $_POST['maxRecord'];
- $query = "select ".$_POST['Nama_Tabel'].".*, concat(".$_POST['Nama_Tabel'].".kode, '/', lpad(".$_POST['Nama_Tabel'].".nomor, if(3 > length(".$_POST['Nama_Tabel'].".nomor), 3, length(".$_POST['Nama_Tabel'].".nomor)), '0'), '/MIE/', to_roman(month(tanggal)), '/', ".$_POST['Nama_Tabel'].".tahun) as nomor_penawaran from ".$_POST['Nama_Tabel'].$queryFilter." order by ".$_POST['Nama_Tabel'].".tanggal desc, ".$_POST['Nama_Tabel'].".id desc limit ".$_POST['maxRecord']." offset ".$start;
+ $query = "select ".$_POST['Nama_Tabel'].".*, concat(lpad(".$_POST['Nama_Tabel'].".nomor, if(3 > length(".$_POST['Nama_Tabel'].".nomor), 3, length(".$_POST['Nama_Tabel'].".nomor)), '0'), '/', ".$_POST['Nama_Tabel'].".kode, '/MIE/', to_roman(month(tanggal)), '/', ".$_POST['Nama_Tabel'].".tahun) as nomor_penawaran from ".$_POST['Nama_Tabel'].$queryFilter." order by ".$_POST['Nama_Tabel'].".tanggal desc, ".$_POST['Nama_Tabel'].".id desc limit ".$_POST['maxRecord']." offset ".$start;
  $execute = mysqli_query($koneksi, $query);
  while($row = mysqli_fetch_array($execute))
   { $array_push = array();
