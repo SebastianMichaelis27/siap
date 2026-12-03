@@ -20,7 +20,7 @@
  if(isset($_POST['filter']) && ($_POST['filter'] !== "" || $_POST['filter'] !== "[]"))
   { $filter = json_decode($_POST['filter'], true);
     for($i=0; $i<count($filter); $i++)
-     { if($filter[$i]['field'] == "penawaran.tanggal")
+     { if($filter[$i]['field'] == "proyek.tanggal")
         { $queryFilter .= " and concat(".str_replace("'", "\'", $filter[$i]['field']).") = '".date('Y-m-d', strtotime($filter[$i]['value']))."'";
         }
        else
@@ -220,7 +220,9 @@
     $DataEdit .= "</div>";
   }
 
- echo " </table>Menampilkan ".count($dataRows)." dari ".$nListView." record";
+ echo " </table>
+        <div>Jumlah Halaman : ".formatAngka($nhalaman)."</div>
+        <div>Menampilkan ".count($dataRows)." dari ".$nListView." record</div>";
 
  echo "<div style='display:none;'>".$DataEdit."</div>";
 

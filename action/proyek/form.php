@@ -7,7 +7,12 @@
   }
  $execute = mysqli_query($koneksi, $query);
  while($row = mysqli_fetch_array($execute))
-  { $list_cabang .= "<option value='".$row['id']."'>".$row['nama']."</option>";
+  { if($list_cabang == "<option></option>")
+     { $list_cabang .= "<option value='".$row['id']."' selected>".$row['nama']."</option>";
+     }
+    else
+     { $list_cabang .= "<option value='".$row['id']."'>".$row['nama']."</option>";
+     }
   }
  $list_jenis_customer = "<option></option>";
  $query = "select * from jenis_customer order by jenis_customer asc";
@@ -227,249 +232,16 @@
      { grid-template-columns : 1fr 1fr;
      }
   }
+ #popUpForm .modal-dialog
+  { max-width : 1200px;
+    width : 100%;
+  }
 </style>
 <a id='link-cetak' target='#blank'></a>
 <section class='content'>
- <input type='hidden' id='edit-id'>
- <span id='filterKu' style='display:none;'>[]</span>
- <div class='box box-default'>
-  <div class='box-header with-border'>
-   <h3 class='box-title'>Proyek</h3>
-   <div class='box-tools pull-right'>
-    <button type='button' class='btn btn-box-tool' data-widget='collapse'><i class='fa fa-minus'></i></button>
-   </div>
-  </div>
-  <div class='box-body'>
-   <div class='row'>
-    <div class='col-md-12'>
-     <div class='row'>
-      <div class='col-md-12'>
-       <div style='border:1px solid silver; padding:15px;'>
-        <div style='display:inline-block; font-weight:bold; position:absolute; top:-10px; background:white;'>Proyek<span id='nomor_proyek'></span></div>
-        <div class='row'>
-         <div class='col-md-6'>
-          <div class='row' style='margin-bottom:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Cabang *</label>
-           </div>
-           <div class='col-md-8'>
-            <select class='form-control fieldku' style='width:100%;' onchange='tampilListView();' id='cabang_id'>
-             <?= $list_cabang ?>
-            </select>
-            <div class='error' id='error-cabang_id'></div>
-           </div>
-          </div>
-          <div id='div-nomor'></div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Tanggal *</label>
-           </div>
-           <div class='col-md-8'>
-            <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
-             <input type='text' class='form-control fieldku tanggal' autocomplete='new-password' style='background-color:white;' readonly id='tanggal'>
-             <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('tanggal').value = '';"><i class='fa fa-close'></i></button>
-            </div>
-            <div class='error' id='error-tanggal'></div>
-           </div>
-          </div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Nomor PO</label>
-           </div>
-           <div class='col-md-8'>
-            <input type='text' class='form-control fieldku' autocomplete='new-password' id='nomor_po'>
-            <div class='error' id='error-nomor_po'></div>
-           </div>
-          </div>
-         </div>
-         <div class='col-md-6'>
-          <div class='row'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Kata Pengantar *</label>
-           </div>
-           <div class='col-md-8'>
-            <select class='form-control fieldku' style='width:100%;' id='kata_pengantar_id'>
-             <?= $list_kata_pengantar ?>
-            </select>
-            <div class='error' id='error-kata_pengantar_id'></div>
-           </div>
-          </div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Catatan</label>
-           </div>
-           <div class='col-md-8'>
-            <select class='form-control fieldku' style='width:100%;' id='catatan_penawaran_id'>
-             <?= $list_catatan_penawaran ?>
-            </select>
-            <div class='error' id='error-catatan_penawaran_id'></div>
-           </div>
-          </div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Tanda Tangan *</label>
-           </div>
-           <div class='col-md-8'>
-            <select class='form-control fieldku' style='width:100%;' id='tanda_tangan_id'>
-             <?= $list_tanda_tangan ?>
-            </select>
-            <div class='error' id='error-tanda_tangan_id'></div>
-           </div>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-     <div class='row' style='margin-top:15px;'>
-      <div class='col-md-12'>
-       <div style='border:1px solid silver; padding:15px;'>
-        <div style='display:inline-block; font-weight:bold; position:absolute; top:-10px; background:white;'>Customer</div>
-        <div class='row'>
-         <div class='col-md-6'>
-          <div class='row'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Nama *</label>
-           </div>
-           <div class='col-md-8'>
-            <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
-             <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' readonly id='nama_customer'>
-             <button type='button' class='btn btn-warning' style='width:40px;' onclick='cariCustomer();'><i class='fa fa-search'></i></button>
-            </div>
-            <input type='hidden' class='fieldku' autocomplete='new-password' id='customer_id'>
-            <div class='error' id='error-customer_id'></div>
-            <div class='error' id='error-nama_customer'></div>
-           </div>
-          </div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Alamat *</label>
-           </div>
-           <div class='col-md-8'>
-            <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='alamat_customer'>
-            <div class='error' id='error-alamat_customer'></div>
-           </div>
-          </div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Kabupaten/Kota *</label>
-           </div>
-           <div class='col-md-8'>
-            <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='kabupaten_kota_customer'>
-            <div class='error' id='error-kabupaten_kota_customer'></div>
-           </div>
-          </div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Provinsi *</label>
-           </div>
-           <div class='col-md-8'>
-            <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='provinsi_customer'>
-            <div class='error' id='error-provinsi_customer'></div>
-           </div>
-          </div>
-         </div>
-         <div class='col-md-6'>
-          <div class='row'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>No Telp</label>
-           </div>
-           <div class='col-md-8'>
-            <div id="list-no_telp_customer" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
-           </div>
-          </div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>No Wa</label>
-           </div>
-           <div class='col-md-8'>
-            <div id="list-no_wa_customer" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
-           </div>
-          </div>
-          <div class='row' style='margin-top:5px;'>
-           <div class='col-md-4' style='padding-top:7px;'>
-            <label>Email</label>
-           </div>
-           <div class='col-md-8'>
-            <div id="list-email_customer" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
-           </div>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-     <div id='list-kelompok'>
-      <div class='row kelompok-item'>
-       <div class='col-md-12'>
-        <div class='group-border'>
-         <div class='group-title'>
-          <div><span class='group-number'>I</span>.<input type='hidden' class='nomor_kelompok'></div>
-          <div>
-           <input type='text' class='form-control nama_kelompok' style='width:100%;' placeholder='Kelompok Item Pekerjaan'>
-           <div class='error'></div>
-          </div>
-          <div style='display:grid; grid-template-columns:auto auto; gap:5px;'>
-           <button type='button' class='btn btn-success btn-add-kelompok' onclick='addKelompokItem();'><i class='fa fa-plus'></i></button>
-           <button type='button' class='btn btn-danger btn-hapus-kelompok' onclick='hapusKelompokItem(this);'><i class='fa fa-trash'></i></button>
-          </div>
-         </div>
-         <div class='group-body'>
-          <button type='button' class='btn btn-success btn-add-item' onclick='addItem(this);'><i class='fa fa-plus'></i> Item</button>
-          <div class='responsiveku'>
-           <table class='table table-bordered'>
-            <thead>
-             <tr>
-              <th style='width:70px; min-width:70px; max-width:70px; text-align:center;'>No.</th>
-              <th style='min-width:300px;'>Uraian Pekerjaan</th>
-              <th style='width:70px; min-width:70px; max-width:70px; text-align:center;'>Qty</th>
-              <th style='width:150px; min-width:150px; max-width:150px;'>Satuan</th>
-              <th style='width:120px; min-width:120px; max-width:120px; text-align:center;'>Harga</th>
-              <th style='width:120px; min-width:120px; max-width:120px; text-align:center;'>Total</th>
-              <th style='width:55px; min-width:55px; max-width:55px; text-align:center;'>Del</th>
-             </tr>
-            </thead>
-            <tbody></tbody>
-           </table>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-     <div class='row' style='margin-top:5px;'>
-      <div class='col-md-2 col-md-offset-7' style='padding-top:7px;'>
-       <label>Total</label>
-      </div>
-      <div class='col-md-3'>
-       <input type='text' class='form-control fieldku' autocomplete='new-password' style='text-align:right;' readonly id='total'>
-      </div>
-     </div>
-     <div class='row' style='margin-top:5px;'>
-      <div class='col-md-2 col-md-offset-7' style='padding-top:7px;'>
-       <label>Bank Pembayaran</label>
-      </div>
-      <div class='col-md-3'>
-       <select class='form-control fieldku' id='bank_id'>
-        <?= $list_bank ?>
-       </select>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
-  <div class='box-footer'>
-   <div class='row' style='margin-top:5px;'>
-    <div class='col-md-12'>
-     <button class='btn btn-primary pull-right' type='button' onclick='validasi();' id='btnsimpan'><i class='fa fa-save'></i> Simpan</button>
-     <button class='btn btn-default pull-right' type='button' onclick='filter();' id='btnfilter'><i class='fa fa-search'></i> Cari</button>
-    </div>
-   </div>
-  </div>
- </div>
  <div class='row'>
   <div class='col-md-12'>
-   <div class='box box-danger'>
+   <div class='box box-primary'>
     <div class='box-header with-border'>
      <h3 class='box-title'>List Proyek</h3>
     </div>
@@ -484,7 +256,14 @@
        </div>
        <input type='button' class='btn btn-default' value='&raquo' style='float:left; height:35px;' onclick='nextPage()'>
        <button type='button' class='btn btn-default' style='float:left; height:35px;' onclick='refresh();'><i class='fa fa-refresh'></i></button>
-       <span style='float:right; padding-top:10px;' id='jlh-halaman'>Jumlah Halaman :</span>
+       <button type='button' class='btn btn-default' style='float:left; height:35px;' onclick='setPencarian();' id='btn-cari'><i class='fa fa-search'></i></button>
+       <button type='button' class='btn btn-default' style='float:left; height:35px;' onclick='tambah();'><i class='fa fa-plus'></i></button>
+       <div style='float:left; min-width:100px;'>
+        <select class='form-control fieldku' style='width:100%;' onchange='tampilListView();' id='cabang_id'>
+         <?= $list_cabang ?>
+        </select>
+        <div class='error' id='error-cabang_id'></div>
+       </div>
       </div>
      </div>
      <div id='tabelku' class='responsiveku'><input type='hidden' id='txthalaman' value='1'></div>
@@ -493,6 +272,267 @@
   </div>
  </div>
 </section>
+
+<div class='modal' id='popUpForm'>
+ <div class='modal-dialog'>
+  <div class='modal-content'>
+   <div class='modal-header'>
+    <button type='button' class='close' onclick='tutupPopUpForm();'>&times</button>
+    <h4 class='modal-title'>Tambah Data</h4>
+   </div>
+   <div class='modal-body'>
+    <input type='hidden' id='edit-id'>
+    <span id='filterKu' style='display:none;'>[]</span>
+    <div class='row'>
+     <div class='col-md-12'>
+      <div class='row'>
+       <div class='col-md-12'>
+        <div style='border:1px solid silver; padding:15px;'>
+         <div style='display:inline-block; font-weight:bold; position:absolute; top:-10px; background:white;'>Proyek<span id='nomor_proyek'></span></div>
+         <div class='row'>
+          <div class='col-md-6'>
+           <div id='div-nomor'></div>
+           <div class='row' style='margin-top:5px;'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Tanggal *</label>
+            </div>
+            <div class='col-md-8'>
+             <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+              <input type='text' class='form-control fieldku tanggal' autocomplete='new-password' style='background-color:white;' readonly id='tanggal'>
+              <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('tanggal').value = '';"><i class='fa fa-close'></i></button>
+             </div>
+             <div class='error' id='error-tanggal'></div>
+            </div>
+           </div>
+           <div class='row' style='margin-top:5px;'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Nomor PO</label>
+            </div>
+            <div class='col-md-8'>
+             <input type='text' class='form-control fieldku' autocomplete='new-password' id='nomor_po'>
+             <div class='error' id='error-nomor_po'></div>
+            </div>
+           </div>
+          </div>
+          <div class='col-md-6'>
+           <div class='row'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Kata Pengantar *</label>
+            </div>
+            <div class='col-md-8'>
+             <select class='form-control fieldku' style='width:100%;' id='kata_pengantar_id'>
+              <?= $list_kata_pengantar ?>
+             </select>
+             <div class='error' id='error-kata_pengantar_id'></div>
+            </div>
+           </div>
+           <div class='row' style='margin-top:5px;'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Catatan</label>
+            </div>
+            <div class='col-md-8'>
+             <select class='form-control fieldku' style='width:100%;' id='catatan_penawaran_id'>
+              <?= $list_catatan_penawaran ?>
+             </select>
+             <div class='error' id='error-catatan_penawaran_id'></div>
+            </div>
+           </div>
+           <div class='row' style='margin-top:5px;'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Tanda Tangan *</label>
+            </div>
+            <div class='col-md-8'>
+             <select class='form-control fieldku' style='width:100%;' id='tanda_tangan_id'>
+              <?= $list_tanda_tangan ?>
+             </select>
+             <div class='error' id='error-tanda_tangan_id'></div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class='row' style='margin-top:15px;'>
+       <div class='col-md-12'>
+        <div style='border:1px solid silver; padding:15px;'>
+         <div style='display:inline-block; font-weight:bold; position:absolute; top:-10px; background:white;'>Customer</div>
+         <div class='row'>
+          <div class='col-md-6'>
+           <div class='row'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Nama *</label>
+            </div>
+            <div class='col-md-8'>
+             <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+              <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' readonly id='nama_customer'>
+              <button type='button' class='btn btn-warning' style='width:40px;' onclick='cariCustomer();'><i class='fa fa-search'></i></button>
+             </div>
+             <input type='hidden' class='fieldku' autocomplete='new-password' id='customer_id'>
+             <div class='error' id='error-customer_id'></div>
+             <div class='error' id='error-nama_customer'></div>
+            </div>
+           </div>
+           <div class='row' style='margin-top:5px;'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Alamat *</label>
+            </div>
+            <div class='col-md-8'>
+             <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='alamat_customer'>
+             <div class='error' id='error-alamat_customer'></div>
+            </div>
+           </div>
+           <div class='row' style='margin-top:5px;'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Kabupaten/Kota *</label>
+            </div>
+            <div class='col-md-8'>
+             <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='kabupaten_kota_customer'>
+             <div class='error' id='error-kabupaten_kota_customer'></div>
+            </div>
+           </div>
+           <div class='row' style='margin-top:5px;'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Provinsi *</label>
+            </div>
+            <div class='col-md-8'>
+             <input type='text' class='form-control fieldku fieldku2' autocomplete='new-password' id='provinsi_customer'>
+             <div class='error' id='error-provinsi_customer'></div>
+            </div>
+           </div>
+          </div>
+          <div class='col-md-6'>
+           <div class='row'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>No Telp</label>
+            </div>
+            <div class='col-md-8'>
+             <div id="list-no_telp_customer" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
+            </div>
+           </div>
+           <div class='row' style='margin-top:5px;'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>No Wa</label>
+            </div>
+            <div class='col-md-8'>
+             <div id="list-no_wa_customer" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
+            </div>
+           </div>
+           <div class='row' style='margin-top:5px;'>
+            <div class='col-md-4' style='padding-top:7px;'>
+             <label>Email</label>
+            </div>
+            <div class='col-md-8'>
+             <div id="list-email_customer" style="display:grid; grid-template-rows:1fr; gap:5px;"></div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div id='list-kelompok'>
+       <div class='row kelompok-item'>
+        <div class='col-md-12'>
+         <div class='group-border'>
+          <div class='group-title'>
+           <div><span class='group-number'>I</span>.<input type='hidden' class='nomor_kelompok'></div>
+           <div>
+            <input type='text' class='form-control nama_kelompok' style='width:100%;' placeholder='Kelompok Item Pekerjaan'>
+            <div class='error'></div>
+           </div>
+           <div style='display:grid; grid-template-columns:auto auto; gap:5px;'>
+            <button type='button' class='btn btn-success btn-add-kelompok' onclick='addKelompokItem();'><i class='fa fa-plus'></i></button>
+            <button type='button' class='btn btn-danger btn-hapus-kelompok' onclick='hapusKelompokItem(this);'><i class='fa fa-trash'></i></button>
+           </div>
+          </div>
+          <div class='group-body'>
+           <button type='button' class='btn btn-success btn-add-item' onclick='addItem(this);'><i class='fa fa-plus'></i> Item</button>
+           <div class='responsiveku'>
+            <table class='table table-bordered'>
+             <thead>
+              <tr>
+               <th style='width:70px; min-width:70px; max-width:70px; text-align:center;'>No.</th>
+               <th style='min-width:300px;'>Uraian Pekerjaan</th>
+               <th style='width:70px; min-width:70px; max-width:70px; text-align:center;'>Qty</th>
+               <th style='width:150px; min-width:150px; max-width:150px;'>Satuan</th>
+               <th style='width:120px; min-width:120px; max-width:120px; text-align:center;'>Harga</th>
+               <th style='width:120px; min-width:120px; max-width:120px; text-align:center;'>Total</th>
+               <th style='width:55px; min-width:55px; max-width:55px; text-align:center;'>Del</th>
+              </tr>
+             </thead>
+             <tbody></tbody>
+            </table>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class='row' style='margin-top:5px;'>
+       <div class='col-md-2 col-md-offset-7' style='padding-top:7px;'>
+        <label>Total</label>
+       </div>
+       <div class='col-md-3'>
+        <input type='text' class='form-control fieldku' autocomplete='new-password' style='text-align:right;' readonly id='total'>
+       </div>
+      </div>
+      <div class='row' style='margin-top:5px;'>
+       <div class='col-md-2 col-md-offset-7' style='padding-top:7px;'>
+        <label>Bank Pembayaran</label>
+       </div>
+       <div class='col-md-3'>
+        <select class='form-control fieldku' id='bank_id'>
+         <?= $list_bank ?>
+        </select>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class='modal-footer'>
+    <button type='button' class='btn btn-default' onclick='tutupPopUpForm();' id='btn-batal'><i class='fa fa-close'></i> Batal</button>
+    <button type='button' onclick='validasi()' class='btn btn-primary' style='float:right;' id='btnsimpan'><i class='fa fa-save'></i> Simpan</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class='modal' id='popUpCari'>
+ <div class='modal-dialog'>
+  <div class='modal-content'>
+   <div class='modal-header'>
+    <button type='button' class='close' onclick='tutupPopUpCari();'>&times</button>
+    <h4 class='modal-title'>Cari</h4>
+   </div>
+   <div class='modal-body'>
+    <div class='row'>
+     <div class='col-md-4' style='padding-top:7px;'>
+      <label>Tanggal</label>
+     </div>
+     <div class='col-md-8'>
+      <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+       <input type='text' class='form-control field-cari tanggal' autocomplete='new-password' style='background-color:white;' readonly id='cari-tanggal'>
+       <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('cari-tanggal').value = '';"><i class='fa fa-close'></i></button>
+      </div>
+     </div>
+    </div>
+    <div class='row' style='margin-top:5px;'>
+     <div class='col-md-4' style='padding-top:7px;'>
+      <label>Nama Customer</label>
+     </div>
+     <div class='col-md-8'>
+      <input type='text' class='form-control field-cari nama_customer' autocomplete='new-password' id='cari-nama_customer'>
+     </div>
+    </div>
+   </div>
+   <div class='modal-footer'>
+    <button type='button' class='btn btn-default' onclick='tutupPopUpCari();'><i class='fa fa-close'></i> Batal</button>
+    <button type='button' onclick='cari()' class='btn btn-primary'><i class='fa fa-search'></i> Cari</button>
+   </div>
+  </div>
+ </div>
+</div>
 
 <div class='modal' id='popUpHapus'>
  <div class='modal-dialog'>
@@ -746,7 +786,7 @@
  var is_edit = 0;
 
  $('.tanggal').datepicker({ autoclose : true, todayHighlight : true, format : 'dd-mm-yyyy' });
- $('#cabang_id').select2({ placeholder : '', allowClear : true });
+ $('#cabang_id').select2({ placeholder : '', allowClear : false });
  $('#customer-jenis_customer_id').select2({ placeholder : '', allowClear : true });
  $('#bank_id').select2({ placeholder : '', allowClear : true });
 
@@ -756,6 +796,24 @@
  clearNoTelpCustomer();
  clearNoWaCustomer();
  clearEmailCustomer();
+
+ function tambah()
+  { clearField();
+    document.getElementById('btn-batal').innerHTML = "<i class='fa fa-close'></i> Batal";
+    showModal('popUpForm');
+  }
+
+ function tutupPopUpForm()
+  { hideModal('popUpForm');
+  }
+
+ function setPencarian()
+  { showModal('popUpCari');
+  }
+
+ function tutupPopUpCari()
+  { hideModal('popUpCari');
+  }
 
  function validasi()
   { var error = 0;
@@ -951,6 +1009,7 @@
     else
      { clearField();
        tampilListView();
+       tutupPopUpForm();
        tutupPopUpHapus();
      }
     document.getElementsByClassName('loader')[0].style['display'] = 'none';
@@ -958,7 +1017,13 @@
   }
 
  function tampilListView()
-  { var formdata = new FormData();
+  { if(document.getElementById('filterKu').innerHTML == '' || document.getElementById('filterKu').innerHTML == '[]')
+     { document.getElementById('btn-cari').className = 'btn btn-default';
+     }
+    else
+     { document.getElementById('btn-cari').className = 'btn btn-warning';
+     }
+    var formdata = new FormData();
     formdata.append('username', '<?= $_POST['username'] ?>');
     formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
     formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
@@ -977,7 +1042,6 @@
  function responseTampilListView()
   { $('#tabelku').html(event.srcElement.response);
     document.getElementById('preview-halaman').innerHTML = document.getElementById('temp-preview-halaman').innerHTML;
-    document.getElementById('jlh-halaman').innerHTML = 'Jumlah Halaman : ' + formatnomor(document.getElementById('txtnhalaman').value);
     $('.halaman').select2({ placeholder : 'Pilih', allowClear : false });
   }
 
@@ -1001,8 +1065,8 @@
   }
 
  function clearField()
-  { document.getElementById('btnfilter').innerHTML = "<i class='fa fa-search'></i> Cari";
-    document.getElementById('btnfilter').setAttribute('onclick', 'filter();');
+  { //document.getElementById('btnfilter').innerHTML = "<i class='fa fa-search'></i> Cari";
+    //document.getElementById('btnfilter').setAttribute('onclick', 'filter();');
     document.getElementById('edit-id').value = '';
     var a = document.getElementsByClassName('fieldku');
     for(var loop=0; loop<a.length; loop++)
@@ -1014,6 +1078,18 @@
           catch(er) { }
         }
      }
+
+    var a = document.getElementsByClassName('field-cari');
+    for(var loop=0; loop<a.length; loop++)
+     { if(a[loop].id !== 'cabang_id')
+        { a[loop].value = '';
+          try
+           { $('#' + a[loop].id).trigger('change');
+           }
+          catch(er) { }
+        }
+     }
+
     var a = document.getElementsByClassName('error');
     for(var loop=0; loop<a.length; loop++)
      { a[loop].innerHTML = '';
@@ -1027,29 +1103,25 @@
     document.getElementById('btnsimpan').style['display'] = 'block';
   }
 
- function filter()
-  { if(document.getElementById('edit-id').value == '')
-     { var data = [];
-       var a = document.getElementsByClassName('fieldku');
-       for(var loop=0; loop<a.length; loop++)
-        { if(a[loop].value !== '')
-           { var valueToPush = {};
-             valueToPush.field = Nama_Tabel + '.' + a[loop].id;
-             valueToPush.value = a[loop].value;
-             data.push(valueToPush);
-           }
+ function cari()
+  { var data = [];
+    var a = document.getElementsByClassName('field-cari');
+    for(var loop=0; loop<a.length; loop++)
+     { if(a[loop].value !== '')
+        { var valueToPush = {};
+          valueToPush.field = Nama_Tabel + '.' + a[loop].id.toString().replaceAll('cari-', '');
+          valueToPush.value = a[loop].value;
+          data.push(valueToPush);
         }
-       document.getElementById('filterKu').innerHTML = JSON.stringify(data);
-       tampilListView();
      }
-    else
-     { clearField();
-     }
+    document.getElementById('filterKu').innerHTML = JSON.stringify(data);
+    tampilListView();
+    tutupPopUpCari();
   }
 
  function refresh()
   { clearField();
-    filter();
+    cari();
   }
 
  function edit(label)
@@ -1130,15 +1202,16 @@
     `;
 
     document.getElementById('nomor_proyek').innerHTML = " : " + document.getElementsByClassName('textarea_edit-nomor_proyek')[position].value;
-    document.getElementById('btnfilter').innerHTML = "<i class='fa fa-close'></i> Batal";
-    document.getElementById('btnfilter').setAttribute('onclick', 'clearField();');
     document.body.scrollTop = 0; // For Safari
     document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+    document.getElementById('btn-batal').innerHTML = "<i class='fa fa-close'></i> Batal";
+    showModal('popUpForm');
     is_edit = 0;
   }
 
  function view(label)
   { edit(label);
+    document.getElementById('btn-batal').innerHTML = "<i class='fa fa-close'></i> Tutup";
     document.getElementById('btnsimpan').style['display'] = 'none';
   }
 
