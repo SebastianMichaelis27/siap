@@ -110,7 +110,6 @@
  $result = $execute->get_result();
  $dataRows = $result->fetch_all(MYSQLI_ASSOC);
 
-
  $DataEdit = "";
  for($i=0; $i<count($dataRows); $i++)
   { foreach($dataRows[$i] as $key => &$value)
@@ -209,9 +208,11 @@
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['nomor_proyek']."</td>
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['nama_customer']."</td>
            <td style='padding:2px 4px 2px 4px; text-align:right;'>".($dataRows[$i]['total'] ?? 0)."</td>
-           <td style='padding:2px 4px 2px 4px; text-align:right;'>".($dataRows[$i]['dibayar'] ?? 0)."</td>
+           <td style='padding:2px 4px 2px 4px; text-align:right;'>
+            <button type='button' class='btn btn-default set-pembayaran' title='Pembayaran' onclick='setPembayaran(this);'><i class='fa fa-money'></i> &nbsp".($dataRows[$i]['dibayar'] ?? 0)."</button>
+           </td>
            <td style='padding:2px 4px 2px 4px; text-align:center;'>
-            <button type='button' class='btn btn-default set-invoice' title='Set Invoice' onclick='setInvoice(this);'><i class='fa fa-file-pdf-o'></i> ".formatAngka($dataRows[$i]['jumlah_invoice'])."</button>
+            <button type='button' class='btn btn-default set-invoice' title='Set Invoice' onclick='setInvoice(this);'><i class='fa fa-file-pdf-o'></i> ".($dataRows[$i]['jumlah_invoice'] ?? 0)."</button>
            </td>
            <td style='padding:2px 4px 2px 4px; text-align:center;'>
             <button type='button' class='btn btn-default edit' title='Edit' onclick='edit(this);'><i class='fa fa-edit'></i></button>

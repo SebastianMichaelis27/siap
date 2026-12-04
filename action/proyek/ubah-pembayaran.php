@@ -1,0 +1,102 @@
+<?php
+
+ include("../bjksadkhrej121lkjkjk.php");
+
+ date_default_timezone_set('Asia/Jakarta');
+ $now = date('Y-m-d H:i:s');
+
+ $is_commit = 1;
+ mysqli_autocommit($koneksi, FALSE);
+ 
+ $Nama_Tabel = preg_replace('/[^a-zA-Z0-9_]/', '', $_POST['Nama_Tabel'] ?? '');
+
+ $DataTidakBolehRangkap = array();
+ if(isset($_POST['DataTidakBolehRangkap']) && $_POST['DataTidakBolehRangkap'] !== "")
+  { $DataTidakBolehRangkap = json_decode($_POST['DataTidakBolehRangkap'], true);
+  }
+
+ $data = array();
+ if(isset($_POST['data']) && $_POST['data'] !== "")
+  { $data = json_decode($_POST['data'], true);
+    if(isset($data['tanggal']) && $data['tanggal'] !== "")
+     { $tahun = date('Y', strtotime($data['tanggal']));
+     }
+    $data['updated_at'] = $now;
+    $data['updated_by'] = $username;
+  }
+
+ $filterExist = "";
+ for($i=0; $i<count($DataTidakBolehRangkap); $i++)
+  { if(isset($DataTidakBolehRangkap[$i]['value']) && $DataTidakBolehRangkap[$i]['value'] !== "")
+     { $DataTidakBolehRangkap[$i]['value'] = "'".str_replace("'", "\'", $DataTidakBolehRangkap[$i]['value'])."'";
+     }
+    else
+     { $DataTidakBolehRangkap[$i]['value'] = "null";
+     }
+    if($filterExist == "")
+     { $filterExist = "ifnull(lower(concat(".$DataTidakBolehRangkap[$i]['field'].")), '') = ".$DataTidakBolehRangkap[$i]['value'];
+     }
+    else
+     { $filterExist .= " and ifnull(lower(concat(".$DataTidakBolehRangkap[$i]['field'].")), '') = ".$DataTidakBolehRangkap[$i]['value'];
+     }
+  }
+
+ $jlh = 0;
+ if($filterExist !== "")
+  { $query = "select count(*) as jlh from ".$Nama_Tabel." where ".$filterExist." and id <> '".intval($_POST['id'])."'";
+    $execute = mysqli_query($koneksi, $query);
+    while($row = mysqli_fetch_array($execute))
+     { $jlh = intval($row['jlh']); 
+     }
+  }
+
+ if($jlh < 1)
+  { $queryUpdate = "";
+    foreach($data as $field => $value)
+     { if(isset($value) && $value !== "")
+        { $value = "'".str_replace("'", "\'", $value)."'";
+        }
+       else
+        { $value = "null";
+        }
+       if($queryUpdate !== "")
+        { $queryUpdate .= ", ";
+        }
+       $queryUpdate .= $field." = ".$value;
+     }
+    $query = "update ".$Nama_Tabel." set ".$queryUpdate." where id = '".intval($_POST['id'])."'";
+    $execute = mysqli_query($koneksi, $query);
+    if($execute)
+     { $id = intval($_POST['id']);
+
+       $execute2 = $koneksi->prepare("update proyek set dibayar = (select ifnull(sum(ifnull(nominal, 0)), 0) from proyek_pembayaran where proyek_id = ?) where id = ?");
+       $execute2->bind_param("ii", $data['proyek_id'], $data['proyek_id']);
+       if(!$execute2->execute())
+        { $is_commit = 0;
+        }
+
+       $query2 = "insert into log_".$Nama_Tabel." select ".$Nama_Tabel.".*, null, null, (select ifnull(max(no_urut), 0) + 1 from log_".$Nama_Tabel." where id = '".$id."') from ".$Nama_Tabel." where id = '".$id."'";
+       $execute2 = mysqli_query($koneksi, $query2);
+       if(!$execute2)
+        { $is_commit = 0;
+        }
+     }
+    else
+     { $is_commit = 0;
+       echo "Gagal! Koneksi terputus";
+     }
+  }
+ else
+  { $is_commit = 0;
+    echo "Gagal! Data duplikat";
+  }
+
+ if($is_commit == 1)
+  { mysqli_commit($koneksi);
+    echo "1";
+  }
+ else
+  { mysqli_rollback($koneksi);
+  }
+
+?>

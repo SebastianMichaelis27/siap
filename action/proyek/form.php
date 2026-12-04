@@ -54,6 +54,12 @@
  while($row = mysqli_fetch_array($execute))
   { $list_bank .= "<option value='".$row['id']."'>".$row['nomor_rekening']." (".$row['nama_bank'].")</option>";
   }
+ $list_metode_pembayaran = "<option></option>";
+ $query = "select * from metode_pembayaran order by metode_pembayaran asc";
+ $execute = mysqli_query($koneksi, $query);
+ while($row = mysqli_fetch_array($execute))
+  { $list_metode_pembayaran .= "<option value='".$row['id']."'>".$row['metode_pembayaran']."</option>";
+  }
 ?>
 
 <style>
@@ -473,7 +479,6 @@
     <h4 class='modal-title'>Invoice</h4>
    </div>
    <div class='modal-body'>
-
     <input type='hidden' id='edit_invoice-id'>
     <div id='div-input-invoice'>
      <div class='row'>
@@ -541,7 +546,6 @@
       </div>
      </div>
     </div>
-
     <div id='div-tampil-invoice'>
      <div class='row'>
       <div class='col-md-12'>
@@ -561,11 +565,92 @@
     <div id='div-hapus-invoice'>
      <h4>Yakin ingin menghapus data?</h4>
     </div>
-
    </div>
    <div class='modal-footer'>
     <button type='button' class='btn btn-default' id='btn-batal-invoice'></button>
     <button type='button' class='btn btn-primary' style='float:right;' id='btn-simpan-invoice'></button>
+   </div>
+  </div>
+ </div>
+</div>
+
+
+
+<div class='modal' id='popUpPembayaran'>
+ <div class='modal-dialog'>
+  <div class='modal-content'>
+   <div class='modal-header'>
+    <button type='button' class='close'>&times</button>
+    <h4 class='modal-title'>Pembayaran</h4>
+   </div>
+   <div class='modal-body'>
+    <input type='hidden' id='edit_pembayaran-id'>
+    <div id='div-input-pembayaran'>
+     <div class='row'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Tanggal *</label>
+      </div>
+      <div class='col-md-6'>
+       <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+        <input type='text' class='form-control field-pembayaran tanggal' autocomplete='new-password' style='background-color:white;' readonly id='pembayaran-tanggal'>
+        <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('pembayaran-tanggal').value = '';"><i class='fa fa-close'></i></button>
+       </div>
+       <div class='error' id='error-pembayaran-tanggal'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Keterangan</label>
+      </div>
+      <div class='col-md-6'>
+       <input type='text' class='form-control field-pembayaran' autocomplete='new-password' id='pembayaran-keterangan'>
+       <div class='error' id='error-pembayaran-keterangan'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Nominal *</label>
+      </div>
+      <div class='col-md-6'>
+       <input type='text' class='form-control field-pembayaran' autocomplete='new-password' onkeypress='return hanyaAngka(this);' onkeyup='fnomor(this);' onchange='fnomor(this);' onfocus='this.select();' id='pembayaran-nominal'>
+       <div class='error' id='error-pembayaran-nominal'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Metode Pembayaran *</label>
+      </div>
+      <div class='col-md-8'>
+       <select class='form-control field-pembayaran' id='pembayaran-metode_pembayaran_id'>
+        <?= $list_metode_pembayaran ?>
+       </select>
+       <div class='error' id='error-pembayaran-metode_pembayaran_id'></div>
+      </div>
+     </div>
+    </div>
+    <div id='div-tampil-pembayaran'>
+     <div class='row'>
+      <div class='col-md-12'>
+       <input type='button' class='btn btn-default' value='&laquo' style='float:left; height:35px;' onclick='previousPagePembayaran()'>
+       <div style='display:inline-block; max-width:80px; float:left;'>
+        <select class='form-control' style='text-align:center;' onchange='goToPage(this.value);' id='preview-halaman-pembayaran'>
+         <option value='1' selected>1</option>
+        </select>
+       </div>
+       <input type='button' class='btn btn-default' value='&raquo' style='float:left; height:35px;' onclick='nextPagePembayaran()'>
+       <button type='button' class='btn btn-default' style='float:left; height:35px;' onclick='refreshPembayaran();'><i class='fa fa-refresh'></i></button>
+       <button type='button' class='btn btn-default' style='float:left; height:35px;' onclick='tambahPembayaran();'><i class='fa fa-plus'></i></button>
+      </div>
+     </div>
+     <div id='tabelkupembayaran' class='responsiveku'><input type='hidden' id='txthalamanpembayaran' value='1'></div>
+    </div>
+    <div id='div-hapus-pembayaran'>
+     <h4>Yakin ingin menghapus data?</h4>
+    </div>
+   </div>
+   <div class='modal-footer'>
+    <button type='button' class='btn btn-default' id='btn-batal-pembayaran'></button>
+    <button type='button' class='btn btn-primary' style='float:right;' id='btn-simpan-pembayaran'></button>
    </div>
   </div>
  </div>
@@ -866,6 +951,7 @@
  $('#cabang_id').select2({ placeholder : '', allowClear : false });
  $('#invoice-tanda_tangan_id').select2({ placeholder : '', allowClear : true });
  $('#invoice-bank_id').select2({ placeholder : '', allowClear : true });
+ $('#pembayaran-metode_pembayaran_id').select2({ placeholder : '', allowClear : true });
  $('#customer-jenis_customer_id').select2({ placeholder : '', allowClear : true });
  $('#bank_id').select2({ placeholder : '', allowClear : true });
 
@@ -2422,8 +2508,6 @@
     ajax.send(formdata);
   }
 
- //Invoice--------------------------------------------------------------------------------------------------------------
-
  function cetak(element)
   { var list = document.getElementsByClassName('cetak');
     list = [].slice.call(list);
@@ -2448,5 +2532,267 @@
     document.getElementById('link-cetak').href = event.srcElement.response;
     document.getElementById('link-cetak').click();
   }
+
+ //Invoice--------------------------------------------------------------------------------------------------------------
+
+ //Pembayaran--------------------------------------------------------------------------------------------------------------
+
+ var FieldPembayaranTidakBolehRangkap = [];
+ var FieldPembayaranRequired = [
+  {field : 'tanggal', label : 'Tanggal'},
+  {field : 'nominal', label : 'Nominal'},
+  {field : 'metode_pembayaran_id', label : 'Metode Pembayaran'},
+ ];
+
+ function setPembayaran(element)
+  { var list = document.getElementsByClassName(element.className);
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.getElementById('edit-id').value = document.getElementsByClassName('textarea_edit-id')[position].value;
+    document.querySelector('#popUpPembayaran .modal-title').innerHTML = document.getElementsByClassName('textarea_edit-nomor_proyek')[position].value + ' - ' + document.getElementsByClassName('textarea_edit-nama_customer')[position].value;
+    tampilListViewPembayaran();
+  }
+
+ function tambahPembayaran()
+  { document.querySelector('#popUpPembayaran .modal-dialog').style['max-width'] = '600px';
+    document.getElementById('div-input-pembayaran').style['display'] = 'block';
+    document.getElementById('div-tampil-pembayaran').style['display'] = 'none';
+    document.getElementById('div-hapus-pembayaran').style['display'] = 'none';
+    document.querySelector('#btn-simpan-pembayaran').style['display'] = 'inline-block'; 
+    document.querySelector('#btn-simpan-pembayaran').className = 'btn btn-success';
+    document.querySelector('#btn-simpan-pembayaran').innerHTML = "<i class='fa fa-save'></i> Simpan";
+    document.querySelector('#btn-simpan-pembayaran').setAttribute('onclick', 'validasiPembayaran();');
+    document.querySelector('#btn-batal-pembayaran').innerHTML = "<i class='fa fa-close'></i> Batal";
+    document.querySelector('#btn-batal-pembayaran').setAttribute('onclick', 'tampilPembayaran();');
+    document.querySelector('#popUpPembayaran .modal-header .close').setAttribute('onclick', 'tampilPembayaran();');
+    showModal('popUpPembayaran');
+  }
+
+ function tampilPembayaran()
+  { document.querySelector('#popUpPembayaran .modal-dialog').style['max-width'] = '1000px';
+    document.getElementById('div-input-pembayaran').style['display'] = 'none';
+    document.getElementById('div-tampil-pembayaran').style['display'] = 'block';
+    document.getElementById('div-hapus-pembayaran').style['display'] = 'none';
+    document.querySelector('#btn-simpan-pembayaran').style['display'] = 'none';
+    document.querySelector('#btn-simpan-pembayaran').innerHTML = "";
+    document.querySelector('#btn-simpan-pembayaran').removeAttribute('onclick');
+    document.querySelector('#btn-batal-pembayaran').innerHTML = "<i class='fa fa-close'></i> Tutup";
+    document.querySelector('#btn-batal-pembayaran').setAttribute('onclick', 'tutupPopUpPembayaran();');
+    document.querySelector('#popUpPembayaran .modal-header .close').setAttribute('onclick', 'tutupPopUpPembayaran();');
+    clearFieldPembayaran();
+    showModal('popUpPembayaran');
+  }
+
+ function tampilListViewPembayaran()
+  { var formdata = new FormData();
+    formdata.append('username', '<?= $_POST['username'] ?>');
+    formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+    formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+    formdata.append('token', '<?= $_POST['token'] ?>');
+    formdata.append('Nama_Tabel', 'proyek_pembayaran');
+    formdata.append('maxRecord', maxRecord);
+    formdata.append('halaman', document.getElementById('txthalamanpembayaran').value);
+    formdata.append('proyek_id', document.getElementById('edit-id').value);
+    var ajax = new XMLHttpRequest();
+    ajax.addEventListener('load', responseTampilListViewPembayaran, false);
+    ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/tampil-pembayaran.php');
+    ajax.send(formdata);
+  }
+
+ function responseTampilListViewPembayaran()
+  { $('#tabelkupembayaran').html(event.srcElement.response);
+    document.getElementById('preview-halaman-pembayaran').innerHTML = document.getElementById('temp-preview-halaman-pembayaran').innerHTML;
+    tampilPembayaran();
+    $('#preview-halaman-pembayaran').select2({ placeholder : 'Pilih', allowClear : false });
+  }
+
+ function nextPagePembayaran()
+  { var hal = document.getElementById('txthalamanpembayaran').value;
+    hal++;
+    document.getElementById('txthalamanpembayaran').value = hal;
+    tampilListViewPembayaran();
+  }
+
+ function previousPagePembayaran()
+  { var hal = document.getElementById('txthalamanpembayaran').value;
+    hal--;
+    document.getElementById('txthalamanpembayaran').value = hal;
+    tampilListViewPembayaran();
+  }
+
+ function goToPagePembayaran(value)
+  { document.getElementById('txthalamanpembayaran').value = value;
+    tampilListViewPembayaran();
+  }
+
+ function refreshPembayaran()
+  { clearFieldPembayaran();
+    tampilListViewPembayaran();
+  }
+
+ function tutupPopUpPembayaran()
+  { hideModal('popUpPembayaran');
+  }
+
+ function clearFieldPembayaran()
+  { document.getElementById('edit_pembayaran-id').value = '';
+    var a = document.getElementsByClassName('field-pembayaran');
+    for(var loop=0; loop<a.length; loop++)
+     { a[loop].value = '';
+       try
+        { $('#' + a[loop].id).trigger('change');
+        }
+       catch(er) { }
+     }
+    var a = document.getElementsByClassName('error');
+    for(var loop=0; loop<a.length; loop++)
+     { a[loop].innerHTML = '';
+     }
+  }
+
+ function validasiPembayaran()
+  { var error = 0;
+    var data = {};
+    data['proyek_id'] = document.getElementById('edit-id').value;
+    var a = document.getElementsByClassName('field-pembayaran');
+    for(var loop=0; loop<a.length; loop++)
+     { if(a[loop].value !== '')
+        { if(a[loop].id == 'pembayaran-tanggal')
+           { data[a[loop].id.toString().replaceAll('pembayaran-', '')] = normalisasi_tanggal(a[loop].value);
+           }
+          else if(a[loop].id == 'pembayaran-nominal')
+           { data[a[loop].id.toString().replaceAll('pembayaran-', '')] = normal(a[loop].value);
+           }
+          else
+           { data[a[loop].id.toString().replaceAll('pembayaran-', '')] = a[loop].value;
+           }
+        }
+       else
+        { data[a[loop].id.toString().replaceAll('pembayaran-', '')] = null;
+        }
+     }
+    for(var loop=0; loop<FieldPembayaranRequired.length; loop++)
+     { if(document.getElementById('pembayaran-' + FieldPembayaranRequired[loop].field).value == '')
+        { error++;
+          document.getElementById('error-' + 'pembayaran-' + FieldPembayaranRequired[loop].field).innerHTML = '<b>' + FieldPembayaranRequired[loop].label + '</b> wajib diisi';
+        }
+       else
+        { document.getElementById('error-' + 'pembayaran-' + FieldPembayaranRequired[loop].field).innerHTML = '';
+        }
+     }
+    if(error < 1)
+     { var DataTidakBolehRangkap = [];
+       for(var loop=0; loop<FieldPembayaranTidakBolehRangkap.length; loop++)
+        { var valueToPush = {};
+          valueToPush.field = FieldPembayaranTidakBolehRangkap[loop].field;
+          if(document.getElementById(FieldPembayaranTidakBolehRangkap[loop].field).value !== "")
+           { valueToPush.value = document.getElementById('pembayaran-' + FieldPembayaranTidakBolehRangkap[loop].field).value;
+           }
+          else
+           { valueToPush.value = null;
+           }
+          DataTidakBolehRangkap.push(valueToPush);
+        }
+       simpanPembayaran(data, DataTidakBolehRangkap);
+     }
+  }
+
+ function simpanPembayaran(data, DataTidakBolehRangkap)
+  { document.getElementsByClassName('loader')[0].style['display'] = 'block';
+    document.getElementsByClassName('loader-block')[0].style['display'] = 'block';
+    if(document.getElementById('edit_pembayaran-id').value == '')
+     { var formdata = new FormData();
+       formdata.append('username', '<?= $_POST['username'] ?>');
+       formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+       formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+       formdata.append('token', '<?= $_POST['token'] ?>');
+       formdata.append('Nama_Tabel', 'proyek_pembayaran');
+       formdata.append('DataTidakBolehRangkap', JSON.stringify(DataTidakBolehRangkap));
+       formdata.append('data', JSON.stringify(data));
+       var ajax = new XMLHttpRequest();
+       ajax.addEventListener('load', responseSimpanPembayaran, false);
+       ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/simpan-pembayaran.php');
+       ajax.send(formdata);
+     }
+    else
+     { var formdata = new FormData();
+       formdata.append('username', '<?= $_POST['username'] ?>');
+       formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+       formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+       formdata.append('token', '<?= $_POST['token'] ?>');
+       formdata.append('Nama_Tabel', 'proyek_pembayaran');
+       formdata.append('DataTidakBolehRangkap', JSON.stringify(DataTidakBolehRangkap));
+       formdata.append('data', JSON.stringify(data));
+       formdata.append('id', document.getElementById('edit_pembayaran-id').value);
+       var ajax = new XMLHttpRequest();
+       ajax.addEventListener('load', responseSimpanPembayaran, false);
+       ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/ubah-pembayaran.php');
+       ajax.send(formdata);
+     }
+  }
+
+ function responseSimpanPembayaran()
+  { document.getElementsByClassName('loader')[0].style['display'] = 'none';
+    document.getElementsByClassName('loader-block')[0].style['display'] = 'none';
+    if(event.srcElement.response !== "1")
+     { alert(event.srcElement.response);
+     }
+    else
+     { clearFieldPembayaran();
+       tampilListViewPembayaran();
+       tampilListView();
+     }
+  }
+
+ function editPembayaran(element)
+  { var list = document.getElementsByClassName(element.className);
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.getElementById('edit_pembayaran-id').value = document.getElementsByClassName('textarea_pembayaran_edit-id')[position].value;
+    var a = document.getElementsByClassName('field-pembayaran');
+    for(var loop=0; loop<a.length; loop++)
+     { document.getElementById(a[loop].id).value = document.getElementsByClassName('textarea_pembayaran_edit-' + a[loop].id.toString().replaceAll('pembayaran-', ''))[position].value;
+       try
+        { $('#' + a[loop].id).trigger('change');
+        }
+       catch(er) { }
+     }
+    tambahPembayaran();
+  }
+
+ function konfirmasiHapusPembayaran(element)
+  { var list = document.getElementsByClassName(element.className);
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.querySelector('#popUpPembayaran .modal-dialog').style['max-width'] = '600px';
+    document.getElementById('edit_pembayaran-id').value = document.getElementsByClassName('textarea_pembayaran_edit-id')[position].value;
+    document.getElementById('div-input-pembayaran').style['display'] = 'none';
+    document.getElementById('div-tampil-pembayaran').style['display'] = 'none';
+    document.getElementById('div-hapus-pembayaran').style['display'] = 'block';
+    document.querySelector('#btn-simpan-pembayaran').style['display'] = 'inline-block';
+    document.querySelector('#btn-simpan-pembayaran').className = 'btn btn-danger';
+    document.querySelector('#btn-simpan-pembayaran').innerHTML = "<i class='fa fa-trash'></i> Hapus";
+    document.querySelector('#btn-simpan-pembayaran').setAttribute('onclick', 'hapusPembayaran();');
+    document.querySelector('#btn-batal-pembayaran').innerHTML = "<i class='fa fa-close'></i> Batal";
+    document.querySelector('#btn-batal-pembayaran').setAttribute('onclick', 'tampilPembayaran();');
+    document.querySelector('#popUpPembayaran .modal-header .close').setAttribute('onclick', 'tampilPembayaran();');
+    showModal('popUpPembayaran');
+  }
+
+ function hapusPembayaran()
+  { var formdata = new FormData();
+    formdata.append('username', '<?= $_POST['username'] ?>');
+    formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+    formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+    formdata.append('token', '<?= $_POST['token'] ?>');
+    formdata.append('Nama_Tabel', 'proyek_pembayaran');
+    formdata.append('id', document.getElementById('edit_pembayaran-id').value);
+    var ajax = new XMLHttpRequest();
+    ajax.addEventListener('load', responseSimpanPembayaran, false);
+    ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/hapus-pembayaran.php');
+    ajax.send(formdata);
+  }
+
+ //Pembayaran--------------------------------------------------------------------------------------------------------------
 
 </script>
