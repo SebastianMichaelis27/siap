@@ -240,6 +240,10 @@
   { background-color : #b80000;
     color : white;
   }
+ #popUpInvoice .modal-dialog
+  { max-width : 1000px;
+    width : 100%;
+  }
 </style>
 <a id='link-cetak' target='#blank'></a>
 <section class='content'>
@@ -470,16 +474,63 @@
 
     <input type='hidden' id='edit_invoice-id'>
     <div id='div-input-invoice'>
-     <div class='row' style='margin-top:5px;'>
-      <div class='col-md-2' style='padding-top:7px;'>
-       <label>Tanggal *</label>
-      </div>
-      <div class='col-md-4'>
-       <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
-        <input type='text' class='form-control field-invoice tanggal' autocomplete='new-password' style='background-color:white;' readonly id='invoice-tanggal'>
-        <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('invoice-tanggal').value = '';"><i class='fa fa-close'></i></button>
+     <div class='row'>
+      <div class='col-md-6'>
+       <div class='row'>
+        <div class='col-md-5' style='padding-top:7px;'>
+         <label>Tanggal *</label>
+        </div>
+        <div class='col-md-7'>
+         <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+          <input type='text' class='form-control field-invoice tanggal' autocomplete='new-password' style='background-color:white;' readonly id='invoice-tanggal'>
+          <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('invoice-tanggal').value = '';"><i class='fa fa-close'></i></button>
+         </div>
+         <div class='error' id='error-invoice-tanggal'></div>
+        </div>
        </div>
-       <div class='error' id='error-invoice-tanggal'></div>
+       <div class='row' style='margin-top:5px;'>
+        <div class='col-md-5' style='padding-top:7px;'>
+         <label>Batas Pembayaran *</label>
+        </div>
+        <div class='col-md-7'>
+         <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+          <input type='text' class='form-control field-invoice tanggal' autocomplete='new-password' style='background-color:white;' readonly id='invoice-batas_waktu'>
+          <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('invoice-batas_waktu').value = '';"><i class='fa fa-close'></i></button>
+         </div>
+         <div class='error' id='error-invoice-batas_waktu'></div>
+        </div>
+       </div>
+       <div class='row' style='margin-top:5px;'>
+        <div class='col-md-5' style='padding-top:7px;'>
+         <label>Tagihan</label>
+        </div>
+        <div class='col-md-7'>
+         <input type='text' class='form-control field-invoice' autocomplete='new-password' onkeypress='return hanyaAngka(this);' onkeyup='fnomor(this);' onchange='fnomor(this);' onfocus='this.select();' id='invoice-tagihan'>
+         <div class='error' id='error-invoice-tagihan'></div>
+        </div>
+       </div>
+      </div>
+      <div class='col-md-6'>
+       <div class='row'>
+        <div class='col-md-4' style='padding-top:7px;'>
+         <label>Keterangan</label>
+        </div>
+        <div class='col-md-8'>
+         <input type='text' class='form-control field-invoice' autocomplete='new-password' id='invoice-keterangan'>
+         <div class='error' id='error-invoice-keterangan'></div>
+        </div>
+       </div>
+       <div class='row' style='margin-top:5px;'>
+        <div class='col-md-4' style='padding-top:7px;'>
+         <label>Tanda Tangan</label>
+        </div>
+        <div class='col-md-8'>
+         <select class='form-control field-invoice' id='invoice-tanda_tangan_id'>
+          <?= $list_tanda_tangan ?>
+         </select>
+         <div class='error' id='error-invoice-tanda_tangan_id'></div>
+        </div>
+       </div>
       </div>
      </div>
     </div>
@@ -806,6 +857,7 @@
 
  $('.tanggal').datepicker({ autoclose : true, todayHighlight : true, format : 'dd-mm-yyyy' });
  $('#cabang_id').select2({ placeholder : '', allowClear : false });
+ $('#invoice-tanda_tangan_id').select2({ placeholder : '', allowClear : true });
  $('#customer-jenis_customer_id').select2({ placeholder : '', allowClear : true });
  $('#bank_id').select2({ placeholder : '', allowClear : true });
 
@@ -2107,6 +2159,7 @@
  var FieldInvoiceTidakBolehRangkap = [];
  var FieldInvoiceRequired = [
   {field : 'tanggal', label : 'Tanggal'},
+  {field : 'batas_waktu', label : 'Batas Pembayaran'},
  ];
 
  function setInvoice(element)
@@ -2141,6 +2194,7 @@
     document.querySelector('#btn-batal-invoice').innerHTML = "<i class='fa fa-close'></i> Tutup";
     document.querySelector('#btn-batal-invoice').setAttribute('onclick', 'tutupPopUpInvoice();');
     document.querySelector('#popUpInvoice .modal-header .close').setAttribute('onclick', 'tutupPopUpInvoice();');
+    clearFieldInvoice();
     showModal('popUpInvoice');
   }
 
@@ -2165,6 +2219,30 @@
     document.getElementById('preview-halaman-invoice').innerHTML = document.getElementById('temp-preview-halaman-invoice').innerHTML;
     tampilInvoice();
     $('#preview-halaman-invoice').select2({ placeholder : 'Pilih', allowClear : false });
+  }
+
+ function nextPageInvoice()
+  { var hal = document.getElementById('txthalamaninvoice').value;
+    hal++;
+    document.getElementById('txthalamaninvoice').value = hal;
+    tampilListViewInvoice();
+  }
+
+ function previousPageInvoice()
+  { var hal = document.getElementById('txthalamaninvoice').value;
+    hal--;
+    document.getElementById('txthalamaninvoice').value = hal;
+    tampilListViewInvoice();
+  }
+
+ function goToPageInvoice(value)
+  { document.getElementById('txthalamaninvoice').value = value;
+    tampilListViewInvoice();
+  }
+
+ function refreshInvoice()
+  { clearFieldInvoice();
+    tampilListViewInvoice();
   }
 
  function tutupPopUpInvoice()
@@ -2194,8 +2272,11 @@
     var a = document.getElementsByClassName('field-invoice');
     for(var loop=0; loop<a.length; loop++)
      { if(a[loop].value !== '')
-        { if(a[loop].id == 'invoice-tanggal')
+        { if(a[loop].id == 'invoice-tanggal' || a[loop].id == 'invoice-batas_waktu')
            { data[a[loop].id.toString().replaceAll('invoice-', '')] = normalisasi_tanggal(a[loop].value);
+           }
+          else if(a[loop].id == 'invoice-tagihan')
+           { data[a[loop].id.toString().replaceAll('invoice-', '')] = normal(a[loop].value);
            }
           else
            { data[a[loop].id.toString().replaceAll('invoice-', '')] = a[loop].value;

@@ -8,6 +8,14 @@
  $params = array($_POST['proyek_id'] ?? null);
  $types = "i";
 
+ $execute = $koneksi->prepare("select lpad(proyek.nomor, if(3 > length(proyek.nomor), 3, length(proyek.nomor)), '0') as nomor, proyek.kode, to_roman(month(tanggal)) as bulan, proyek.tahun from proyek where id = ?");
+ if(count($params) > 0)
+  { $execute->bind_param($types, ...$params);
+  }
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataProyek = $result->fetch_assoc();
+
  $nhalaman = 1;
  $halaman = 1;
  if(isset($_POST['halaman']) && $_POST['halaman'] !== "")
@@ -59,7 +67,12 @@
 
  echo "<table class='table table-bordered' style='margin-top:5px; margin-bottom:5px;'>
         <tr>
+         <th style='padding:2px 4px 2px 4px; width:150px; min-width:150px; max-width:150px;'>Nomor Invoice</th>
          <th style='padding:2px 4px 2px 4px; width:90px; min-width:90px; max-width:90px;'>Tanggal</th>
+         <th style='padding:2px 4px 2px 4px; width:90px; min-width:90px; max-width:90px;'>Batas Waktu</th>
+         <th style='padding:2px 4px 2px 4px; min-width:200px;'>Keterangan</th>
+         <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Tagihan</th>
+         <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Dibayar</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:100px; max-width:100px; min-width:100px;'>Act</th>
         </tr>";
 
@@ -84,12 +97,12 @@
  $result = $execute->get_result();
  $dataRows = $result->fetch_all(MYSQLI_ASSOC);
 
-
  $DataEdit = "";
  for($i=0; $i<count($dataRows); $i++)
-  { foreach($dataRows[$i] as $key => &$value)
+  { $dataRows[$i]['nomor_invoice'] = $dataProyek['nomor'].".".$dataRows[$i]['nomor']."/".$dataProyek['kode']."/MIE/".$dataProyek['bulan']."/".$dataProyek['tahun'];
+    foreach($dataRows[$i] as $key => &$value)
      { if(strval($value) !== "")
-        { if($key == "tanggal")
+        { if($key == "tanggal" || $key == "batas_waktu")
            { $value = date('d-m-Y', strtotime($value));
            }
           else if(is_numeric($value))
@@ -101,7 +114,12 @@
     unset($value);
 
     echo "<tr>
+           <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['nomor_invoice']."</td>
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['tanggal']."</td>
+           <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['batas_waktu']."</td>
+           <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['keterangan']."</td>
+           <td style='padding:2px 4px 2px 4px; text-align:right;'>".$dataRows[$i]['tagihan']."</td>
+           <td style='padding:2px 4px 2px 4px; text-align:right;'>".$dataRows[$i]['dibayar']."</td>
            <td style='padding:2px 4px 2px 4px; text-align:center;'>
             <button type='button' class='btn btn-default edit-invoice' title='Edit' onclick='editInvoice(this);'><i class='fa fa-edit'></i></button>
             <button type='button' class='btn btn-default hapus-invoice' title='Hapus' onclick='konfirmasiHapusInvoice(this);'><i class='fa fa-trash'></i></button>
