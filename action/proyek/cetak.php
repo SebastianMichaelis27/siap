@@ -23,26 +23,30 @@
  $nama_perusahaan = $dataPerusahaan['nama_perusahaan'] ?? '';
 
  $filter_barang = "";
- 
- $dataRows = array();
- $query = "select proyek.*, concat(proyek.kode, '/', lpad(proyek.nomor, if(3 > length(proyek.nomor), 3, length(proyek.nomor)), '0'), '/MIE/', to_roman(month(tanggal)), '/', proyek.tahun) as nomor_proyek, kata_pengantar.kata_pengantar from proyek left join kata_pengantar on proyek.kata_pengantar_id = kata_pengantar.id where proyek.id = '".intval($_POST['id'])."'";
- $execute = mysqli_query($koneksi, $query);
 
  $id = intval($_POST['id']);
- $execute = $koneksi->prepare("select proyek.*, concat(proyek.kode, '/', lpad(proyek.nomor, if(3 > length(proyek.nomor), 3, length(proyek.nomor)), '0'), '/MIE/', to_roman(month(tanggal)), '/', proyek.tahun) as nomor_proyek, kata_pengantar.kata_pengantar from proyek left join kata_pengantar on proyek.kata_pengantar_id = kata_pengantar.id where proyek.id = ?");
+
+ $execute = $koneksi->prepare("select * from proyek_invoice where id = ?");
  $execute->bind_param("i", $id);
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataProyekInvoice = $result->fetch_assoc();
+ $proyek_id = $dataProyekInvoice['proyek_id'];
+
+ $execute = $koneksi->prepare("select lpad(proyek.nomor, if(3 > length(proyek.nomor), 3, length(proyek.nomor)), '0') as nomor, proyek.kode, to_roman(month(tanggal)) as bulan, proyek.tahun, proyek.customer_id, proyek.total, proyek.nama_customer, proyek.alamat_customer, proyek.kabupaten_kota_customer, proyek.provinsi_customer, proyek.nomor_po, proyek.dibayar from proyek where id = ?");
+ $execute->bind_param("i", $proyek_id);
  $execute->execute();
  $result = $execute->get_result();
  $dataProyek = $result->fetch_assoc();
 
  $customer_id = $dataProyek['customer_id'] ?? null;
- $tanggal = $dataProyek['tanggal'] ?? null;
- $kata_pengantar = $dataProyek['kata_pengantar'] ?? null;
- $nomor_proyek = $dataProyek['nomor_proyek'] ?? null;
+ $tanggal = $dataProyekInvoice['tanggal'] ?? null;
+ $nomor_invoice = $dataProyek['nomor'].".".$dataProyekInvoice['nomor']."/".$dataProyek['kode']."/MIE/".$dataProyek['bulan']."/".$dataProyek['tahun'];
  $total_keseluruhan = $dataProyek['total'];
- $terbilang = terbilang($dataProyek['total'] * 1) ?? null;
+ $terbilang = terbilang($dataProyekInvoice['tagihan'] * 1) ?? null;
+ $dibayar = $dataProyek['dibayar'] ?? null;
 
- $bank_id = $dataProyek['bank_id'] ?? null;
+ $bank_id = $dataProyekInvoice['bank_id'] ?? null;
  $execute = $koneksi->prepare("select * from bank where id = ?");
  $execute->bind_param("i", $bank_id);
  $execute->execute();
@@ -50,7 +54,7 @@
  $dataBank = $result->fetch_assoc();
  
  $execute = $koneksi->prepare("select * from proyek_detail where proyek_id = ?");
- $execute->bind_param("i", $id);
+ $execute->bind_param("i", $proyek_id);
  $execute->execute();
  $result = $execute->get_result();
  $dataProyekDetail = $result->fetch_all(MYSQLI_ASSOC);
@@ -77,7 +81,7 @@
     ));
   }
 
- $catatan_penawaran_id = $dataProyek['catatan_penawaran_id'] ?? "";
+ $catatan_penawaran_id = $dataProyekInvoice['catatan_penawaran_id'] ?? "";
  $execute = $koneksi->prepare("select * from catatan_penawaran where id = ?");
  $execute->bind_param("i", $catatan_penawaran_id);
  $execute->execute();
@@ -149,7 +153,7 @@
     $e_mail .= $value['email'];
   }
 
- $tanda_tangan_id = $dataProyek['tanda_tangan_id'] ?? null;
+ $tanda_tangan_id = $dataProyekInvoice['tanda_tangan_id'] ?? null;
  $execute = $koneksi->prepare("select * from tanda_tangan where id = ?");
  $execute->bind_param("i", $tanda_tangan_id);
  $execute->execute();
@@ -174,10 +178,31 @@
   { $list_catatan = "<b style='font-size:14px;'>Catatan :</b><br><table border='0' cellpadding='0' cellspacing='0'>".$list_catatan."</table>";
   }
 
+ $telah_dibayar = "";
+ if($dibayar > 0)
+  { $telah_dibayar = "<tr>
+                       <th style='border:1px solid black; padding:5px; text-align:left;' colspan='5'>TELAH DIBAYAR</th>
+                       <th style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($dibayar)."</th>
+                      </tr>";
+  }
+
+ $alamat_customer = $dataProyek['alamat_customer'];
+ if(isset($dataProyek['kabupaten_kota_customer']) && $dataProyek['kabupaten_kota_customer'] !== "")
+  { $alamat_customer .= "<br>".$dataProyek['kabupaten_kota_customer'];
+    if(isset($dataProyek['provinsi_customer']) && $dataProyek['provinsi_customer'] !== "")
+     { $alamat_customer .= " - ".$dataProyek['provinsi_customer'];
+     }
+  }
+ else
+  { if(isset($dataProyek['provinsi_customer']) && $dataProyek['provinsi_customer'] !== "")
+     { $alamat_customer .= "<br>".$dataProyek['provinsi_customer'];
+     }
+  }
+
  $html = "<div style='font-size:14px; padding:0px 2cm;'>
            <div style='text-align:center;'>
             <b style='font-size:16px; border-bottom:1px solid black;'>PROFORMA INVOICE</b>
-            <div>".$nomor_proyek."</div>
+            <div>".$nomor_invoice."</div>
            </div>
            <br><br>
            <table style='width:100%;'>
@@ -188,7 +213,7 @@
                <tr>
                 <td style='padding-left:20px; padding-top:10px; vertical-align:top;'>
                  <b>".$dataProyek['nama_customer']."</b><br>
-                 ".$dataProyek['alamat_customer']."
+                 ".$alamat_customer."
                 </td>
                </tr>
               </table>
@@ -198,7 +223,7 @@
                <tr>
                 <th style='text-align:left;'>Tanggal</th>
                 <td style='text-align:left;'>:</td>
-                <td style='text-align:left;'>".sebutkan_tanggal($dataProyek['tanggal'])."</td>
+                <td style='text-align:left;'>".sebutkan_tanggal($dataProyekInvoice['tanggal'])."</td>
                </tr>
                <tr>
                 <th style='text-align:left;'>Nomor PO</th>
@@ -224,8 +249,16 @@
             <tbody>
              ".$list."
              <tr>
-              <th style='border:1px solid black; padding:5px; text-align:center;' colspan='5'>TOTAL</th>
+              <th style='border:1px solid black; padding:5px; text-align:left;' colspan='5'>TOTAL</th>
               <th style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($total)."</th>
+             </tr>
+             ".$telah_dibayar."
+             <tr>
+              <td style='border:1px solid black; padding:5px; text-align:left;' colspan='5'>
+               <b>TAGIHAN PEMBAYARAN ".str_replace("KE-SATU", "PERTAMA", "KE-".trim(strtoupper(terbilang($dataProyekInvoice['nomor'] ?? 1))))."</b>
+               ".(isset($dataProyekInvoice['keterangan']) && $dataProyekInvoice['keterangan'] !== "" ? " : ".$dataProyekInvoice['keterangan'] : "")."
+              </td>
+              <th style='border:1px solid black; padding:5px; text-align:right;'>Rp".formatAngka($dataProyekInvoice['tagihan'])."</th>
              </tr>
              <tr>
             </tbody>
@@ -235,38 +268,47 @@
              <td>(<i>".trim($terbilang)." Rupiah</i>)</td>
             </tr>
            </table>
-           <table>
+
+           <table style='width:100%;'>
             <tr>
-             <th colspan='3' style='text-align:left;'>
-              <br>
-              Rekening Pembayaran
-             </th>
-            </tr>
-            <tr>
-             <td>Nama Bank</td>
-             <td>:</td>
-             <td>".($dataBank['nama_bank'] ?? "")."</td>
-            </tr>
-            <tr>
-             <td>Nama Rekening</td>
-             <td>:</td>
-             <td>".($dataBank['nama_rekening'] ?? "")."</td>
-            </tr>
-            <tr>
-             <td>Nomor Rekening</td>
-             <td>:</td>
-             <td>".($dataBank['nomor_rekening'] ?? "")."</td>
-            </tr>
-           </table>
-           <table style='width:100%; margin-top:20px;'>
-            <tr>
-             <td>".$list_catatan."</td>
-             <td style='width:280px; font-size:14px; text-align:center;'>
-              <div style='text-align:center; font-size:14px;'>Hormat Kami,</div>
-              <div style='text-align:center; font-size:14px; font-weight:bold;'>".$nama_perusahaan."</div>
-              <div style='height:80px;'>".$tanda_tangan."</div>
-              <div style='text-align:center; font-size:14px; font-weight:bold;'>".($dataTandaTangan['nama'] ?? "")."</div>
-              <div style='text-align:center; font-size:14px; font-weight:bold; border-top:1px solid black;'>".($dataTandaTangan['jabatan'] ?? "")."</div>
+             <td style='width:50%; vertical-align:top;'>
+              <table>
+               <tr>
+                <th colspan='3' style='text-align:left;'>
+                 <br>
+                 Rekening Pembayaran
+                </th>
+               </tr>
+               <tr>
+                <td>Nama Bank</td>
+                <td>:</td>
+                <td>".($dataBank['nama_bank'] ?? "")."</td>
+               </tr>
+               <tr>
+                <td>Nama Rekening</td>
+                <td>:</td>
+                <td>".($dataBank['nama_rekening'] ?? "")."</td>
+               </tr>
+               <tr>
+                <td>Nomor Rekening</td>
+                <td>:</td>
+                <td>".($dataBank['nomor_rekening'] ?? "")."</td>
+               </tr>
+              </table>
+             </td>
+             <td style='width:50%; vertical-align:top;'>
+              <table style='width:100%; padding-top:40px;'>
+               <tr>
+                <td>".$list_catatan."</td>
+                <td style='width:280px; font-size:14px; text-align:center;'>
+                 <div style='text-align:center; font-size:14px;'>Hormat Kami,</div>
+                 <div style='text-align:center; font-size:14px; font-weight:bold;'>".$nama_perusahaan."</div>
+                 <div style='height:80px;'>".$tanda_tangan."</div>
+                 <div style='text-align:center; font-size:14px; font-weight:bold;'>".($dataTandaTangan['nama'] ?? "")."</div>
+                 <div style='text-align:center; font-size:14px; font-weight:bold; border-top:1px solid black;'>".($dataTandaTangan['jabatan'] ?? "")."</div>
+                </td>
+               </tr>
+              </table>
              </td>
             </tr>
            </table>

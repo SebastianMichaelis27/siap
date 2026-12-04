@@ -18,12 +18,22 @@
  $Nama_Tabel = preg_replace('/[^a-zA-Z0-9_]/', '', $_POST['Nama_Tabel'] ?? '');
  $id = $_POST['id'] ?? null;
 
- $execute = $koneksi->prepare("select proyek_id from ".$Nama_Tabel." where id = ?");
+ $execute = $koneksi->prepare("select proyek_id, nomor from ".$Nama_Tabel." where id = ?");
  $execute->bind_param("i", $id);
  $execute->execute();
  $result = $execute->get_result();
  $data = $result->fetch_assoc();
  $proyek_id = $data['proyek_id'] ?? null;
+ $nomor = $data['nomor'] ?? null;
+
+ $execute = $koneksi->prepare("select * from proyek_invoice where proyek_id = ? and nomor > ?");
+ $execute->bind_param("ii", $proyek_id, $nomor);
+ $execute->execute();
+ $result = $execute->get_result();
+ if($result->num_rows > 0)
+  { $is_commit = 0;
+    echo "Tidak dapat menghapus Invoice ini dikarenakan masih ada invoice dengan nomor selanjutnya!";
+  }
 
  $query = "insert into log_".$Nama_Tabel." select ".$Nama_Tabel.".*, '".$now."', '".$username."', (select ifnull(max(no_urut), 0) + 1 from log_".$Nama_Tabel." where id = '".intval($_POST['id'])."') from ".$Nama_Tabel." where id = '".intval($_POST['id'])."'";
  $execute = mysqli_query($koneksi, $query);

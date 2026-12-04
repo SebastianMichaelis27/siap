@@ -2435,7 +2435,7 @@
     formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
     formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
     formdata.append('token', '<?= $_POST['token'] ?>');
-    formdata.append('id', document.getElementsByClassName('textarea_edit-id')[position].value);
+    formdata.append('id', document.getElementsByClassName('textarea_invoice_edit-id')[position].value);
     var ajax = new XMLHttpRequest();
     ajax.addEventListener('load', responseCetak, false);
     ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/cetak.php');

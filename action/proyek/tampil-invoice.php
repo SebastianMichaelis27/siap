@@ -73,6 +73,7 @@
          <th style='padding:2px 4px 2px 4px; min-width:200px;'>Keterangan</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Tagihan</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Dibayar</th>
+         <th style='padding:2px 4px 2px 4px; text-align:center; width:50px; max-width:50px; min-width:50px;'>Cetak</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:100px; max-width:100px; min-width:100px;'>Act</th>
         </tr>";
 
@@ -89,7 +90,7 @@
  $dataRows = array();
  $limit = $halaman * $_POST['maxRecord'];
  $start = $limit - $_POST['maxRecord'];
- $execute = $koneksi->prepare("select ".$Nama_Tabel.".* from ".$Nama_Tabel.$where." order by ".$Nama_Tabel.".tanggal desc, ".$Nama_Tabel.".id desc limit ".intval($_POST['maxRecord'])." offset ".$start);
+ $execute = $koneksi->prepare("select ".$Nama_Tabel.".* from ".$Nama_Tabel.$where." order by ".$Nama_Tabel.".nomor asc limit ".intval($_POST['maxRecord'])." offset ".$start);
  if(count($params) > 0)
   { $execute->bind_param($types, ...$params);
   }
@@ -125,6 +126,9 @@
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['keterangan']."</td>
            <td style='padding:2px 4px 2px 4px; text-align:right;'>".$dataRows[$i]['tagihan']."</td>
            <td style='padding:2px 4px 2px 4px; text-align:right;'>".$dataRows[$i]['dibayar']."</td>
+           <td style='padding:2px 4px 2px 4px; text-align:center;'>
+            <button type='button' class='btn btn-danger cetak' title='Cetak Invoice' onclick='cetak(this);'><i class='fa fa-file-pdf-o'></i></button>
+           </td>
            <td style='padding:2px 4px 2px 4px; text-align:center;'>
             <button type='button' class='btn btn-default edit-invoice' title='Edit' onclick='editInvoice(this);'><i class='fa fa-edit'></i></button>
             <button type='button' class='btn btn-default hapus-invoice' title='Hapus' onclick='konfirmasiHapusInvoice(this);'><i class='fa fa-trash'></i></button>
