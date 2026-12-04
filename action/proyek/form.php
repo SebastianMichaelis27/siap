@@ -240,9 +240,11 @@
   { background-color : #b80000;
     color : white;
   }
+ #popUpInvoice .modal-header .close
+  { color : #000;
+  }
  #popUpInvoice .modal-dialog
-  { max-width : 1000px;
-    width : 100%;
+  { width : 100%;
   }
 </style>
 <a id='link-cetak' target='#blank'></a>
@@ -475,62 +477,67 @@
     <input type='hidden' id='edit_invoice-id'>
     <div id='div-input-invoice'>
      <div class='row'>
-      <div class='col-md-6'>
-       <div class='row'>
-        <div class='col-md-5' style='padding-top:7px;'>
-         <label>Tanggal *</label>
-        </div>
-        <div class='col-md-7'>
-         <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
-          <input type='text' class='form-control field-invoice tanggal' autocomplete='new-password' style='background-color:white;' readonly id='invoice-tanggal'>
-          <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('invoice-tanggal').value = '';"><i class='fa fa-close'></i></button>
-         </div>
-         <div class='error' id='error-invoice-tanggal'></div>
-        </div>
-       </div>
-       <div class='row' style='margin-top:5px;'>
-        <div class='col-md-5' style='padding-top:7px;'>
-         <label>Batas Pembayaran *</label>
-        </div>
-        <div class='col-md-7'>
-         <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
-          <input type='text' class='form-control field-invoice tanggal' autocomplete='new-password' style='background-color:white;' readonly id='invoice-batas_waktu'>
-          <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('invoice-batas_waktu').value = '';"><i class='fa fa-close'></i></button>
-         </div>
-         <div class='error' id='error-invoice-batas_waktu'></div>
-        </div>
-       </div>
-       <div class='row' style='margin-top:5px;'>
-        <div class='col-md-5' style='padding-top:7px;'>
-         <label>Tagihan</label>
-        </div>
-        <div class='col-md-7'>
-         <input type='text' class='form-control field-invoice' autocomplete='new-password' onkeypress='return hanyaAngka(this);' onkeyup='fnomor(this);' onchange='fnomor(this);' onfocus='this.select();' id='invoice-tagihan'>
-         <div class='error' id='error-invoice-tagihan'></div>
-        </div>
-       </div>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Tanggal *</label>
       </div>
       <div class='col-md-6'>
-       <div class='row'>
-        <div class='col-md-4' style='padding-top:7px;'>
-         <label>Keterangan</label>
-        </div>
-        <div class='col-md-8'>
-         <input type='text' class='form-control field-invoice' autocomplete='new-password' id='invoice-keterangan'>
-         <div class='error' id='error-invoice-keterangan'></div>
-        </div>
+       <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+        <input type='text' class='form-control field-invoice tanggal' autocomplete='new-password' style='background-color:white;' readonly id='invoice-tanggal'>
+        <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('invoice-tanggal').value = '';"><i class='fa fa-close'></i></button>
        </div>
-       <div class='row' style='margin-top:5px;'>
-        <div class='col-md-4' style='padding-top:7px;'>
-         <label>Tanda Tangan</label>
-        </div>
-        <div class='col-md-8'>
-         <select class='form-control field-invoice' id='invoice-tanda_tangan_id'>
-          <?= $list_tanda_tangan ?>
-         </select>
-         <div class='error' id='error-invoice-tanda_tangan_id'></div>
-        </div>
+       <div class='error' id='error-invoice-tanggal'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Batas Pembayaran *</label>
+      </div>
+      <div class='col-md-6'>
+       <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+        <input type='text' class='form-control field-invoice tanggal' autocomplete='new-password' style='background-color:white;' readonly id='invoice-batas_waktu'>
+        <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('invoice-batas_waktu').value = '';"><i class='fa fa-close'></i></button>
        </div>
+       <div class='error' id='error-invoice-batas_waktu'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Keterangan</label>
+      </div>
+      <div class='col-md-8'>
+       <input type='text' class='form-control field-invoice' autocomplete='new-password' id='invoice-keterangan'>
+       <div class='error' id='error-invoice-keterangan'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Tagihan *</label>
+      </div>
+      <div class='col-md-8'>
+       <input type='text' class='form-control field-invoice' autocomplete='new-password' onkeypress='return hanyaAngka(this);' onkeyup='fnomor(this);' onchange='fnomor(this);' onfocus='this.select();' id='invoice-tagihan'>
+       <div class='error' id='error-invoice-tagihan'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Tanda Tangan *</label>
+      </div>
+      <div class='col-md-8'>
+       <select class='form-control field-invoice' id='invoice-tanda_tangan_id'>
+        <?= $list_tanda_tangan ?>
+       </select>
+       <div class='error' id='error-invoice-tanda_tangan_id'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Bank Pembayaran *</label>
+      </div>
+      <div class='col-md-8'>
+       <select class='form-control field-invoice' id='invoice-bank_id'>
+        <?= $list_bank ?>
+       </select>
+       <div class='error' id='error-invoice-bank_id'></div>
       </div>
      </div>
     </div>
@@ -858,6 +865,7 @@
  $('.tanggal').datepicker({ autoclose : true, todayHighlight : true, format : 'dd-mm-yyyy' });
  $('#cabang_id').select2({ placeholder : '', allowClear : false });
  $('#invoice-tanda_tangan_id').select2({ placeholder : '', allowClear : true });
+ $('#invoice-bank_id').select2({ placeholder : '', allowClear : true });
  $('#customer-jenis_customer_id').select2({ placeholder : '', allowClear : true });
  $('#bank_id').select2({ placeholder : '', allowClear : true });
 
@@ -2160,6 +2168,9 @@
  var FieldInvoiceRequired = [
   {field : 'tanggal', label : 'Tanggal'},
   {field : 'batas_waktu', label : 'Batas Pembayaran'},
+  {field : 'tagihan', label : 'Tagihan'},
+  {field : 'tanda_tangan_id', label : 'Tanda Tangan'},
+  {field : 'bank_id', label : 'Bank Pembayaran'},
  ];
 
  function setInvoice(element)
@@ -2172,10 +2183,12 @@
   }
 
  function tambahInvoice()
-  { document.getElementById('div-input-invoice').style['display'] = 'block';
+  { document.querySelector('#popUpInvoice .modal-dialog').style['max-width'] = '600px';
+    document.getElementById('div-input-invoice').style['display'] = 'block';
     document.getElementById('div-tampil-invoice').style['display'] = 'none';
     document.getElementById('div-hapus-invoice').style['display'] = 'none';
-    document.querySelector('#btn-simpan-invoice').style['display'] = 'inline-block';
+    document.querySelector('#btn-simpan-invoice').style['display'] = 'inline-block'; 
+    document.querySelector('#btn-simpan-invoice').className = 'btn btn-success';
     document.querySelector('#btn-simpan-invoice').innerHTML = "<i class='fa fa-save'></i> Simpan";
     document.querySelector('#btn-simpan-invoice').setAttribute('onclick', 'validasiInvoice();');
     document.querySelector('#btn-batal-invoice').innerHTML = "<i class='fa fa-close'></i> Batal";
@@ -2185,7 +2198,8 @@
   }
 
  function tampilInvoice()
-  { document.getElementById('div-input-invoice').style['display'] = 'none';
+  { document.querySelector('#popUpInvoice .modal-dialog').style['max-width'] = '1000px';
+    document.getElementById('div-input-invoice').style['display'] = 'none';
     document.getElementById('div-tampil-invoice').style['display'] = 'block';
     document.getElementById('div-hapus-invoice').style['display'] = 'none';
     document.querySelector('#btn-simpan-invoice').style['display'] = 'none';
@@ -2379,11 +2393,13 @@
   { var list = document.getElementsByClassName(element.className);
     list = [].slice.call(list);
     var position = list.indexOf(element);
+    document.querySelector('#popUpInvoice .modal-dialog').style['max-width'] = '600px';
     document.getElementById('edit_invoice-id').value = document.getElementsByClassName('textarea_invoice_edit-id')[position].value;
     document.getElementById('div-input-invoice').style['display'] = 'none';
     document.getElementById('div-tampil-invoice').style['display'] = 'none';
     document.getElementById('div-hapus-invoice').style['display'] = 'block';
     document.querySelector('#btn-simpan-invoice').style['display'] = 'inline-block';
+    document.querySelector('#btn-simpan-invoice').className = 'btn btn-danger';
     document.querySelector('#btn-simpan-invoice').innerHTML = "<i class='fa fa-trash'></i> Hapus";
     document.querySelector('#btn-simpan-invoice').setAttribute('onclick', 'hapusInvoice();');
     document.querySelector('#btn-batal-invoice').innerHTML = "<i class='fa fa-close'></i> Batal";

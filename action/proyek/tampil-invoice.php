@@ -99,7 +99,12 @@
 
  $DataEdit = "";
  for($i=0; $i<count($dataRows); $i++)
-  { $dataRows[$i]['nomor_invoice'] = $dataProyek['nomor'].".".$dataRows[$i]['nomor']."/".$dataProyek['kode']."/MIE/".$dataProyek['bulan']."/".$dataProyek['tahun'];
+  { $style = '';
+    if(date('Y-m-d') >= $dataRows[$i]['batas_waktu'])
+     { $style = " style='color:red; font-weight:bold;'";
+     }
+     
+    $dataRows[$i]['nomor_invoice'] = $dataProyek['nomor'].".".$dataRows[$i]['nomor']."/".$dataProyek['kode']."/MIE/".$dataProyek['bulan']."/".$dataProyek['tahun'];
     foreach($dataRows[$i] as $key => &$value)
      { if(strval($value) !== "")
         { if($key == "tanggal" || $key == "batas_waktu")
@@ -113,7 +118,7 @@
      }
     unset($value);
 
-    echo "<tr>
+    echo "<tr".$style.">
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['nomor_invoice']."</td>
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['tanggal']."</td>
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['batas_waktu']."</td>
