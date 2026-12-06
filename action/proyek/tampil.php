@@ -94,11 +94,12 @@
  echo "<table class='table table-bordered' style='margin-top:5px; margin-bottom:5px;'>
         <tr>
          <th style='padding:2px 4px 2px 4px; width:80px; min-width:80px; max-width:80px;'>Tanggal</th>
-         <th style='padding:2px 4px 2px 4px; width:140px; min-width:140px; max-width:140px;'>No. Proyek</th>
-         <th style='padding:2px 4px 2px 4px; min-width:200px;'>Customer</th>
-         <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Total</th>
+         <th style='padding:2px 4px 2px 4px; width:135px; min-width:135px; max-width:135px;'>No. Proyek</th>
+         <th style='padding:2px 4px 2px 4px; min-width:180px;'>Customer</th>
+         <th style='padding:2px 4px 2px 4px; text-align:center; width:100px; max-width:100px; min-width:100px;'>Total</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Dibayar</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:70px; max-width:70px; min-width:70px;'>Invoice</th>
+         <th style='padding:2px 4px 2px 4px; text-align:center; width:70px; max-width:70px; min-width:70px;'>BAST</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Tagihan</th>
          <th style='padding:2px 4px 2px 4px; width:80px; max-width:80px; min-width:80px;'>Batas</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:100px; max-width:100px; min-width:100px;'>Act</th>
@@ -233,6 +234,9 @@
            </td>
            <td style='padding:2px 4px 2px 4px; text-align:center;'>
             <button type='button' class='btn btn-default set-invoice' title='Set Invoice' onclick='setInvoice(this);'><i class='fa fa-file-pdf-o'></i> ".($dataRows[$i]['jumlah_invoice'] ?? 0)."</button>
+           </td>
+           <td style='padding:2px 4px 2px 4px; text-align:center;'>
+            <button type='button' class='btn btn-default set-bast' title='Set BAST' onclick='setBAST(this);'><i class='fa fa-file-pdf-o'></i> ".($dataRows[$i]['jumlah_bast'] ?? 0)."</button>
            </td>
            <td style='padding:2px 4px 2px 4px; text-align:right;'>".($dataRows[$i]['tagihan'] !== "0" ? $dataRows[$i]['tagihan'] : "")."</td>
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['batas_pembayaran']."</td>

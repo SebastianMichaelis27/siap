@@ -1,0 +1,62 @@
+<?php
+
+ include("../bjksadkhrej121lkjkjk.php");
+
+ date_default_timezone_set('Asia/Jakarta');
+ $info = getdate();
+ $date = $info['mday'];
+ $month = $info['mon'];
+ $year = $info['year'];
+ $hour = $info['hours'];
+ $min = $info['minutes'];
+ $sec = $info['seconds'];
+ $now = $year."-".str_pad($month,2,"0",STR_PAD_LEFT)."-".str_pad($date,2,"0",STR_PAD_LEFT)." ".str_pad($hour,2,"0",STR_PAD_LEFT).":".str_pad($min,2,"0",STR_PAD_LEFT).":".str_pad($sec,2,"0",STR_PAD_LEFT);
+
+ $is_commit = 1;
+ mysqli_autocommit($koneksi, FALSE);
+
+ $Nama_Tabel = preg_replace('/[^a-zA-Z0-9_]/', '', $_POST['Nama_Tabel'] ?? '');
+ $id = $_POST['id'] ?? null;
+
+ $execute = $koneksi->prepare("select proyek_id, nomor from ".$Nama_Tabel." where id = ?");
+ $execute->bind_param("i", $id);
+ $execute->execute();
+ $result = $execute->get_result();
+ $data = $result->fetch_assoc();
+
+ $execute = $koneksi->prepare("select * from proyek_bast where proyek_id = ? and nomor > ?");
+ $execute->bind_param("ii", $data['proyek_id'], $data['nomor']);
+ $execute->execute();
+ $result = $execute->get_result();
+ if($result->num_rows > 0)
+  { $is_commit = 0;
+    echo "Tidak dapat menghapus Invoice ini dikarenakan masih ada BAST dengan nomor selanjutnya!";
+  }
+
+ $query = "insert into log_".$Nama_Tabel." select ".$Nama_Tabel.".*, '".$now."', '".$username."', (select ifnull(max(no_urut), 0) + 1 from log_".$Nama_Tabel." where id = '".intval($_POST['id'])."') from ".$Nama_Tabel." where id = '".intval($_POST['id'])."'";
+ $execute = mysqli_query($koneksi, $query);
+ if(!$execute)
+  { $is_commit = 0;
+  }
+
+ $query = "delete from ".$Nama_Tabel." where id = '".intval($_POST['id'])."'";
+ $execute = mysqli_query($koneksi, $query);
+ if(!$execute)
+  { $is_commit = 0;
+  }
+
+ $execute = $koneksi->prepare("update proyek set jumlah_bast = (select count(*) from proyek_bast where proyek_id = ?) where id = ?");
+ $execute->bind_param("ii", $data['proyek_id'], $data['proyek_id']);
+ if(!$execute->execute())
+  { $is_commit = 0;
+  }
+
+ if($is_commit == 1)
+  { mysqli_commit($koneksi);
+    echo "1";
+  }
+ else
+  { mysqli_rollback($koneksi);
+  }
+
+?>

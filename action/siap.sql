@@ -11,7 +11,7 @@
  Target Server Version : 100428 (10.4.28-MariaDB)
  File Encoding         : 65001
 
- Date: 06/12/2026 12:07:47
+ Date: 06/12/2026 21:49:24
 */
 
 SET NAMES utf8mb4;
@@ -926,6 +926,7 @@ CREATE TABLE `log_proyek` (
   `total` decimal(20,2) DEFAULT NULL,
   `dibayar` decimal(20,2) DEFAULT NULL,
   `jumlah_invoice` int(11) DEFAULT NULL,
+  `jumlah_bast` int(11) DEFAULT NULL,
   `tagihan` decimal(20,2) DEFAULT NULL,
   `batas_pembayaran` date DEFAULT NULL,
   `created_at` datetime DEFAULT NULL,
@@ -941,11 +942,47 @@ CREATE TABLE `log_proyek` (
 -- Records of log_proyek
 -- ----------------------------
 BEGIN;
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 1, '02', 1, 2026, '2026-12-06', NULL, 8, 's', 's', 's', 's', NULL, NULL, NULL, '[{\"id\":1,\"proyek_id\":1,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Pcs\",\"harga\":500000,\"total\":5000000}]', 5000000.00, NULL, NULL, NULL, NULL, '2026-12-06 11:36:02', 'sebastian', NULL, NULL, NULL, NULL, 1);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 1, '02', 1, 2026, '2026-12-06', NULL, 8, 's', 's', 's', 's', NULL, NULL, NULL, '[{\"id\":1,\"proyek_id\":1,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Pcs\",\"harga\":500000,\"total\":5000000}]', 5000000.00, 1.00, NULL, NULL, NULL, '2026-12-06 11:36:02', 'sebastian', NULL, NULL, '2026-12-06 11:36:15', 'sebastian', 2);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-06', NULL, 8, 's', 's', 's', 's', NULL, NULL, NULL, '[{\"id\":2,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Pcs\",\"harga\":500000,\"total\":5000000}]', 5000000.00, NULL, NULL, NULL, NULL, '2026-12-06 11:37:00', 'sebastian', NULL, NULL, NULL, NULL, 1);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-06', NULL, 8, 's', 's', 's', 's', NULL, NULL, NULL, '[{\"id\":2,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Pcs\",\"harga\":500000,\"total\":5000000}]', 5000000.00, 0.00, 0, NULL, NULL, '2026-12-06 11:37:00', 'sebastian', NULL, NULL, '2026-12-06 11:39:24', 'sebastian', 2);
-INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 1, '02', 1, 2026, '2026-12-06', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":3,\"proyek_id\":3,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Unit\",\"harga\":500000,\"total\":5000000}]', 5000000.00, NULL, NULL, NULL, NULL, '2026-12-06 11:41:01', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `jumlah_bast`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 1, '02', 1, 2026, '2026-12-06', NULL, 8, 's', 's', 's', 's', NULL, NULL, NULL, '[{\"id\":1,\"proyek_id\":1,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Pcs\",\"harga\":500000,\"total\":5000000}]', 5000000.00, NULL, NULL, NULL, NULL, NULL, '2026-12-06 11:36:02', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `jumlah_bast`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 1, '02', 1, 2026, '2026-12-06', NULL, 8, 's', 's', 's', 's', NULL, NULL, NULL, '[{\"id\":1,\"proyek_id\":1,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Pcs\",\"harga\":500000,\"total\":5000000}]', 5000000.00, 1.00, NULL, NULL, NULL, NULL, '2026-12-06 11:36:02', 'sebastian', NULL, NULL, '2026-12-06 11:36:15', 'sebastian', 2);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `jumlah_bast`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-06', NULL, 8, 's', 's', 's', 's', NULL, NULL, NULL, '[{\"id\":2,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Pcs\",\"harga\":500000,\"total\":5000000}]', 5000000.00, NULL, NULL, NULL, NULL, NULL, '2026-12-06 11:37:00', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `jumlah_bast`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 1, '02', 1, 2026, '2026-12-06', NULL, 8, 's', 's', 's', 's', NULL, NULL, NULL, '[{\"id\":2,\"proyek_id\":2,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Pcs\",\"harga\":500000,\"total\":5000000}]', 5000000.00, 0.00, 0, NULL, NULL, NULL, '2026-12-06 11:37:00', 'sebastian', NULL, NULL, '2026-12-06 11:39:24', 'sebastian', 2);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `jumlah_bast`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 1, '02', 1, 2026, '2026-12-06', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":3,\"proyek_id\":3,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Unit\",\"harga\":500000,\"total\":5000000}]', 5000000.00, NULL, NULL, NULL, NULL, NULL, '2026-12-06 11:41:01', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `jumlah_bast`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 1, '02', 1, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":4,\"proyek_id\":3,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Unit\",\"harga\":500000,\"total\":5000000}]', 5000000.00, 1000.00, 1, NULL, 999000.00, '2026-12-06', '2026-12-06 11:41:01', 'sebastian', '2026-12-06 12:30:49', 'sebastian', NULL, NULL, 2);
+COMMIT;
+
+-- ----------------------------
+-- Table structure for log_proyek_bast
+-- ----------------------------
+DROP TABLE IF EXISTS `log_proyek_bast`;
+CREATE TABLE `log_proyek_bast` (
+  `id` bigint(20) DEFAULT NULL,
+  `proyek_id` bigint(20) DEFAULT NULL,
+  `nomor` int(11) DEFAULT NULL,
+  `tanggal_bast` date DEFAULT NULL,
+  `tanggal_penyelesaian` date DEFAULT NULL,
+  `nama_perwakilan_customer` varchar(255) DEFAULT NULL,
+  `tanda_tangan_id` bigint(20) DEFAULT NULL,
+  `uraian_pekerjaan` varchar(255) DEFAULT NULL,
+  `lokasi_pekerjaan` text DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `created_by` varchar(255) DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `updated_by` varchar(255) DEFAULT NULL,
+  `deleted_at` datetime DEFAULT NULL,
+  `deleted_by` varchar(255) DEFAULT NULL,
+  `no_urut` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ----------------------------
+-- Records of log_proyek_bast
+-- ----------------------------
+BEGIN;
+INSERT INTO `log_proyek_bast` (`id`, `proyek_id`, `nomor`, `tanggal_bast`, `tanggal_penyelesaian`, `nama_perwakilan_customer`, `tanda_tangan_id`, `uraian_pekerjaan`, `lokasi_pekerjaan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 3, 1, '2026-12-06', NULL, NULL, NULL, NULL, NULL, '2026-12-06 20:34:12', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_bast` (`id`, `proyek_id`, `nomor`, `tanggal_bast`, `tanggal_penyelesaian`, `nama_perwakilan_customer`, `tanda_tangan_id`, `uraian_pekerjaan`, `lokasi_pekerjaan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 3, 1, '2026-12-06', '2026-12-07', NULL, NULL, NULL, NULL, '2026-12-06 20:34:12', 'sebastian', '2026-12-06 20:43:29', 'sebastian', NULL, NULL, 2);
+INSERT INTO `log_proyek_bast` (`id`, `proyek_id`, `nomor`, `tanggal_bast`, `tanggal_penyelesaian`, `nama_perwakilan_customer`, `tanda_tangan_id`, `uraian_pekerjaan`, `lokasi_pekerjaan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 3, 1, '2026-12-06', '2026-12-07', 'Arga', NULL, NULL, NULL, '2026-12-06 20:34:12', 'sebastian', '2026-12-06 20:46:22', 'sebastian', NULL, NULL, 3);
+INSERT INTO `log_proyek_bast` (`id`, `proyek_id`, `nomor`, `tanggal_bast`, `tanggal_penyelesaian`, `nama_perwakilan_customer`, `tanda_tangan_id`, `uraian_pekerjaan`, `lokasi_pekerjaan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 3, 1, '2026-12-06', '2026-12-07', 'Arga', NULL, NULL, NULL, '2026-12-06 20:34:12', 'sebastian', '2026-12-06 20:48:18', 'sebastian', NULL, NULL, 4);
+INSERT INTO `log_proyek_bast` (`id`, `proyek_id`, `nomor`, `tanggal_bast`, `tanggal_penyelesaian`, `nama_perwakilan_customer`, `tanda_tangan_id`, `uraian_pekerjaan`, `lokasi_pekerjaan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 3, 1, '2026-12-06', '2026-12-07', 'Arga', 1, NULL, NULL, '2026-12-06 20:34:12', 'sebastian', '2026-12-06 20:48:43', 'sebastian', NULL, NULL, 5);
+INSERT INTO `log_proyek_bast` (`id`, `proyek_id`, `nomor`, `tanggal_bast`, `tanggal_penyelesaian`, `nama_perwakilan_customer`, `tanda_tangan_id`, `uraian_pekerjaan`, `lokasi_pekerjaan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (1, 3, 1, '2026-12-06', '2026-12-07', 'Arga', 1, 'Cuci AC', NULL, '2026-12-06 20:34:12', 'sebastian', '2026-12-06 20:50:20', 'sebastian', NULL, NULL, 6);
 COMMIT;
 
 -- ----------------------------
@@ -984,6 +1021,8 @@ INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_
 INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 3, 1, '2026-12-06', '2026-12-06', NULL, NULL, 1, 'DP', 2000000.00, 1000000.00, 1, '2026-12-06 11:41:30', 'sebastian', '2026-12-06 11:48:16', 'sebastian', NULL, NULL, 2);
 INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 3, 2, '2026-12-06', '2026-12-06', NULL, NULL, 1, 'asd', 500000.00, NULL, 1, '2026-12-06 11:48:50', 'sebastian', NULL, NULL, NULL, NULL, 1);
 INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 3, 2, '2026-12-06', '2026-12-06', NULL, NULL, 1, 'asd', 500000.00, 0.00, 1, '2026-12-06 11:48:50', 'sebastian', NULL, NULL, '2026-12-06 11:49:57', 'sebastian', 2);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (2, 3, 1, '2026-12-06', '2026-12-06', NULL, NULL, 1, 'DP', 2000000.00, 0.00, 1, '2026-12-06 11:41:30', 'sebastian', '2026-12-06 11:48:16', 'sebastian', '2026-12-06 12:20:49', 'sebastian', 3);
+INSERT INTO `log_proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 3, 1, '2026-12-06', '2026-12-06', NULL, NULL, 1, 'DP', 1000000.00, NULL, 2, '2026-12-06 12:21:18', 'sebastian', NULL, NULL, NULL, NULL, 1);
 COMMIT;
 
 -- ----------------------------
@@ -1016,6 +1055,12 @@ INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `m
 INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 3, '2026-11-29', 3000000.00, 1, 'DP', '2026-12-06 11:41:14', 'sebastian', NULL, NULL, NULL, NULL, 1);
 INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 3, '2026-12-30', 3000000.00, 1, 'DP', '2026-12-06 11:41:14', 'sebastian', '2026-12-06 11:46:14', 'sebastian', NULL, NULL, 2);
 INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (3, 3, '2026-12-30', 3000000.00, 1, 'DP', '2026-12-06 11:41:14', 'sebastian', '2026-12-06 11:46:14', 'sebastian', '2026-12-06 11:49:53', 'sebastian', 3);
+INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 3, '2026-12-06', 2000000.00, 2, NULL, '2026-12-06 12:26:06', 'sebastian', NULL, NULL, NULL, NULL, 1);
+INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 3, '2026-12-06', 1000.00, 2, NULL, '2026-12-06 12:26:06', 'sebastian', '2026-12-06 12:26:16', 'sebastian', NULL, NULL, 2);
+INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 3, '2026-12-06', 1000.00, 2, NULL, '2026-12-06 12:26:06', 'sebastian', '2026-12-06 12:27:54', 'sebastian', NULL, NULL, 3);
+INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 3, '2026-12-06', 1000000.00, 2, NULL, '2026-12-06 12:26:06', 'sebastian', '2026-12-06 12:32:36', 'sebastian', NULL, NULL, 4);
+INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (4, 3, '2026-12-06', 1000000.00, 2, NULL, '2026-12-06 12:26:06', 'sebastian', '2026-12-06 12:32:36', 'sebastian', '2026-12-06 12:33:50', 'sebastian', 5);
+INSERT INTO `log_proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`, `deleted_at`, `deleted_by`, `no_urut`) VALUES (5, 3, '2026-12-06', 1000000.00, 2, NULL, '2026-12-06 12:44:52', 'sebastian', NULL, NULL, NULL, NULL, 1);
 COMMIT;
 
 -- ----------------------------
@@ -1504,24 +1549,29 @@ INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'pindah-
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'pindah-rak', 'simpan.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'pindah-rak', 'tampil-penjualan-detail-ditandai.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'pindah-rak', 'tampil.php');
+INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'cetak-bast.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'cetak.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'form.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'get-email.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'get-karyawan.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'get-no-telp.php');
+INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'hapus-bast.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'hapus-invoice.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'hapus-pembayaran.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'hapus.php');
+INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'simpan-bast.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'simpan-customer.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'simpan-invoice.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'simpan-pembayaran.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'simpan.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-barang.php');
+INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-bast.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-customer.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-invoice.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-jasa.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil-pembayaran.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'tampil.php');
+INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'ubah-bast.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'ubah-invoice.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'ubah-pembayaran.php');
 INSERT INTO `menu_akses` (`users_level_id`, `url`, `action`) VALUES (1, 'proyek', 'ubah.php');
@@ -2037,14 +2087,15 @@ COMMIT;
 DROP TABLE IF EXISTS `perusahaan`;
 CREATE TABLE `perusahaan` (
   `kode_perusahaan` varchar(255) DEFAULT NULL,
-  `nama_perusahaan` varchar(255) DEFAULT NULL
+  `nama_perusahaan` varchar(255) DEFAULT NULL,
+  `alamat_perusahaan` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of perusahaan
 -- ----------------------------
 BEGIN;
-INSERT INTO `perusahaan` (`kode_perusahaan`, `nama_perusahaan`) VALUES ('MIE', 'PT Mitra Integrasi Engineering');
+INSERT INTO `perusahaan` (`kode_perusahaan`, `nama_perusahaan`, `alamat_perusahaan`) VALUES ('MIE', 'PT Mitra Integrasi Engineering', 'Jl. Suka Cerdas IV. 3 B STM Ujung, Suka Maju, Kec. Medan Johor, Kota Medan, Sumatera Utara');
 COMMIT;
 
 -- ----------------------------
@@ -2167,6 +2218,7 @@ CREATE TABLE `proyek` (
   `total` decimal(20,2) DEFAULT NULL,
   `dibayar` decimal(20,2) DEFAULT NULL,
   `jumlah_invoice` int(11) DEFAULT NULL,
+  `jumlah_bast` int(11) DEFAULT NULL,
   `tagihan` decimal(20,2) DEFAULT NULL,
   `batas_pembayaran` date DEFAULT NULL,
   `created_at` datetime DEFAULT NULL,
@@ -2180,7 +2232,35 @@ CREATE TABLE `proyek` (
 -- Records of proyek
 -- ----------------------------
 BEGIN;
-INSERT INTO `proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (3, 1, '02', 1, 2026, '2026-12-06', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":3,\"proyek_id\":3,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Unit\",\"harga\":500000,\"total\":5000000}]', 5000000.00, 0.00, 1, NULL, NULL, '2026-12-06 11:41:01', 'sebastian', NULL, NULL);
+INSERT INTO `proyek` (`id`, `cabang_id`, `kode`, `nomor`, `tahun`, `tanggal`, `nomor_po`, `customer_id`, `nama_customer`, `alamat_customer`, `kabupaten_kota_customer`, `provinsi_customer`, `no_telp_customer`, `no_wa_customer`, `email_customer`, `detail`, `total`, `dibayar`, `jumlah_invoice`, `jumlah_bast`, `tagihan`, `batas_pembayaran`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (3, 1, '02', 1, 2026, '2026-12-01', NULL, 2, 'Sebastian', 'Jl. Namorambe', 'Medan', 'Sumatera Utara', '[{\"no_telp_customer\":\"0812881712321\"}]', '[{\"no_wa_customer\":\"0812881712321\"}]', '[{\"email_customer\":\"sbastian@gmail.com\"}]', '[{\"id\":4,\"proyek_id\":3,\"no_kelompok\":1,\"nama_kelompok\":null,\"uraian\":\"Service AC\",\"jumlah\":10,\"satuan\":\"Unit\",\"harga\":500000,\"total\":5000000}]', 5000000.00, 1000000.00, 1, 1, 0.00, NULL, '2026-12-06 11:41:01', 'sebastian', '2026-12-06 12:30:49', 'sebastian');
+COMMIT;
+
+-- ----------------------------
+-- Table structure for proyek_bast
+-- ----------------------------
+DROP TABLE IF EXISTS `proyek_bast`;
+CREATE TABLE `proyek_bast` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `proyek_id` bigint(20) DEFAULT NULL,
+  `nomor` int(11) DEFAULT NULL,
+  `tanggal_bast` date DEFAULT NULL,
+  `tanggal_penyelesaian` date DEFAULT NULL,
+  `nama_perwakilan_customer` varchar(255) DEFAULT NULL,
+  `tanda_tangan_id` bigint(20) DEFAULT NULL,
+  `uraian_pekerjaan` varchar(255) DEFAULT NULL,
+  `lokasi_pekerjaan` text DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL,
+  `created_by` varchar(255) DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  `updated_by` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ----------------------------
+-- Records of proyek_bast
+-- ----------------------------
+BEGIN;
+INSERT INTO `proyek_bast` (`id`, `proyek_id`, `nomor`, `tanggal_bast`, `tanggal_penyelesaian`, `nama_perwakilan_customer`, `tanda_tangan_id`, `uraian_pekerjaan`, `lokasi_pekerjaan`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (1, 3, 1, '2026-12-06', '2026-12-07', 'Arga', 1, 'Cuci AC', NULL, '2026-12-06 20:34:12', 'sebastian', '2026-12-06 20:50:20', 'sebastian');
 COMMIT;
 
 -- ----------------------------
@@ -2198,13 +2278,13 @@ CREATE TABLE `proyek_detail` (
   `harga` decimal(20,2) DEFAULT NULL,
   `total` decimal(20,2) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of proyek_detail
 -- ----------------------------
 BEGIN;
-INSERT INTO `proyek_detail` (`id`, `proyek_id`, `no_kelompok`, `nama_kelompok`, `uraian`, `jumlah`, `satuan`, `harga`, `total`) VALUES (3, 3, 1, '', 'Service AC', 10.00, 'Unit', 500000.00, 5000000.00);
+INSERT INTO `proyek_detail` (`id`, `proyek_id`, `no_kelompok`, `nama_kelompok`, `uraian`, `jumlah`, `satuan`, `harga`, `total`) VALUES (4, 3, 1, '', 'Service AC', 10.00, 'Unit', 500000.00, 5000000.00);
 COMMIT;
 
 -- ----------------------------
@@ -2229,13 +2309,13 @@ CREATE TABLE `proyek_invoice` (
   `updated_at` datetime DEFAULT NULL,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- ----------------------------
 -- Records of proyek_invoice
 -- ----------------------------
 BEGIN;
-INSERT INTO `proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (2, 3, 1, '2026-12-06', '2026-12-06', NULL, NULL, 1, 'DP', 2000000.00, 0.00, 1, '2026-12-06 11:41:30', 'sebastian', '2026-12-06 11:48:16', 'sebastian');
+INSERT INTO `proyek_invoice` (`id`, `proyek_id`, `nomor`, `tanggal`, `batas_waktu`, `kata_pengantar_id`, `catatan_penawaran_id`, `tanda_tangan_id`, `keterangan`, `tagihan`, `dibayar`, `bank_id`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (4, 3, 1, '2026-12-06', '2026-12-06', NULL, NULL, 1, 'DP', 1000000.00, 1000000.00, 2, '2026-12-06 12:21:18', 'sebastian', NULL, NULL);
 COMMIT;
 
 -- ----------------------------
@@ -2254,13 +2334,14 @@ CREATE TABLE `proyek_pembayaran` (
   `updated_at` datetime DEFAULT NULL,
   `updated_by` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of proyek_pembayaran
 -- ----------------------------
 BEGIN;
 INSERT INTO `proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (1, 1, '2026-11-29', 1.00, 2, 'asdads', '2026-12-06 11:36:13', 'sebastian', NULL, NULL);
+INSERT INTO `proyek_pembayaran` (`id`, `proyek_id`, `tanggal`, `nominal`, `metode_pembayaran_id`, `keterangan`, `created_at`, `created_by`, `updated_at`, `updated_by`) VALUES (5, 3, '2026-12-06', 1000000.00, 2, NULL, '2026-12-06 12:44:52', 'sebastian', NULL, NULL);
 COMMIT;
 
 -- ----------------------------
@@ -2402,7 +2483,7 @@ BEGIN;
 INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('001', NULL, 2, 1, 'Dedi Wijaya', 'Admin', 1, NULL);
 INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('admin', 'D020BBE760B03D57B3DAFFD56DA97A88', 3, NULL, NULL, NULL, NULL, '2026-05-09 09:42:03');
 INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('emi', 'B8D85278BA64E65A5A42EC6EF3AEF773', 3, NULL, NULL, NULL, NULL, '2026-11-21 19:23:06');
-INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('sebastian', '4EF85E04C537B51F6CE117869B64EE64', 1, NULL, 'Sebastian', NULL, 6, '2026-12-06 11:14:42');
+INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('sebastian', '4EF85E04C537B51F6CE117869B64EE64', 1, NULL, 'Sebastian', NULL, 6, '2026-12-06 20:23:23');
 INSERT INTO `users` (`username`, `password`, `users_level_id`, `cabang_id`, `nama`, `jabatan`, `karyawan_id`, `last_login`) VALUES ('tasya', '3830DFE131B2B227176795DD6DF39C6916F25D384E066476575F030368625A87', 3, NULL, NULL, NULL, NULL, NULL);
 COMMIT;
 

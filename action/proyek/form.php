@@ -249,7 +249,7 @@
  #popUpInvoice .modal-header .close
   { color : #000;
   }
- #popUpInvoice .modal-dialog
+ #popUpInvoice .modal-dialog, #popUpBAST .modal-dialog
   { width : 100%;
   }
 </style>
@@ -560,7 +560,7 @@
       <div class='col-md-12'>
        <input type='button' class='btn btn-default' value='&laquo' style='float:left; height:35px;' onclick='previousPageInvoice()'>
        <div style='display:inline-block; max-width:80px; float:left;'>
-        <select class='form-control' style='text-align:center;' onchange='goToPage(this.value);' id='preview-halaman-invoice'>
+        <select class='form-control' style='text-align:center;' onchange='goToPageInvoice(this.value);' id='preview-halaman-invoice'>
          <option value='1' selected>1</option>
         </select>
        </div>
@@ -582,8 +582,6 @@
   </div>
  </div>
 </div>
-
-
 
 <div class='modal' id='popUpPembayaran'>
  <div class='modal-dialog'>
@@ -660,6 +658,107 @@
    <div class='modal-footer'>
     <button type='button' class='btn btn-default' id='btn-batal-pembayaran'></button>
     <button type='button' class='btn btn-primary' style='float:right;' id='btn-simpan-pembayaran'></button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class='modal' id='popUpBAST'>
+ <div class='modal-dialog'>
+  <div class='modal-content'>
+   <div class='modal-header'>
+    <button type='button' class='close'>&times</button>
+    <h4 class='modal-title'>BAST</h4>
+   </div>
+   <div class='modal-body'>
+    <input type='hidden' id='edit_bast-id'>
+    <div id='div-input-bast'>
+     <div class='row'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Tanggal *</label>
+      </div>
+      <div class='col-md-6'>
+       <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+        <input type='text' class='form-control field-bast tanggal' autocomplete='new-password' style='background-color:white;' readonly id='bast-tanggal_bast'>
+        <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('bast-tanggal_bast').value = '';"><i class='fa fa-close'></i></button>
+       </div>
+       <div class='error' id='error-bast-tanggal_bast'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Tanggal Penyelesaian *</label>
+      </div>
+      <div class='col-md-6'>
+       <div style='display:grid; grid-template-columns:1fr auto; gap:5px;'>
+        <input type='text' class='form-control field-bast tanggal' autocomplete='new-password' style='background-color:white;' readonly id='bast-tanggal_penyelesaian'>
+        <button type='button' class='btn btn-default' style='width:40px;' onclick="document.getElementById('bast-tanggal_penyelesaian').value = '';"><i class='fa fa-close'></i></button>
+       </div>
+       <div class='error' id='error-bast-tanggal_penyelesaian'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Perwakilan Customer *</label>
+      </div>
+      <div class='col-md-8'>
+       <input type='text' class='form-control field-bast' autocomplete='new-password' id='bast-nama_perwakilan_customer'>
+       <div class='error' id='error-bast-nama_perwakilan_customer'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Tanda Tangan *</label>
+      </div>
+      <div class='col-md-8'>
+       <select class='form-control field-bast' autocomplete='new-password' id='bast-tanda_tangan_id'>
+        <?= $list_tanda_tangan ?>
+       </select>
+       <div class='error' id='error-bast-tanda_tangan_id'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Uraian Pekerjaan *</label>
+      </div>
+      <div class='col-md-8'>
+       <input type='text' class='form-control field-bast' autocomplete='new-password' id='bast-uraian_pekerjaan'>
+       <div class='error' id='error-bast-uraian_pekerjaan'></div>
+      </div>
+     </div>
+     <div class='row' style='margin-top:5px;'>
+      <div class='col-md-4' style='padding-top:7px;'>
+       <label>Lokasi Pekerjaan *</label>
+      </div>
+      <div class='col-md-8'>
+       <textarea class='form-control field-bast' autocomplete='new-password' id='bast-lokasi_pekerjaan'></textarea>
+       <div class='error' id='error-bast-lokasi_pekerjaan'></div>
+      </div>
+     </div>
+    </div>
+    <div id='div-tampil-bast'>
+     <div class='row'>
+      <div class='col-md-12'>
+       <input type='button' class='btn btn-default' value='&laquo' style='float:left; height:35px;' onclick='previousPageBAST()'>
+       <div style='display:inline-block; max-width:80px; float:left;'>
+        <select class='form-control' style='text-align:center;' onchange='goToPageBAST(this.value);' id='preview-halaman-bast'>
+         <option value='1' selected>1</option>
+        </select>
+       </div>
+       <input type='button' class='btn btn-default' value='&raquo' style='float:left; height:35px;' onclick='nextPageBAST()'>
+       <button type='button' class='btn btn-default' style='float:left; height:35px;' onclick='refreshBAST();'><i class='fa fa-refresh'></i></button>
+       <button type='button' class='btn btn-default' style='float:left; height:35px;' onclick='tambahBAST();'><i class='fa fa-plus'></i></button>
+      </div>
+     </div>
+     <div id='tabelkubast' class='responsiveku'><input type='hidden' id='txthalamanbast' value='1'></div>
+    </div>
+    <div id='div-hapus-bast'>
+     <h4>Yakin ingin menghapus data?</h4>
+    </div>
+   </div>
+   <div class='modal-footer'>
+    <button type='button' class='btn btn-default' id='btn-batal-bast'></button>
+    <button type='button' class='btn btn-primary' style='float:right;' id='btn-simpan-bast'></button>
    </div>
   </div>
  </div>
@@ -964,6 +1063,7 @@
  $('#customer-jenis_customer_id').select2({ placeholder : '', allowClear : true });
  $('#bank_id').select2({ placeholder : '', allowClear : true });
  $('#status_proyek').select2({ placeholder : '', allowClear : false });
+ $('#bast-tanda_tangan_id').select2({ placeholder : '', allowClear : false });
 
  makeSelect2Search('karyawan_id', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/get-karyawan.php', { username: '<?= $_POST['username'] ?>', users_level_id: '<?= $_POST['users_level_id'] ?>', cabang_id: '<?= $_POST['cabang_id'] ?>', token: '<?= $_POST['token'] ?>' });
 
@@ -2118,7 +2218,7 @@
 
  //Email----------------------------------------------------------------------------------------------------------------
 
- //Item-----------------------------------------------------------------------------------------------------------------
+ //Item--------------------------------------------------------------------------------------------------------------------
  function addItem(element)
   { var tbody = element.parentNode.querySelector('table tbody');
     var tr = document.createElement('tr');
@@ -2180,9 +2280,9 @@
      }
     document.getElementById('total').value = formatnomor(total.toFixed(2).toString().replaceAll('.', ',').replaceAll('-', ''));
   }
- //Item-----------------------------------------------------------------------------------------------------------------
+ //Item--------------------------------------------------------------------------------------------------------------------
 
- //Kelompok Item--------------------------------------------------------------------------------------------------------
+ //Kelompok Item-----------------------------------------------------------------------------------------------------------
 
  var kelompok_item = document.querySelector('.kelompok-item').innerHTML;
 
@@ -2257,9 +2357,9 @@
     return hasil;
   }
 
- //Kelompok Item--------------------------------------------------------------------------------------------------------
+ //Kelompok Item-----------------------------------------------------------------------------------------------------------
 
- //Invoice--------------------------------------------------------------------------------------------------------------
+ //Invoice-----------------------------------------------------------------------------------------------------------------
 
  var FieldInvoiceTidakBolehRangkap = [];
  var FieldInvoiceRequired = [
@@ -2544,7 +2644,7 @@
     document.getElementById('link-cetak').click();
   }
 
- //Invoice--------------------------------------------------------------------------------------------------------------
+ //Invoice-----------------------------------------------------------------------------------------------------------------
 
  //Pembayaran--------------------------------------------------------------------------------------------------------------
 
@@ -2805,5 +2905,290 @@
   }
 
  //Pembayaran--------------------------------------------------------------------------------------------------------------
+
+ //BAST-----------------------------------------------------------------------------------------------------------------
+
+ var FieldBASTTidakBolehRangkap = [];
+ var FieldBASTRequired = [
+  {field : 'tanggal_bast', label : 'Tanggal BAST'},
+  {field : 'tanggal_penyelesaian', label : 'Tanggal Penyelesaian'},
+  {field : 'nama_perwakilan_customer', label : 'Perwakilan Customer'},
+  {field : 'tanda_tangan_id', label : 'Tanda Tangan'},
+  {field : 'uraian_pekerjaan', label : 'Uraian Pekerjaan'},
+  {field : 'lokasi_pekerjaan', label : 'Lokasi Pekerjaan'},
+ ];
+
+ function setBAST(element)
+  { var list = document.getElementsByClassName(element.className);
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.getElementById('edit-id').value = document.getElementsByClassName('textarea_edit-id')[position].value;
+    document.querySelector('#popUpBAST .modal-title').innerHTML = document.getElementsByClassName('textarea_edit-nomor_proyek')[position].value + ' - ' + document.getElementsByClassName('textarea_edit-nama_customer')[position].value;
+    tampilListViewBAST();
+  }
+
+ function tambahBAST()
+  { document.querySelector('#popUpBAST .modal-dialog').style['max-width'] = '600px';
+    document.getElementById('div-input-bast').style['display'] = 'block';
+    document.getElementById('div-tampil-bast').style['display'] = 'none';
+    document.getElementById('div-hapus-bast').style['display'] = 'none';
+    document.querySelector('#btn-simpan-bast').style['display'] = 'inline-block'; 
+    document.querySelector('#btn-simpan-bast').className = 'btn btn-success';
+    document.querySelector('#btn-simpan-bast').innerHTML = "<i class='fa fa-save'></i> Simpan";
+    document.querySelector('#btn-simpan-bast').setAttribute('onclick', 'validasiBAST();');
+    document.querySelector('#btn-batal-bast').innerHTML = "<i class='fa fa-close'></i> Batal";
+    document.querySelector('#btn-batal-bast').setAttribute('onclick', 'tampilBAST();');
+    document.querySelector('#popUpBAST .modal-header .close').setAttribute('onclick', 'tampilBAST();');
+    showModal('popUpBAST');
+  }
+
+ function tampilBAST()
+  { document.querySelector('#popUpBAST .modal-dialog').style['max-width'] = '800px';
+    document.getElementById('div-input-bast').style['display'] = 'none';
+    document.getElementById('div-tampil-bast').style['display'] = 'block';
+    document.getElementById('div-hapus-bast').style['display'] = 'none';
+    document.querySelector('#btn-simpan-bast').style['display'] = 'none';
+    document.querySelector('#btn-simpan-bast').innerHTML = "";
+    document.querySelector('#btn-simpan-bast').removeAttribute('onclick');
+    document.querySelector('#btn-batal-bast').innerHTML = "<i class='fa fa-close'></i> Tutup";
+    document.querySelector('#btn-batal-bast').setAttribute('onclick', 'tutupPopUpBAST();');
+    document.querySelector('#popUpBAST .modal-header .close').setAttribute('onclick', 'tutupPopUpBAST();');
+    clearFieldBAST();
+    showModal('popUpBAST');
+  }
+
+ function tampilListViewBAST()
+  { var formdata = new FormData();
+    formdata.append('username', '<?= $_POST['username'] ?>');
+    formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+    formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+    formdata.append('token', '<?= $_POST['token'] ?>');
+    formdata.append('Nama_Tabel', 'proyek_bast');
+    formdata.append('maxRecord', maxRecord);
+    formdata.append('halaman', document.getElementById('txthalamanbast').value);
+    formdata.append('proyek_id', document.getElementById('edit-id').value);
+    var ajax = new XMLHttpRequest();
+    ajax.addEventListener('load', responseTampilListViewBAST, false);
+    ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/tampil-bast.php');
+    ajax.send(formdata);
+  }
+
+ function responseTampilListViewBAST()
+  { $('#tabelkubast').html(event.srcElement.response);
+    document.getElementById('preview-halaman-bast').innerHTML = document.getElementById('temp-preview-halaman-bast').innerHTML;
+    tampilBAST();
+    $('#preview-halaman-bast').select2({ placeholder : 'Pilih', allowClear : false });
+  }
+
+ function nextPageBAST()
+  { var hal = document.getElementById('txthalamanbast').value;
+    hal++;
+    document.getElementById('txthalamanbast').value = hal;
+    tampilListViewBAST();
+  }
+
+ function previousPageBAST()
+  { var hal = document.getElementById('txthalamanbast').value;
+    hal--;
+    document.getElementById('txthalamanbast').value = hal;
+    tampilListViewBAST();
+  }
+
+ function goToPageBAST(value)
+  { document.getElementById('txthalamanbast').value = value;
+    tampilListViewBAST();
+  }
+
+ function refreshBAST()
+  { clearFieldBAST();
+    tampilListViewBAST();
+  }
+
+ function tutupPopUpBAST()
+  { hideModal('popUpBAST');
+  }
+
+ function clearFieldBAST()
+  { document.getElementById('edit_bast-id').value = '';
+    var a = document.getElementsByClassName('field-bast');
+    for(var loop=0; loop<a.length; loop++)
+     { a[loop].value = '';
+       try
+        { $('#' + a[loop].id).trigger('change');
+        }
+       catch(er) { }
+     }
+    var a = document.getElementsByClassName('error');
+    for(var loop=0; loop<a.length; loop++)
+     { a[loop].innerHTML = '';
+     }
+  }
+
+ function validasiBAST()
+  { var error = 0;
+    var data = {};
+    data['proyek_id'] = document.getElementById('edit-id').value;
+    var a = document.getElementsByClassName('field-bast');
+    for(var loop=0; loop<a.length; loop++)
+     { if(a[loop].value !== '')
+        { if(a[loop].id == 'bast-tanggal_bast' || a[loop].id == 'bast-tanggal_penyelesaian')
+           { data[a[loop].id.toString().replaceAll('bast-', '')] = normalisasi_tanggal(a[loop].value);
+           }
+          else
+           { data[a[loop].id.toString().replaceAll('bast-', '')] = a[loop].value;
+           }
+        }
+       else
+        { data[a[loop].id.toString().replaceAll('bast-', '')] = null;
+        }
+     }
+    for(var loop=0; loop<FieldBASTRequired.length; loop++)
+     { if(document.getElementById('bast-' + FieldBASTRequired[loop].field).value == '')
+        { error++;
+          document.getElementById('error-' + 'bast-' + FieldBASTRequired[loop].field).innerHTML = '<b>' + FieldBASTRequired[loop].label + '</b> wajib diisi';
+        }
+       else
+        { document.getElementById('error-' + 'bast-' + FieldBASTRequired[loop].field).innerHTML = '';
+        }
+     }
+    if(error < 1)
+     { var DataTidakBolehRangkap = [];
+       for(var loop=0; loop<FieldBASTTidakBolehRangkap.length; loop++)
+        { var valueToPush = {};
+          valueToPush.field = FieldBASTTidakBolehRangkap[loop].field;
+          if(document.getElementById(FieldBASTTidakBolehRangkap[loop].field).value !== "")
+           { valueToPush.value = document.getElementById('bast-' + FieldBASTTidakBolehRangkap[loop].field).value;
+           }
+          else
+           { valueToPush.value = null;
+           }
+          DataTidakBolehRangkap.push(valueToPush);
+        }
+       simpanBAST(data, DataTidakBolehRangkap);
+     }
+  }
+
+ function simpanBAST(data, DataTidakBolehRangkap)
+  { document.getElementsByClassName('loader')[0].style['display'] = 'block';
+    document.getElementsByClassName('loader-block')[0].style['display'] = 'block';
+    if(document.getElementById('edit_bast-id').value == '')
+     { var formdata = new FormData();
+       formdata.append('username', '<?= $_POST['username'] ?>');
+       formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+       formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+       formdata.append('token', '<?= $_POST['token'] ?>');
+       formdata.append('Nama_Tabel', 'proyek_bast');
+       formdata.append('DataTidakBolehRangkap', JSON.stringify(DataTidakBolehRangkap));
+       formdata.append('data', JSON.stringify(data));
+       var ajax = new XMLHttpRequest();
+       ajax.addEventListener('load', responseSimpanBAST, false);
+       ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/simpan-bast.php');
+       ajax.send(formdata);
+     }
+    else
+     { var formdata = new FormData();
+       formdata.append('username', '<?= $_POST['username'] ?>');
+       formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+       formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+       formdata.append('token', '<?= $_POST['token'] ?>');
+       formdata.append('Nama_Tabel', 'proyek_bast');
+       formdata.append('DataTidakBolehRangkap', JSON.stringify(DataTidakBolehRangkap));
+       formdata.append('data', JSON.stringify(data));
+       formdata.append('id', document.getElementById('edit_bast-id').value);
+       var ajax = new XMLHttpRequest();
+       ajax.addEventListener('load', responseSimpanBAST, false);
+       ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/ubah-bast.php');
+       ajax.send(formdata);
+     }
+  }
+
+ function responseSimpanBAST()
+  { document.getElementsByClassName('loader')[0].style['display'] = 'none';
+    document.getElementsByClassName('loader-block')[0].style['display'] = 'none';
+    if(event.srcElement.response !== "1")
+     { alert(event.srcElement.response);
+     }
+    else
+     { clearFieldBAST();
+       tampilListViewBAST();
+       tampilListView();
+     }
+  }
+
+ function editBAST(element)
+  { var list = document.getElementsByClassName(element.className);
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.getElementById('edit_bast-id').value = document.getElementsByClassName('textarea_bast_edit-id')[position].value;
+    var a = document.getElementsByClassName('field-bast');
+    for(var loop=0; loop<a.length; loop++)
+     { document.getElementById(a[loop].id).value = document.getElementsByClassName('textarea_bast_edit-' + a[loop].id.toString().replaceAll('bast-', ''))[position].value;
+       try
+        { $('#' + a[loop].id).trigger('change');
+        }
+       catch(er) { }
+     }
+    tambahBAST();
+  }
+
+ function konfirmasiHapusBAST(element)
+  { var list = document.getElementsByClassName(element.className);
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.querySelector('#popUpBAST .modal-dialog').style['max-width'] = '600px';
+    document.getElementById('edit_bast-id').value = document.getElementsByClassName('textarea_bast_edit-id')[position].value;
+    document.getElementById('div-input-bast').style['display'] = 'none';
+    document.getElementById('div-tampil-bast').style['display'] = 'none';
+    document.getElementById('div-hapus-bast').style['display'] = 'block';
+    document.querySelector('#btn-simpan-bast').style['display'] = 'inline-block';
+    document.querySelector('#btn-simpan-bast').className = 'btn btn-danger';
+    document.querySelector('#btn-simpan-bast').innerHTML = "<i class='fa fa-trash'></i> Hapus";
+    document.querySelector('#btn-simpan-bast').setAttribute('onclick', 'hapusBAST();');
+    document.querySelector('#btn-batal-bast').innerHTML = "<i class='fa fa-close'></i> Batal";
+    document.querySelector('#btn-batal-bast').setAttribute('onclick', 'tampilBAST();');
+    document.querySelector('#popUpBAST .modal-header .close').setAttribute('onclick', 'tampilBAST();');
+    showModal('popUpBAST');
+  }
+
+ function hapusBAST()
+  { var formdata = new FormData();
+    formdata.append('username', '<?= $_POST['username'] ?>');
+    formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+    formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+    formdata.append('token', '<?= $_POST['token'] ?>');
+    formdata.append('Nama_Tabel', 'proyek_bast');
+    formdata.append('id', document.getElementById('edit_bast-id').value);
+    var ajax = new XMLHttpRequest();
+    ajax.addEventListener('load', responseSimpanBAST, false);
+    ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/hapus-bast.php');
+    ajax.send(formdata);
+  }
+
+ function cetakBAST(element)
+  { var list = document.getElementsByClassName('cetak');
+    list = [].slice.call(list);
+    var position = list.indexOf(element);
+    document.getElementsByClassName('loader')[0].style['display'] = 'block';
+    document.getElementsByClassName('loader-block')[0].style['display'] = 'block';
+    var formdata = new FormData();
+    formdata.append('username', '<?= $_POST['username'] ?>');
+    formdata.append('users_level_id', '<?= $_POST['users_level_id'] ?>');
+    formdata.append('cabang_id', '<?= $_POST['cabang_id'] ?>');
+    formdata.append('token', '<?= $_POST['token'] ?>');
+    formdata.append('id', document.getElementsByClassName('textarea_bast_edit-id')[position].value);
+    var ajax = new XMLHttpRequest();
+    ajax.addEventListener('load', responseCetakBAST, false);
+    ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/cetak-bast.php');
+    ajax.send(formdata);
+  }
+
+ function responseCetakBAST()
+  { document.getElementsByClassName('loader')[0].style['display'] = 'none';
+    document.getElementsByClassName('loader-block')[0].style['display'] = 'none';
+    document.getElementById('link-cetak').href = event.srcElement.response;
+    document.getElementById('link-cetak').click();
+  }
+
+ //BAST-----------------------------------------------------------------------------------------------------------------
 
 </script>

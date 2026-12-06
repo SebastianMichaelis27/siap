@@ -67,7 +67,7 @@
 
  echo "<table class='table table-bordered' style='margin-top:5px; margin-bottom:5px;'>
         <tr>
-         <th style='padding:2px 4px 2px 4px; width:150px; min-width:150px; max-width:150px;'>Nomor Invoice</th>
+         <th style='padding:2px 4px 2px 4px; width:170px; min-width:170px; max-width:170px;'>Nomor Invoice</th>
          <th style='padding:2px 4px 2px 4px; width:90px; min-width:90px; max-width:90px;'>Tanggal</th>
          <th style='padding:2px 4px 2px 4px; width:90px; min-width:90px; max-width:90px;'>Batas Waktu</th>
          <th style='padding:2px 4px 2px 4px; min-width:200px;'>Keterangan</th>
@@ -105,7 +105,7 @@
      { $style = " style='color:red; font-weight:bold;'";
      }
      
-    $dataRows[$i]['nomor_invoice'] = $dataProyek['nomor'].".".$dataRows[$i]['nomor']."/".$dataProyek['kode']."/MIE/".$dataProyek['bulan']."/".$dataProyek['tahun'];
+    $dataRows[$i]['nomor_invoice'] = $dataProyek['nomor'].".".$dataRows[$i]['nomor']."/".$dataProyek['kode']."/INV-MIE/".$dataProyek['bulan']."/".$dataProyek['tahun'];
     foreach($dataRows[$i] as $key => &$value)
      { if(strval($value) !== "")
         { if($key == "tanggal" || $key == "batas_waktu")

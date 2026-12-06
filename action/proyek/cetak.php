@@ -41,7 +41,7 @@
 
  $customer_id = $dataProyek['customer_id'] ?? null;
  $tanggal = $dataProyekInvoice['tanggal'] ?? null;
- $nomor_invoice = $dataProyek['nomor'].".".$dataProyekInvoice['nomor']."/".$dataProyek['kode']."/MIE/".$dataProyek['bulan']."/".$dataProyek['tahun'];
+ $nomor_invoice = $dataProyek['nomor'].".".$dataProyekInvoice['nomor']."/".$dataProyek['kode']."/INV-MIE/".$dataProyek['bulan']."/".$dataProyek['tahun'];
  $total_keseluruhan = $dataProyek['total'];
  $terbilang = terbilang($dataProyekInvoice['tagihan'] * 1) ?? null;
 
