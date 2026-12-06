@@ -94,7 +94,7 @@
  echo "<table class='table table-bordered' style='margin-top:5px; margin-bottom:5px;'>
         <tr>
          <th style='padding:2px 4px 2px 4px; width:80px; min-width:80px; max-width:80px;'>Tanggal</th>
-         <th style='padding:2px 4px 2px 4px; width:150px; min-width:150px; max-width:150px;'>No. Proyek</th>
+         <th style='padding:2px 4px 2px 4px; width:140px; min-width:140px; max-width:140px;'>No. Proyek</th>
          <th style='padding:2px 4px 2px 4px; min-width:200px;'>Customer</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Total</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Dibayar</th>
