@@ -15,6 +15,26 @@
  $is_commit = 1;
  mysqli_autocommit($koneksi, FALSE);
 
+ $id = $_POST['id'] ?? null;
+
+ $execute = $koneksi->prepare("select * from proyek_invoice where proyek_id = ?");
+ $execute->bind_param("i", $id);
+ $execute->execute();
+ $result = $execute->get_result();
+ if($result->num_rows > 0)
+  { $is_commit = 0;
+    echo "Data Proyek tidak dapat dihapus, dikarenakan sudah ada invoice yang terbit! (Hapus dulu data semua invioce)";
+  }
+
+ $execute = $koneksi->prepare("select * from proyek_pembayaran where proyek_id = ?");
+ $execute->bind_param("i", $id);
+ $execute->execute();
+ $result = $execute->get_result();
+ if($result->num_rows > 0)
+  { $is_commit = 0;
+    echo "Data Proyek tidak dapat dihapus, dikarenakan sudah ada pembayaran yang diterima! (Hapus dulu data semua data pembayaran)";
+  }
+
  $query = "insert into log_".$_POST['Nama_Tabel']." select ".$_POST['Nama_Tabel'].".*, '".$now."', '".$username."', (select ifnull(max(no_urut), 0) + 1 from log_".$_POST['Nama_Tabel']." where id = '".intval($_POST['id'])."') from ".$_POST['Nama_Tabel']." where id = '".intval($_POST['id'])."'";
  $execute = mysqli_query($koneksi, $query);
  if(!$execute)

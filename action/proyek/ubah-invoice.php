@@ -91,6 +91,46 @@
     echo "Gagal! Data duplikat";
   }
 
+ //update dibayar pada tabel proyek_invoice---------------------------------------------------------------------------
+ $execute = $koneksi->prepare("update proyek_invoice set dibayar = null where proyek_id = ?");
+ $execute->bind_param("i", $data['proyek_id']);
+ if(!$execute->execute())
+  { $is_commit = 0;
+  }
+
+ $execute = $koneksi->prepare("select * from proyek_invoice where proyek_id = ? order by nomor asc");
+ $execute->bind_param("i", $data['proyek_id']);
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataProyekInvoice = $result->fetch_all(MYSQLI_ASSOC);
+
+ $execute = $koneksi->prepare("select ifnull(dibayar, 0) as dibayar from proyek where id = ?");
+ $execute->bind_param("i", $data['proyek_id']);
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataProyek = $result->fetch_assoc();
+ $dibayar = $dataProyek['dibayar'] ?? 0;
+
+ for($i=0; $i<count($dataProyekInvoice); $i++)
+  { if($dibayar >= $dataProyekInvoice[$i]['tagihan'])
+     { $execute2 = $koneksi->prepare("update proyek_invoice set dibayar = ? where id = ?");
+       $execute2->bind_param("ii", $dataProyekInvoice[$i]['tagihan'], $dataProyekInvoice[$i]['id']);
+       if(!$execute2->execute())
+        { $is_commit = 0;
+        }
+       $dibayar -= $dataProyekInvoice[$i]['tagihan'];
+     }
+    else
+     { $execute2 = $koneksi->prepare("update proyek_invoice set dibayar = ? where id = ?");
+       $execute2->bind_param("ii", $dibayar, $dataProyekInvoice[$i]['id']);
+       if(!$execute2->execute())
+        { $is_commit = 0;
+        }
+       $dibayar = 0;
+     }
+  }
+ //update dibayar pada tabel proyek_invoice---------------------------------------------------------------------------
+
  if($is_commit == 1)
   { mysqli_commit($koneksi);
     echo "1";

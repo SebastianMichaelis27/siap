@@ -44,7 +44,13 @@
  $nomor_invoice = $dataProyek['nomor'].".".$dataProyekInvoice['nomor']."/".$dataProyek['kode']."/MIE/".$dataProyek['bulan']."/".$dataProyek['tahun'];
  $total_keseluruhan = $dataProyek['total'];
  $terbilang = terbilang($dataProyekInvoice['tagihan'] * 1) ?? null;
- $dibayar = $dataProyek['dibayar'] ?? null;
+
+ $execute = $koneksi->prepare("select ifnull(sum(ifnull(nominal, 0)), 0) as dibayar from proyek_pembayaran where proyek_id = ? and tanggal < ?");
+ $execute->bind_param("is", $proyek_id, $tanggal);
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataProyekPembayaran = $result->fetch_assoc();
+ $dibayar = $dataProyekPembayaran['dibayar'] ?? null;
 
  $bank_id = $dataProyekInvoice['bank_id'] ?? null;
  $execute = $koneksi->prepare("select * from bank where id = ?");

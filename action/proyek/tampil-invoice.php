@@ -101,7 +101,7 @@
  $DataEdit = "";
  for($i=0; $i<count($dataRows); $i++)
   { $style = '';
-    if(date('Y-m-d') >= $dataRows[$i]['batas_waktu'])
+    if(date('Y-m-d') >= $dataRows[$i]['batas_waktu'] && $dataRows[$i]['tagihan'] < $dataRows[$i]['dibayar'])
      { $style = " style='color:red; font-weight:bold;'";
      }
      

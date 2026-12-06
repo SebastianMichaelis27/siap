@@ -23,7 +23,6 @@
  $execute->execute();
  $result = $execute->get_result();
  $data = $result->fetch_assoc();
- $proyek_id = $data['proyek_id'] ?? null;
 
  $query = "insert into log_".$Nama_Tabel." select ".$Nama_Tabel.".*, '".$now."', '".$username."', (select ifnull(max(no_urut), 0) + 1 from log_".$Nama_Tabel." where id = '".intval($_POST['id'])."') from ".$Nama_Tabel." where id = '".intval($_POST['id'])."'";
  $execute = mysqli_query($koneksi, $query);
@@ -38,10 +37,50 @@
   }
 
  $execute = $koneksi->prepare("update proyek set dibayar = (select ifnull(sum(ifnull(nominal, 0)), 0) from proyek_pembayaran where proyek_id = ?) where id = ?");
- $execute->bind_param("ii", $proyek_id, $proyek_id);
+ $execute->bind_param("ii", $data['proyek_id'], $data['proyek_id']);
  if(!$execute->execute())
   { $is_commit = 0;
   }
+
+ //update dibayar pada tabel proyek_invoice---------------------------------------------------------------------------
+ $execute = $koneksi->prepare("update proyek_invoice set dibayar = null where proyek_id = ?");
+ $execute->bind_param("i", $data['proyek_id']);
+ if(!$execute->execute())
+  { $is_commit = 0;
+  }
+
+ $execute = $koneksi->prepare("select * from proyek_invoice where proyek_id = ? order by nomor asc");
+ $execute->bind_param("i", $data['proyek_id']);
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataProyekInvoice = $result->fetch_all(MYSQLI_ASSOC);
+
+ $execute = $koneksi->prepare("select ifnull(dibayar, 0) as dibayar from proyek where id = ?");
+ $execute->bind_param("i", $data['proyek_id']);
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataProyek = $result->fetch_assoc();
+ $dibayar = $dataProyek['dibayar'] ?? 0;
+
+ for($i=0; $i<count($dataProyekInvoice); $i++)
+  { if($dibayar >= $dataProyekInvoice[$i]['tagihan'])
+     { $execute2 = $koneksi->prepare("update proyek_invoice set dibayar = ? where id = ?");
+       $execute2->bind_param("ii", $dataProyekInvoice[$i]['tagihan'], $dataProyekInvoice[$i]['id']);
+       if(!$execute2->execute())
+        { $is_commit = 0;
+        }
+       $dibayar -= $dataProyekInvoice[$i]['tagihan'];
+     }
+    else
+     { $execute2 = $koneksi->prepare("update proyek_invoice set dibayar = ? where id = ?");
+       $execute2->bind_param("ii", $dibayar, $dataProyekInvoice[$i]['id']);
+       if(!$execute2->execute())
+        { $is_commit = 0;
+        }
+       $dibayar = 0;
+     }
+  }
+ //update dibayar pada tabel proyek_invoice---------------------------------------------------------------------------
 
  if($is_commit == 1)
   { mysqli_commit($koneksi);
