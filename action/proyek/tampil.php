@@ -21,12 +21,25 @@
           $params[] = "%".$filter[$i]['value']."%";
           $types .= "s";
         }
+       else if($filter[$i]['field'] == "proyek.status_proyek")
+        { $where .= "";
+        }
        else
         { $where .= " and ".preg_replace('/[^a-zA-Z0-9_]/', '', $filter[$i]['field'])." like ?";
           $params[] = "%".$filter[$i]['value']."%";
           $types .= "s";
         }
      }
+  }
+
+ if(isset($_POST['status_proyek']) && $_POST['status_proyek'] == "Belum Selesai")
+  { $where .= " and ifnull(dibayar, 0) < ifnull(total, 0)";
+  }
+ else if(isset($_POST['status_proyek']) && $_POST['status_proyek'] == "Sudah Selesai")
+  { $where .= " and ifnull(dibayar, 0) >= ifnull(total, 0)";
+  }
+ else if(isset($_POST['status_proyek']) && $_POST['status_proyek'] == "Jatuh Tempo")
+  { $where .= " and ifnull(tagihan, 0) > 0 and batas_pembayaran <= '".date('Y-m-d')."'";
   }
 
  $nhalaman = 1;
@@ -80,12 +93,14 @@
 
  echo "<table class='table table-bordered' style='margin-top:5px; margin-bottom:5px;'>
         <tr>
-         <th style='padding:2px 4px 2px 4px; width:90px; min-width:90px; max-width:90px;'>Tanggal</th>
+         <th style='padding:2px 4px 2px 4px; width:80px; min-width:80px; max-width:80px;'>Tanggal</th>
          <th style='padding:2px 4px 2px 4px; width:150px; min-width:150px; max-width:150px;'>No. Proyek</th>
          <th style='padding:2px 4px 2px 4px; min-width:200px;'>Customer</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Total</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Dibayar</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:70px; max-width:70px; min-width:70px;'>Invoice</th>
+         <th style='padding:2px 4px 2px 4px; text-align:center; width:120px; max-width:120px; min-width:120px;'>Tagihan</th>
+         <th style='padding:2px 4px 2px 4px; width:80px; max-width:80px; min-width:80px;'>Batas</th>
          <th style='padding:2px 4px 2px 4px; text-align:center; width:100px; max-width:100px; min-width:100px;'>Act</th>
         </tr>";
 
@@ -112,9 +127,14 @@
 
  $DataEdit = "";
  for($i=0; $i<count($dataRows); $i++)
-  { foreach($dataRows[$i] as $key => &$value)
+  { $style = '';
+    if(date('Y-m-d') >= $dataRows[$i]['batas_pembayaran'] && $dataRows[$i]['tagihan'] > 0)
+     { $style = " style='color:red; font-weight:bold;'";
+     }
+
+    foreach($dataRows[$i] as $key => &$value)
      { if(strval($value) !== "")
-        { if($key == "tanggal")
+        { if($key == "tanggal" || $key == "batas_pembayaran")
            { $value = date('d-m-Y', strtotime($value));
            }
           else if(is_numeric($value))
@@ -203,7 +223,7 @@
      }
     $DataEdit .= "</div>";
 
-    echo "<tr>
+    echo "<tr".$style.">
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['tanggal']."</td>
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['nomor_proyek']."</td>
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['nama_customer']."</td>
@@ -214,6 +234,8 @@
            <td style='padding:2px 4px 2px 4px; text-align:center;'>
             <button type='button' class='btn btn-default set-invoice' title='Set Invoice' onclick='setInvoice(this);'><i class='fa fa-file-pdf-o'></i> ".($dataRows[$i]['jumlah_invoice'] ?? 0)."</button>
            </td>
+           <td style='padding:2px 4px 2px 4px; text-align:right;'>".($dataRows[$i]['tagihan'] !== "0" ? $dataRows[$i]['tagihan'] : "")."</td>
+           <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['batas_pembayaran']."</td>
            <td style='padding:2px 4px 2px 4px; text-align:center;'>
             <button type='button' class='btn btn-default edit' title='Edit' onclick='edit(this);'><i class='fa fa-edit'></i></button>
             <button type='button' class='btn btn-default hapus' title='Hapus' onclick='konfirmasiHapus(this);'><i class='fa fa-trash'></i></button>

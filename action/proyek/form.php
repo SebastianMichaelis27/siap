@@ -280,6 +280,15 @@
         </select>
         <div class='error' id='error-cabang_id'></div>
        </div>
+       <div style='float:right; min-width:100px;'>
+        <select class='form-control' style='width:100%;' onchange='tampilListView();' id='status_proyek'>
+         <option></option>
+         <option value='Belum Selesai' selected>Belum Selesai</option>
+         <option value='Jatuh Tempo'>Jatuh Tempo</option>
+         <option value='Sudah Selesai'>Sudah Selesai</option>
+         <option value='Semua Data'>Semua Data</option>
+        </select>
+       </div>
       </div>
      </div>
      <div id='tabelku' class='responsiveku'><input type='hidden' id='txthalaman' value='1'></div>
@@ -954,6 +963,7 @@
  $('#pembayaran-metode_pembayaran_id').select2({ placeholder : '', allowClear : true });
  $('#customer-jenis_customer_id').select2({ placeholder : '', allowClear : true });
  $('#bank_id').select2({ placeholder : '', allowClear : true });
+ $('#status_proyek').select2({ placeholder : '', allowClear : false });
 
  makeSelect2Search('karyawan_id', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/get-karyawan.php', { username: '<?= $_POST['username'] ?>', users_level_id: '<?= $_POST['users_level_id'] ?>', cabang_id: '<?= $_POST['cabang_id'] ?>', token: '<?= $_POST['token'] ?>' });
 
@@ -1197,6 +1207,7 @@
     formdata.append('halaman', document.getElementById('txthalaman').value);
     formdata.append('filter', document.getElementById('filterKu').innerHTML);
     formdata.append('cabng_id', document.getElementById('cabang_id').value);
+    formdata.append('status_proyek', document.getElementById('status_proyek').value);
     var ajax = new XMLHttpRequest();
     ajax.addEventListener('load', responseTampilListView, false);
     ajax.open('POST', '<?= $_POST['url'] ?>/action/<?= $_POST['form'] ?>/tampil.php');

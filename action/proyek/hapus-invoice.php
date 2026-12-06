@@ -91,6 +91,27 @@
   }
  //update dibayar pada tabel proyek_invoice---------------------------------------------------------------------------
 
+ //set tagihan dan batas_pembayaran pada tabel proyek-----------------------------------------------------------------
+ $batas_waktu = null;
+ $tagihan = 0;
+ $execute = $koneksi->prepare("select * from proyek_invoice where proyek_id = ? and ifnull(dibayar, 0) < ifnull(tagihan, 0) order by batas_waktu asc");
+ $execute->bind_param("i", $data['proyek_id']);
+ $execute->execute();
+ $result = $execute->get_result();
+ $dataProyekInvoice = $result->fetch_all(MYSQLI_ASSOC);
+ for($i=0; $i<count($dataProyekInvoice); $i++)
+  { if($i == 0)
+     { $batas_waktu = $dataProyekInvoice[$i]['batas_waktu'];
+     }
+    $tagihan += $dataProyekInvoice[$i]['tagihan'] - $dataProyekInvoice[$i]['dibayar'];
+  }
+ $execute = $koneksi->prepare("update proyek set tagihan = ?, batas_pembayaran = ? where id = ?");
+ $execute->bind_param("isi", $tagihan, $batas_waktu, $data['proyek_id']);
+ if(!$execute->execute())
+  { $is_commit = 0;
+  }
+ //set tagihan dan batas_pembayaran pada tabel proyek-----------------------------------------------------------------
+
  if($is_commit == 1)
   { mysqli_commit($koneksi);
     echo "1";
