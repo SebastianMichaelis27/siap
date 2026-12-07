@@ -116,7 +116,7 @@
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['tanggal_bast']."</td>
            <td style='padding:2px 4px 2px 4px;'>".$dataRows[$i]['nama_perwakilan_customer']."</td>
            <td style='padding:2px 4px 2px 4px; text-align:center;'>
-            <button type='button' class='btn btn-danger cetak' title='Cetak BAST' onclick='cetakBAST(this);'><i class='fa fa-file-pdf-o'></i></button>
+            <button type='button' class='btn btn-danger cetak-bast' title='Cetak BAST' onclick='cetakBAST(this);'><i class='fa fa-file-pdf-o'></i></button>
            </td>
            <td style='padding:2px 4px 2px 4px; text-align:center;'>
             <button type='button' class='btn btn-default edit-bast' title='Edit' onclick='editBAST(this);'><i class='fa fa-edit'></i></button>

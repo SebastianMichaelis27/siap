@@ -3165,7 +3165,7 @@
   }
 
  function cetakBAST(element)
-  { var list = document.getElementsByClassName('cetak');
+  { var list = document.getElementsByClassName('cetak-bast');
     list = [].slice.call(list);
     var position = list.indexOf(element);
     document.getElementsByClassName('loader')[0].style['display'] = 'block';

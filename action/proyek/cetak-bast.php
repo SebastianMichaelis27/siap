@@ -90,7 +90,7 @@
            <table>
             <tr>
              <td style='text-align:justify; vertical-align:top; padding-bottom:10px;'>
-             <b>PIHAK PERTAMA</b> telah memeriksa pekerjaan <b><u><i>".$proyekBAST['uraian_pekerjaan']."</i></u></b> yang berlokasi di ".$proyekBAST['lokasi_pekerjaan']."
+             <b>PIHAK PERTAMA</b> telah memeriksa pekerjaan <b><u><i>".$proyekBAST['uraian_pekerjaan']."</i></u></b> yang berlokasi di ".$proyekBAST['lokasi_pekerjaan'].".
              </td>
             </tr>
             <tr>
