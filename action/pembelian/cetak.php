@@ -190,8 +190,8 @@
  require '../../vendor/autoload.php';
  $mpdf = new \Mpdf\Mpdf();
  $mpdf->SetHTMLHeader('<img src="'.__DIR__.'/../../dist/img/kop.jpg" style="width:100%;">');
- $mpdf->SetHTMLFooter('<img src="'.__DIR__.'/../../dist/img/footer.png" style="width:100%;">');
- $mpdf->AddPage('P','','','','', 0, 0, 40, 40, 0, 0);
+ ////$mpdf->SetHTMLFooter('<img src="'.__DIR__.'/../../dist/img/footer.png" style="width:100%;">');
+ $mpdf->AddPage('P','','','','', 0, 0, 43, 40, 0, 0);
  $mpdf->WriteHTML($html);
  $mpdf->Output($lokasi_folder.$nama_file, 'F');
  echo str_replace("..", "action", $lokasi_folder.$nama_file);
